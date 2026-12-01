@@ -31,6 +31,7 @@
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { buildGraph } from './graph.js'
 
 export const inject = []
 
@@ -323,6 +324,12 @@ async function perform(method, args) {
       }),
     })
     return result.ok ? { ok: true, result: result.body } : { ok: false, reason: result.reason }
+  }
+  if (method === 'graph') {
+    // Read-only graph of the user's own vaults. The Host reads note metadata
+    // from the folders the Obsidian plugin already registered; no route is
+    // added to the Obsidian plugin and no note body leaves this process.
+    return buildGraph(connection, args || {}, callService)
   }
   return { ok: false, reason: `未知方法：${method}` }
 }

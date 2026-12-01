@@ -1,43 +1,50 @@
 # Obsidian Quote · DeepSeek Harness panel
 
-Adds a knowledge-base sidebar to DeepSeek Harness. It queries a **separately installed local Obsidian desktop service** over authenticated loopback HTTP. The panel itself does not install Obsidian, read every folder on your computer, or create a hosted knowledge base.
+Adds a knowledge-base sidebar to DeepSeek Harness. It connects to the separately installed Obsidian desktop service over authenticated loopback HTTP; it does not install Obsidian or copy notes to a hosted knowledge base.
 
-为 DeepSeek Harness 提供知识库侧栏：选择已登记的库或子目录，只读检索笔记片段、生成带来源的上下文、提取条款、生成项目规范摘要并查看共享引用统计。
+为 DeepSeek Harness 提供本机只读知识库面板：选择已登记的库或子目录，检索片段、生成带来源的上下文、提取条款、生成项目规范摘要，并管理引用。
 
-## 0.6.0 · 引用工作台 / Quote desk
+## 0.7.0 · Obsidian 知识库 / Citation Desk
 
-0.6.0 把面板从查询表单升级成引用工作台：检索结果带词高亮、相对分数条、来源分布、排序与展开；每张卡片可复制、生成 `[[双链]]`、用 `obsidian://` 打开，或加入跨查询保留的**引用篮**。引用篮支持 Markdown callout、提示词、纯文本三种模板并一键复制整段。新增**引用台账**（检索/引用总量、库分布、Top Notes、最近引用）、**范围预设**与**最近查询**（localStorage，只存本机浏览器）、**连接诊断**（接入地址、令牌状态、索引时间、每库异常，复制时脱敏），以及 Cmd/Ctrl+K 聚焦、Esc 关闭/清空。范围预设只能存在浏览器里，因为服务的 `/health` 不暴露引用组合。
+面板扩展为五个页面：**概览、检索、图谱、接入、诊断**。概览集中显示服务与引用活动；检索保留词高亮、相关度、来源分布、片段展开、复制/双链/打开、跨查询引用篮和命名引用集；接入页提供安装与连接四步向导、状态检查和排障；诊断信息复制时会遮蔽令牌。图谱只读读取已登记本地知识库的 Markdown 以提取标题、标签和 `[[双链]]`，支持拖拽、缩放和打开笔记，不修改文件，也不把正文发往远端服务。
 
 ## Prerequisite / 前提
 
-Install and enable **Vault Quote** in Obsidian (previously named **Obsidian Quote**). Register the vaults you want to search, enable the local service, and click **写入接入配置**. Keep that Obsidian instance running. The panel reuses the existing local connection file; an already-working installation does not need a new token or a reinstallation.
+Install and enable **Vault Quote** in Obsidian, register the vaults you want to search, enable its local service, and write the local connection configuration. Keep that Obsidian instance running. This panel reuses the existing service, vault registrations and connection credentials.
 
-The existing Obsidian community listing is **Vault Quote** (`vault-quote`). This panel update does not rename or replace that Obsidian plugin. The service version shown in the 0.6.0 acceptance screenshot is **0.2.10**; existing service settings, registered vaults, and connection credentials are reused. For listing and release checks, see [the existing community entry](https://community.obsidian.md/plugins/vault-quote) and the [submission notes](https://github.com/kleinklein0824/dsh-obsidian-quote/blob/main/docs/OBSIDIAN-SUBMISSION.md).
-
-当前 Obsidian 社区条目仍为 **Vault Quote**（插件 ID：`vault-quote`）。本次只更新 DeepSeek Harness 面板，不重命名或替换 Obsidian 插件。0.6.0 验收截图中的服务版本为 **0.2.10**；继续复用已有服务设置、登记知识库和接入凭据。
+The Obsidian community plugin remains **Vault Quote 0.2.10** (`vault-quote`). This is an independently versioned Harness panel release; it does not rename or replace the Obsidian plugin, change the shared service API, or require a second Obsidian listing.
 
 ## Install / 安装
 
-Use the prebuilt package in your Harness plugin manager, or run the host's CLI for your actual profile:
+Use the prebuilt package in your Harness plugin manager, or run the host CLI for the profile you actually use:
 
 ```text
-dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.6.0.tgz
+dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.7.0.tgz
 ```
 
-`web` is an example profile; use the profile you actually run. The tarball contains this package at its root, including `package.json`, `index.js`, `client.js`, `cordis.patch.yml`, locales and the icon. It requires the Harness services declared in `dsh.client.inject`.
+`web` is an example profile. The tarball includes the package manifest, Host and Client modules, graph module, patch, locales and icon. It requires the Harness services declared in `dsh.client.inject`.
 
-The **0.6.0 panel package** is distributed as an additional asset on the repository's existing `0.2.10` release. Its package version is independent of the Obsidian service version: the Obsidian plugin remains **Vault Quote 0.2.10** with the existing `vault-quote` ID. No second Obsidian listing or service migration is required for this panel-only update.
+Users who installed the panel from a local directory can update the existing `harness-plugin/` package and refresh the Harness page. Do not change the Obsidian plugin ID, service settings or token for this panel-only update.
 
-已通过本地目录安装的用户，可用当前 `harness-plugin/` 更新既有面板，然后刷新 Harness 页面。无需更换 Obsidian 插件 ID、服务配置或令牌；Codex 与其他客户端也不因本次面板更新而改变。
+## 本地回归检查
 
-## Use / 使用
+```text
+node probe-client.mjs
+node probe-graph.mjs
+```
 
-Click **知识库** in the left rail, or open the right-sidebar knowledge tab. Choose a registered source, then use search, context, rules, brief or the citation ledger. Search results support highlighting, sorting, source breakdowns, and expansion. Add snippets to the quote tray and copy them as Markdown, a prompt, or plain text; open notes as wikilinks or `obsidian://` links. Scope presets and recent queries stay in the local browser. Vault registration and include/exclude settings are managed in Obsidian. Search is local keyword retrieval; sending selected text to a model follows your AI client's settings.
+以上两项使用模拟客户端和临时合成知识库；不需要连接实际 Obsidian 或 Harness 会话。发布说明见 [Harness 0.7.0](../RELEASE-NOTES-HARNESS-0.7.0.md)。
 
-![Actual installed DeepSeek Harness knowledge-base sidebar; private names are covered](https://raw.githubusercontent.com/kleinklein0824/dsh-obsidian-quote/main/docs/images/deepseek-harness-panel.png)
+## Screenshots / 截图
 
-The screenshot shows the installed panel **0.6.0 · quote-desk** and the author's existing service **0.2.10**. Private workspace, vault and note names are replaced with placeholders. Component version numbers are independent. This is the actual DeepSeek panel; Codex uses a separate adapter and interface.
+![DeepSeek Harness 0.7.0 overview: local citation desk and recent activity](../docs/images/deepseek-harness-panel.png)
 
-完整[安装与使用指南](https://github.com/kleinklein0824/dsh-obsidian-quote/blob/main/docs/HARNESS-USAGE.md)、[Codex 与 DeepSeek 的实际面板](https://github.com/kleinklein0824/dsh-obsidian-quote#不同-harness-安装后的实际面板)、[1080p 演示视频](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/v0.2.7/Obsidian-Quote-promo-1080p.mp4)。视频为项目介绍，部分画面为演示设计，实际功能与入口以文档和真实截图为准。
+![DeepSeek Harness 0.7.0 graph: read-only wikilink constellation](../docs/images/deepseek-harness-graph.png)
+
+![DeepSeek Harness 0.7.0 connect guide: four setup steps and live checks](../docs/images/deepseek-harness-connect.png)
+
+The screenshots show the panel **0.7.0 · citation-desk** connected to the existing service **0.2.10**. Workspace, vault and note labels are placeholders. The screenshots do not show token text, note bodies or absolute paths; PNG metadata was removed. Codex has a separate adapter and interface.
+
+完整[安装与使用指南](../docs/HARNESS-USAGE.md)、[Codex 与 DeepSeek 的实际面板](../README.md#不同-harness-安装后的实际面板)与 [1080p 演示视频](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/v0.2.7/Obsidian-Quote-promo-1080p.mp4)。视频为项目介绍，部分画面属于演示设计；实际功能与入口以文档和本页真实截图为准。
 
 MIT · Klein

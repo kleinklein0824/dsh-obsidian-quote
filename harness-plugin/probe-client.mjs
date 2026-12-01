@@ -462,7 +462,7 @@ async function press(handler) {
 
 const unmount = () => cleanups.forEach((fn) => fn())
 
-record('title component renders a label', Title !== undefined && texts(Title({})).join('').includes('知识库'), texts(Title({})).join(''))
+record('title component renders a label', Title !== undefined && texts(Title({})).join('').includes('Obsidian 知识库'), texts(Title({})).join(''))
 
 /* ---------------------------------------------- state 1: service offline */
 
@@ -983,6 +983,15 @@ await clearScope()
     clipboard.text.includes('请参考以下本地知识库片段') && clipboard.text.includes('命名规范'),
     clipboard.text.slice(0, 60),
   )
+  const collectionName = inputById(submitted, 'dsh-oq-collection-name')
+  record('innovation: a citation set can be named', collectionName !== undefined, 'field present')
+  await typeInto('dsh-oq-collection-name', '探针引用集')
+  submitted = await press(() => buttonByText(tree, '保存').props.onClick())
+  record(
+    'innovation: the tray saves a citation set',
+    byClass(submitted, 'dsh-oq-collection').length >= 1 && texts(submitted).join(' ').includes('探针引用集'),
+    `sets=${byClass(submitted, 'dsh-oq-collection').length}`,
+  )
   unmount()
 }
 
@@ -1057,6 +1066,21 @@ await clearScope()
 {
   const recentHost = await mountBody({ ...ONLINE })
   record('innovation: recent queries are remembered', texts(recentHost).join(' ').includes('命名'), 'recent chip shown')
+  unmount()
+}
+
+{
+  const connectHost = await mountBody({ ...ONLINE })
+  const connectTab = buttonByText(connectHost, '04接入')
+  record('innovation: the connect tab is reachable', connectTab !== undefined, connectTab ? 'present' : 'missing')
+  const connectView = await press(() => connectTab.props.onClick())
+  const connectText = texts(connectView).join(' ')
+  record(
+    'innovation: the connect tab lays out four checks and steps',
+    byClass(connectView, 'dsh-oq-connect-check').length === 4 && connectText.includes('安装 Vault Quote') && connectText.includes('连接 Obsidian'),
+    connectText.slice(0, 80),
+  )
+  record('innovation: the connect tab offers copy actions', byClass(connectView, 'dsh-oq-btn').length >= 4, 'buttons present')
   unmount()
 }
 
@@ -1190,7 +1214,7 @@ await clearScope()
   const englishText = texts(english).join(' ')
   record('language: an English Host gets English chrome', englishText.includes('Refresh') && englishText.includes('Query'), englishText.slice(0, 70))
   record('language: no Chinese label survives the switch', !/检索|知识库|条款|刷新/.test(englishText), englishText.slice(0, 70))
-  record('language: the tab title follows too', texts(Title({})).join('').includes('Knowledge'), texts(Title({})).join(''))
+  record('language: the tab title follows too', texts(Title({})).join('').includes('Obsidian Knowledge Base'), texts(Title({})).join(''))
   unmount()
 
   await useLocale('zh')

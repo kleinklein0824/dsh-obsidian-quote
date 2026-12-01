@@ -8,11 +8,11 @@ Indexing and search run locally. The service listens on loopback and authenticat
 
 把多个本地 Obsidian 知识库接成 AI 编码助手的只读参考资料。按需检索笔记、提取编码规则、生成带来源的上下文和项目规范摘要，提供浏览器面板、命令行与 MCP 接口。
 
-Obsidian 社区插件名称为 **Vault Quote**，ID 为 **`vault-quote`**，桌面插件版本 **0.2.10**；项目与各 AI 客户端继续使用 **Obsidian Quote** 品牌。DeepSeek Harness 面板为 **0.6.0**（独立于桌面插件版本，见 [更新说明](RELEASE-NOTES-HARNESS-0.6.0.md)），Codex 接入 **0.1.6**，Claude Code 清单 **0.1.2**，CLI/MCP **0.2.3**。Codex 面板可直接添加当前库以外的本机文件夹，并与已登记目录一起多选检索。服务设置和包含/排除范围仍在 Obsidian 管理。
+Obsidian 社区插件名称为 **Vault Quote**，ID 为 **`vault-quote`**，桌面插件版本 **0.2.10**；项目与各 AI 客户端继续使用 **Obsidian Quote** 品牌。DeepSeek Harness 面板为 **0.7.0**（独立于桌面插件版本，见 [更新说明](RELEASE-NOTES-HARNESS-0.7.0.md)），Codex 接入 **0.1.6**，Claude Code 清单 **0.1.2**，CLI/MCP **0.2.3**。Codex 面板可直接添加当前库以外的本机文件夹，并与已登记目录一起多选检索。服务设置和包含/排除范围仍在 Obsidian 管理。
 
-Obsidian 安装使用 [**0.2.10 Release（无 `v`）**](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/0.2.10)，标签与 `manifest.json` 版本一致，提供 `main.js`、`manifest.json`、`styles.css`、手动安装 ZIP 和校验和。Codex 0.1.6 支持添加本机路径并多选检索；DeepSeek Harness 0.6.0 安装包作为额外资产附加在同一 Release，不改变 Obsidian 版本。演示视频与旧素材仍在 [**v0.2.7 配套发行**](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/v0.2.7)。详见 [0.2.10 发行说明](RELEASE-NOTES-0.2.10.md) 与 [Harness 0.6.0 更新说明](RELEASE-NOTES-HARNESS-0.6.0.md)。
+Obsidian 安装使用 [**0.2.10 Release（无 `v`）**](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/0.2.10)，标签与 `manifest.json` 版本一致，提供 `main.js`、`manifest.json`、`styles.css`、手动安装 ZIP 和校验和。Codex 0.1.6 支持添加本机路径并多选检索；DeepSeek Harness 0.7.0 安装包作为额外资产附加在同一 Release，不改变 Obsidian 版本。演示视频与旧素材仍在 [**v0.2.7 配套发行**](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/v0.2.7)。详见 [0.2.10 发行说明](RELEASE-NOTES-0.2.10.md) 与 [Harness 0.7.0 更新说明](RELEASE-NOTES-HARNESS-0.7.0.md)。
 
-**社区收录状态（2026-12-01 核验）：**[官方 Community 条目](https://community.obsidian.md/plugins/vault-quote) 当前显示 Vault Quote 0.2.10，并提供 Add to Obsidian 按钮；0.2.8 的审核记录与 11 月 6 日桌面镜像差异属于历史状态。此次 DeepSeek Harness 0.6.0 仅更新 AI 客户端面板，不改变 Obsidian 插件版本，因此无需为它重复提交 Obsidian 插件审核。**已有用户可按需把 Harness 面板更新到 0.6.0 使用引用工作台；更新只替换面板，不重置知识库、来源、引用组合或连接凭据。**
+**社区收录状态（2026-12-01 核验）：**[官方 Community 条目](https://community.obsidian.md/plugins/vault-quote) 当前显示 Vault Quote 0.2.10，并提供 Add to Obsidian 按钮；0.2.8 的审核记录与 11 月 6 日桌面镜像差异属于历史状态。此次 DeepSeek Harness 0.7.0 仅更新 AI 客户端面板，不改变 Obsidian 插件版本，因此无需为它重复提交 Obsidian 插件审核。**已有用户可按需把 Harness 面板更新到 0.7.0 使用引用工作台；更新只替换面板，不重置知识库、来源、引用组合或连接凭据。**
 
 **先按自己的客户端选择用法：[各 Harness 安装与使用指南](docs/HARNESS-USAGE.md)**。其中分别说明 Codex 桌面设置面板、Codex CLI 文本检索、DeepSeek 侧栏、Claude Code 六工具，以及其他客户端的 MCP 与浏览器入口。
 
@@ -23,11 +23,11 @@ Obsidian 安装使用 [**0.2.10 Release（无 `v`）**](https://github.com/klein
 | 组件 | 本仓库源码 | 用途 |
 | --- | --- | --- |
 | Obsidian **Vault Quote**（旧名 Obsidian Quote） | `plugin/` | 知识库登记、检索范围、引用组合、索引、连接配置和本机 HTTP 服务；保留“知识库引用”管理面板 |
-| DeepSeek Harness **Obsidian Quote** | `harness-plugin/` | 写代码时选择来源、查询片段/上下文/条款/摘要，并查看引用统计 |
+| DeepSeek Harness **Obsidian 知识库** | `harness-plugin/` | 五页本机只读工作台：概览、检索、图谱、接入与诊断；支持引用篮和命名引用集 |
 | CLI 与六工具 MCP | `harness-skill/` | 为支持本机 MCP 的 AI 客户端提供检索工具 |
 | Codex 与 Claude 接入 | `codex/`、`.codex-plugin/`、`.claude-plugin/` 及根清单 | 提供各客户端的安装入口和对应工具/面板接入 |
 
-两个目录的安装入口分别分发相应组件。希望在 DeepSeek 里使用原生侧栏，需要安装 Harness 组件，并连接已启用的 Obsidian 插件；单独安装 Obsidian 社区插件会得到 Obsidian 管理面板。图中 Harness 面板 **0.6.0** 与服务 **0.2.10** 是独立版本；旧面板 0.5.1 仍可连接该服务，更新到 0.6.0 才能使用本次新增的引用工作台功能。
+两个目录的安装入口分别分发相应组件。希望在 DeepSeek 里使用原生侧栏，需要安装 Harness 组件，并连接已启用的 Obsidian 插件；单独安装 Obsidian 社区插件会得到 Obsidian 管理面板。Harness 面板 **0.7.0** 与服务 **0.2.10** 是独立版本；旧面板仍可连接该服务，更新后可使用知识图谱、接入向导与命名引用集等新增体验。
 
 本仓库包含上述插件与接入源码。个人笔记、已登记的库路径、令牌和用户配置保存在各自本机；Obsidian 与 DeepSeek Harness 宿主应用需另外安装。社区首次安装提供相同面板功能，个人数据需要自行登记或按[迁移说明](docs/OBSIDIAN-SUBMISSION.md#已有用户怎样保留配置)沿用。
 
@@ -65,9 +65,9 @@ Obsidian 新插件提交规则禁止 ID 包含 `obsidian`，显示名称也不�
 
 ### 6. 已部署的 DeepSeek Harness 和 Codex 需要更新吗？
 
-**已有 DeepSeek 0.5.1 用户仍可连接 Obsidian 0.2.10；如需引用工作台的新功能，请将 Harness 面板更新到 0.6.0 并刷新页面。** Codex 接入 0.1.6 可直接添加本机文件夹并与其他来源一起多选检索。已安装的 Codex 0.1.5 不会随 GitHub 更新自动变化，需要刷新市场并更新插件、重新加载 Codex；已有连接地址和令牌无需修改。Harness 更新不改动共享服务 API 或连接配置。
+**已有 DeepSeek Harness 用户仍可连接 Obsidian Vault Quote 0.2.10；更新到面板 0.7.0 并刷新页面即可使用新图谱、接入向导与命名引用集。** Codex 接入 0.1.6 可直接添加本机文件夹并与其他来源一起多选检索。已安装的 Codex 0.1.5 不会随 GitHub 更新自动变化，需要刷新市场并更新插件、重新加载 Codex；已有连接地址和令牌无需修改。Harness 更新不改动共享服务 API 或连接配置。
 
-图中面板 **0.6.0** 与服务 **0.2.10** 是独立组件版本。更新 Harness 面板后仍复用原服务地址、令牌、知识库和 Obsidian 设置；连接发生变化时，再由当前启用的 Obsidian 插件写入接入配置。Codex 更新步骤见 [UPDATING.md](UPDATING.md)。
+图中面板 **0.7.0** 与服务 **0.2.10** 是独立组件版本。更新 Harness 面板后仍复用原服务地址、令牌、知识库和 Obsidian 设置；连接发生变化时，再由当前启用的 Obsidian 插件写入接入配置。Codex 更新步骤见 [UPDATING.md](UPDATING.md)。
 
 ### 7. 新建一个项目或 Obsidian 知识库，还要重新部署吗？
 
@@ -83,7 +83,7 @@ Obsidian 新插件提交规则禁止 ID 包含 `obsidian`，显示名称也不�
 
 ### 9. awesome-dsh 的申请等于 Obsidian 上架了吗，现在能搜索到吗？
 
-这是两个独立目录。DeepSeek 原有 [awesome-dsh PR #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录该面板；本次 0.6.0 下载与说明更新已提交为 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324)（2026-12-01 提交，等待维护者审核）。Obsidian 的 [官方 Community 条目](https://community.obsidian.md/plugins/vault-quote)目前显示版本 **0.2.10** 且提供 Add to Obsidian 按钮。此次面板更新没有新的 Obsidian 插件版本，不需要重复建立条目或请求插件复审。
+这是两个独立目录。DeepSeek 原有 [awesome-dsh PR #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录该面板；本次 0.7.0 下载与说明更新已提交为 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324)（2026-12-01 提交，等待维护者审核）。Obsidian 的 [官方 Community 条目](https://community.obsidian.md/plugins/vault-quote)目前显示版本 **0.2.10** 且提供 Add to Obsidian 按钮。此次面板更新没有新的 Obsidian 插件版本，不需要重复建立条目或请求插件复审。
 
 **历史核验（2026-11-06 22:37 台北时间）：**官网导出的 10,029 项插件中已有 `vault-quote`，桌面端 GitHub 镜像当时仍为 10,028 项。此镜像差异不代表条目未获收录；截至 2026-12-01，官方 Community 页面已显示 0.2.10。原始核验记录仍见 [目录状态记录](docs/community-catalog-status-2026-11-06.json)与[排查步骤](docs/OBSIDIAN-SUBMISSION.md#官网正常但-obsidian-里搜索不到怎么办)；当前桌面客户端镜像是否同步，本次未实测。
 
@@ -107,7 +107,7 @@ Obsidian 新插件提交规则禁止 ID 包含 `obsidian`，显示名称也不�
 
 原生设置入口使用独立的 `obsidian-quote-panel` MCP 服务，只返回本机知识库元数据和用户主动检索的内容；不会把令牌放进页面。原有 `obsidian-quote` 服务和六工具保持独立。旧客户端接入 **0.1.0 / 0.1.1 存在 MCP 路径加载故障**，0.1.4 修复该问题，0.1.5 增加已登记路径多选，当前 **0.1.6** 可从 Codex 面板直接添加路径。更新后刷新插件或重启 Codex；仅能看到 Skill 或插件徽标不能证明服务已加载。
 
-客户端不支持原生设置扩展时，保留文本检索及支持可视化时的对话面板。DeepSeek 0.5.1 仍可进行原有检索；使用引用工作台的新功能需更新 Harness 面板至 0.6.0。已有用户的排查和更新步骤见 [UPDATING.md](UPDATING.md)；更新不会重置知识库、profile、服务配置或令牌。
+客户端不支持原生设置扩展时，保留文本检索及支持可视化时的对话面板。DeepSeek 0.5.1 仍可进行原有检索；使用引用工作台的新功能需更新 Harness 面板至 0.7.0。已有用户的排查和更新步骤见 [UPDATING.md](UPDATING.md)；更新不会重置知识库、profile、服务配置或令牌。
 
 ## 不同 Harness 安装后的实际面板
 
@@ -132,7 +132,7 @@ Obsidian 新插件提交规则禁止 ID 包含 `obsidian`，显示名称也不�
 
 ### DeepSeek Harness：原有知识库侧栏
 
-点击左侧 **知识库**，使用来源选择、检索、上下文、条款、摘要、引用篮和统计。截图展示实际安装的 **面板 0.6.0 / 服务 0.2.10**；两者独立编号，升级面板会沿用原服务配置。
+点击左侧 **知识库**，使用来源选择、检索、上下文、条款、摘要、引用篮和统计。截图展示实际安装的 **面板 0.7.0 / 服务 0.2.10**；两者独立编号，升级面板会沿用原服务配置。
 
 ![DeepSeek Harness 的知识库侧栏与检索面板，私人名称已遮挡](docs/images/deepseek-harness-panel.png)
 
@@ -221,7 +221,7 @@ npm test
 | Codex 桌面版 | 本仓库的插件市场 → 安装 Obsidian Quote | 原生插件设置按钮与 MCP Apps 面板；保留首次配置、检索 Skill、六工具和对话面板 |
 | Codex CLI | 同一 Codex 市场包 | 对话调用六工具，以文本展示结果；终端不显示桌面设置面板 |
 | Claude Code | 本仓库的 Claude 插件市场，或手动注册 MCP | 提供 Skill 和六工具；本仓库 Claude 包不注册 Codex 设置面板，可用浏览器 `/ui` |
-| DeepSeek Harness 0.6.0 | 安装更新后的 `harness-plugin/` 组合包；也可用 CLI / MCP / Skill | 新增引用工作台；旧面板可继续使用原有功能，更新后沿用 Obsidian 服务、知识库与连接配置 |
+| DeepSeek Harness 0.7.0 | 安装更新后的 `harness-plugin/` 组合包；也可用 CLI / MCP / Skill | 新增知识图谱、连接向导与命名引用集；更新后沿用 Obsidian 服务、知识库与连接配置 |
 | 其他本地客户端 | 由客户端注册 stdio MCP，或使用 CLI / Skill | 必须支持对应接口；尚未逐一验证，不承诺所有插件市场直接通装 |
 
 所有方式都需要先在本机 Obsidian 中安装并运行桌面插件、登记知识库，再点击“写入接入配置”。仅安装 AI 客户端的接入包不会自动部署 Obsidian 端服务。MCP 进程需要 Node.js 18+，客户端进程也须能找到 `node`。
@@ -292,17 +292,25 @@ node harness-skill/scripts/kb.mjs search "命名" --profile "前端规范"
 
 ## 可选 DeepSeek Harness 面板
 
-`harness-plugin/` 是独立的 DeepSeek Harness Host/Client 适配器；**面板版本为 0.6.0**，对应 Obsidian 服务版本仍是 **Vault Quote 0.2.10**（插件 ID `vault-quote`）。本次仅更新 Harness 面板，不改 Obsidian 插件、Codex 0.1.6、服务 API、知识库设置或接入令牌。
+`harness-plugin/` 是独立的 DeepSeek Harness Host/Client 适配器；**面板版本为 0.7.0**，对应 Obsidian 服务版本仍是 **Vault Quote 0.2.10**（插件 ID `vault-quote`）。本次仅更新 Harness 面板，不改 Obsidian 插件、Codex 0.1.6、服务 API、知识库设置或接入令牌。
 
-0.6.0 将检索结果升级为引用工作台：支持命中词高亮、相关度排序、来源分布、展开片段、复制 / 双链 / 打开笔记，以及跨查询保留的引用篮（Markdown、提示词和纯文本模板）。另有本机浏览器范围预设与最近查询、共享引用台账、连接诊断；复制诊断内容会脱敏令牌。
+0.7.0 将面板扩展为概览、检索、图谱、接入和诊断五页。新增只读双链知识图谱、连接向导与命名引用集；保留命中词高亮、相关度排序、引用篮、引用台账、范围预设和令牌脱敏诊断。图谱在 Harness 宿主本机读取已登记知识库的 Markdown，仅用于提取标题、标签和双链；会跳过过大的文件，并限制扫描文件数和显示节点数；不会写回笔记，也不把笔记正文发送到远端。
 
 使用现有的 Obsidian 服务即可。命令中的 `web` 是示例 profile，请换成实际使用的 Harness profile：
 
 ```text
-dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.6.0.tgz
+dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.7.0.tgz
 ```
 
-![DeepSeek Harness 0.6.0 引用工作台；工作区与知识库名称已替换为占位内容](docs/images/deepseek-harness-panel.png)
+### 0.7.0 实际界面截图
+
+![概览页：引用工作台状态、近 14 天活动和最近查询；名称已用占位内容替换](docs/images/deepseek-harness-panel.png)
+
+![知识图谱页：本机双链星图，节点标签关闭；示例画面显示 230 个节点与 858 条连接](docs/images/deepseek-harness-graph.png)
+
+![接入页：安装、登记、启动服务与启用面板的四步向导及实时状态](docs/images/deepseek-harness-connect.png)
+
+以上截图展示 Harness 面板 **0.7.0 · citation-desk** 与现有 Obsidian 服务 **0.2.10**（组件版本独立）。私人工作区、知识库和笔记名称均已替换为占位内容；图片未显示令牌明文、笔记正文或绝对路径，PNG 元数据已移除。
 
 Host 从本机配置读取令牌，通过 `/dsh-obsidian-quote-panel/rpc` 代查结果。正常响应不将令牌交给浏览器，异常凭据会被拒绝。RPC 校验实际连接来源、回环 Host 与浏览器 Origin，但没有独立用户登录，只适用于受信任的单用户本机环境，不要公网暴露或反向代理。完整安装说明见 [DeepSeek Harness 面板指南](harness-plugin/README.md) 与 [各 Harness 使用指南](docs/HARNESS-USAGE.md)。
 
@@ -369,9 +377,9 @@ Host 从本机配置读取令牌，通过 `/dsh-obsidian-quote-panel/rpc` 代查
 
 ## 发布
 
-Obsidian 插件继续使用与清单版本完全一致的 **`0.2.10` Release**，ID 保持 `vault-quote`；自动安装附件为 `main.js`、`manifest.json`、`styles.css`，另提供手动安装 ZIP 与 SHA-256。Codex 仍为 0.1.6。DeepSeek Harness 面板独立升级至 **0.6.0**，作为额外的 `.tgz` 资产附加到现有 `0.2.10` Release；这不会伪造新的 Obsidian 插件版本，也不会触发不匹配的 Obsidian 自动更新。
+Obsidian 插件继续使用与清单版本完全一致的 **`0.2.10` Release**，ID 保持 `vault-quote`；自动安装附件为 `main.js`、`manifest.json`、`styles.css`，另提供手动安装 ZIP 与 SHA-256。Codex 仍为 0.1.6。DeepSeek Harness 面板独立升级至 **0.7.0**，其 `.tgz` 与 `SHA256SUMS-HARNESS-0.7.0.txt` 作为额外资产附加到现有 `0.2.10` Release；这不会伪造新的 Obsidian 插件版本，也不会触发不匹配的 Obsidian 自动更新。
 
-DeepSeek 社区目录原有申请 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录；Harness 0.6.0 的下载地址与说明更新已在 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324) 提交。Obsidian 社区条目仍是既有 `vault-quote` 项；本次没有新的 Obsidian 服务版本，因此不重复申请或误改插件身份。审核及新版本操作见[说明](docs/OBSIDIAN-SUBMISSION.md)。
+DeepSeek 社区目录原有申请 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录；本次 Harness 0.7.0 下载地址与说明将沿用现有 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324) 更新，不另开重复申请。Obsidian 社区条目仍是既有 `vault-quote` 项；本次没有新的 Obsidian 服务版本，因此不重复申请或误改插件身份。审核及新版本操作见[说明](docs/OBSIDIAN-SUBMISSION.md)。
 
 背景见 `idea.md`，本版修订见 [CHANGELOG.md](CHANGELOG.md)。许可证：MIT，见 [LICENSE](LICENSE)。
 

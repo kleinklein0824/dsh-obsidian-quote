@@ -46,7 +46,7 @@ window.__ModuleLoader__.load({
      * without anyone reading devtools. Bump it whenever the rendered shape
      * changes in a way a user would notice.
      */
-    const BUILD_TAG = 'v0.6.0 · quote-desk'
+    const BUILD_TAG = 'v0.7.0 · citation-desk'
 
     /**
      * Dictionaries live in the bundle: the Client half is one plain-JS file
@@ -54,7 +54,7 @@ window.__ModuleLoader__.load({
      */
     const DICTS = {
       zh: {
-        'tab.title': '知识库',
+        'tab.title': 'Obsidian 知识库',
         'guide.title': 'Obsidian 知识库',
         'guide.description': '查看本地知识库状态、按关键词检索、浏览规范条款。',
         'status.title': '服务状态',
@@ -124,7 +124,119 @@ window.__ModuleLoader__.load({
         'vaults.docs': '篇',
         'stats.citations': '次',
         'context.snippets': '段',
+        'tab.eyebrow': 'MULTI-VAULT / READ-ONLY',
+        'tab.overview': '概览',
+        'tab.search': '检索',
+        'tab.graph': '图谱',
+        'tab.diag': '诊断',
+        'tab.connect': '接入',
+        'collections.title': '引用集',
+        'collections.placeholder': '保存当前引用为…',
+        'collections.save': '保存',
+        'collections.empty': '还没有引用集；选好片段后保存一组。',
+        'collections.saved': '已保存「{name}」',
+        'collections.loaded': '已载入「{name}」',
+        'collections.removed': '已删除引用集',
+        'collections.defaultName': '引用集 {n}',
+        'connect.kicker': 'SETUP / LOCAL BRIDGE',
+        'connect.title': '连接 Obsidian',
+        'connect.lead': '四步把本地知识库接到这里；所有读取都在本机完成。',
+        'connect.refresh': '重新检测',
+        'connect.openObsidian': '打开 Obsidian',
+        'connect.check.service': '本地服务',
+        'connect.check.online': '在线',
+        'connect.check.offline': '离线',
+        'connect.check.token': '接入令牌',
+        'connect.check.ready': '已配置',
+        'connect.check.missing': '未配置',
+        'connect.check.unknown': '检测中',
+        'connect.check.vaults': '已登记库',
+        'connect.check.vaultCount': '{n} 个',
+        'connect.check.index': '索引',
+        'connect.check.notIndexed': '未索引',
+        'connect.steps': '安装与连接',
+        'connect.step1.title': '安装 Vault Quote',
+        'connect.step1.body': '在 Obsidian 设置 → 第三方插件 → 浏览，搜索 Vault Quote 并安装启用。',
+        'connect.step2.title': '登记知识库',
+        'connect.step2.body': '打开 Vault Quote 设置，添加一个或多个本地知识库目录。',
+        'connect.step3.title': '开启本地只读服务',
+        'connect.step3.body': '启用本地服务；令牌会写入 ~/.obsidian-quote/config.json。',
+        'connect.step4.title': '启用本面板',
+        'connect.step4.body': '在 Harness 插件列表确认 dsh-obsidian-quote-panel 已启用，刷新页面。',
+        'connect.copyId': '复制插件 ID',
+        'connect.copyConfig': '复制配置路径',
+        'connect.copyPanel': '复制面板 ID',
+        'connect.copyInstall': '复制安装命令',
+        'connect.openDiag': '打开诊断',
+        'connect.usage': '怎么用',
+        'connect.use.search': '检索即引用',
+        'connect.use.searchBody': '搜索、筛选、收集片段；引用篮跨查询保留。',
+        'connect.use.graph': '图谱直达',
+        'connect.use.graphBody': '点节点看邻居，双击回到 Obsidian 对应笔记。',
+        'connect.use.diag': '诊断排障',
+        'connect.use.diagBody': '查看连接、令牌、索引和每个库的错误。',
+        'connect.use.sets': '引用集',
+        'connect.use.setsBody': '把选好的片段命名保存，下次一键载入或复制。',
+        'connect.docs': '完整文档',
+        'connect.help': '排障',
+        'connect.help.offline': '面板显示离线',
+        'connect.help.offlineBody': '确认 Obsidian 正在运行，且 Vault Quote 设置里已启用本地服务；再点重新检测。',
+        'connect.help.token': '令牌缺失',
+        'connect.help.tokenBody': '检查 ~/.obsidian-quote/config.json 的 token；写入后重启 Obsidian 与面板。',
+        'connect.help.vaults': '没有知识库',
+        'connect.help.vaultsBody': '在 Vault Quote 设置里添加库目录，再刷新本面板。',
+        'connect.help.graph': '图谱为空',
+        'connect.help.graphBody': '图谱来自笔记里的 [[双链]]；没有双链时只能看到孤立节点，可开启“未解析”查看悬空链接。',
+        'connect.help.port': '端口被占用',
+        'connect.help.portBody': '默认 43117；改端口后同步更新 ~/.obsidian-quote/config.json 或 OBSIDIAN_QUOTE_URL。',
+        'connect.help.install': '0.7.0 安装',
+        'connect.help.installBody': '0.7.0 尚未发布 tarball；上面的命令安装 0.5.1。要现在用新面板，请从仓库 harness-plugin/ 本地安装。',
+        'overview.kicker': 'LOCAL FIRST / QUOTE ATLAS',
+        'overview.title': '让每一段引用，都有出处',
+        'overview.lead': '从多个 Obsidian 知识库检索片段、提取条款、生成项目规范摘要；选中的内容收进引用篮，随对话带走。',
+        'overview.placeholder': '向知识库提问，或搜索一篇笔记…',
+        'overview.search': '检索',
+        'overview.try': '试试',
+        'overview.activity': '近 14 天',
+        'overview.activityTitle': '引用活动',
+        'overview.activityLead': '按最近引用记录聚合的本地活动，不上传。',
+        'overview.times': '次',
+        'overview.notesTitle': '被引用最多',
+        'overview.noNotes': '还没有引用记录。',
+        'overview.recentTitle': '最近查询与范围',
+        'overview.openSearch': '打开检索',
+        'search.kicker': 'RETRIEVAL / LOCAL INDEX',
+        'search.title': '检索知识库',
+        'search.lead': '搜索、筛选并收集片段；只读，结果不会写回笔记。',
+        'graph.kicker': 'CONSTELLATION / LOCAL GRAPH',
+        'graph.title': '知识图谱',
+        'graph.lead': '把笔记与双链铺成一张可拖拽的星图；点选节点，直达笔记或继续检索。',
+        'graph.nodes': '节点',
+        'graph.links': '连接',
+        'graph.vault': '知识库',
+        'graph.allVaults': '全部库',
+        'graph.search': '在图中搜索…',
+        'graph.unresolved': '未解析',
+        'graph.relayout': '重排',
+        'graph.labels': '标签',
+        'graph.fit': '适应',
+        'graph.details': '节点详情',
+        'graph.degree': '连接数',
+        'graph.open': '在 Obsidian 打开',
+        'graph.neighbors': '相邻笔记',
+        'graph.unresolvedShort': '未解析',
+        'graph.pickHint': '点选一个节点查看详情；拖拽移动，滚轮缩放，双击直达 Obsidian。',
+        'graph.loadHint': '正在准备图谱；打开本页会自动构建一次。',
+        'graph.truncated': '已按连接数裁剪',
+        'graph.canvasLabel': '知识图谱画布',
+        'graph.empty': '没有可显示的节点。',
+        'graph.hint': '拖拽 · 滚轮缩放 · 双击打开',
+        'hint.keys': '⌘K 搜索 · Esc 关闭',
+        'diag.kicker': 'SYSTEM / READ-ONLY',
+        'diag.lead': '检查本地服务、令牌与索引状态；所有信息只读，不包含令牌明文。',
+        'diag.open': '打开连接诊断',
         'mode.ledger': '台账',
+        'graph.failed': '图谱构建失败，请稍后重试。',
         'scope.presets': '范围预设',
         'scope.presetSave': '存为预设',
         'scope.presetName': '预设名称',
@@ -201,7 +313,7 @@ window.__ModuleLoader__.load({
         'error.openFailed': '无法打开 Obsidian：可能没有安装，或浏览器拦截了新窗口。',
       },
       en: {
-        'tab.title': 'Knowledge',
+        'tab.title': 'Obsidian Knowledge Base',
         'guide.title': 'Obsidian knowledge base',
         'guide.description': 'Live status, keyword search and rule browsing for the local vault.',
         'status.title': 'Service',
@@ -345,6 +457,118 @@ window.__ModuleLoader__.load({
         'context.copy': 'Copy context',
         'brief.stack': 'Stack',
         'error.openFailed': 'Could not open Obsidian: it may not be installed, or the browser blocked the new window.',
+        'tab.eyebrow': 'MULTI-VAULT / READ-ONLY',
+        'tab.overview': 'Overview',
+        'tab.search': 'Search',
+        'tab.graph': 'Graph',
+        'tab.diag': 'Diagnostics',
+        'tab.connect': 'Connect',
+        'collections.title': 'Citation sets',
+        'collections.placeholder': 'Save the tray as…',
+        'collections.save': 'Save',
+        'collections.empty': 'No saved sets yet. Pick a few snippets and save one.',
+        'collections.saved': 'Saved “{name}”',
+        'collections.loaded': 'Loaded “{name}”',
+        'collections.removed': 'Citation set removed',
+        'collections.defaultName': 'Citation set {n}',
+        'connect.kicker': 'SETUP / LOCAL BRIDGE',
+        'connect.title': 'Connect Obsidian',
+        'connect.lead': 'Four steps to wire a local vault in; every read stays on this machine.',
+        'connect.refresh': 'Check again',
+        'connect.openObsidian': 'Open Obsidian',
+        'connect.check.service': 'Local service',
+        'connect.check.online': 'online',
+        'connect.check.offline': 'offline',
+        'connect.check.token': 'Token',
+        'connect.check.ready': 'configured',
+        'connect.check.missing': 'missing',
+        'connect.check.unknown': 'checking',
+        'connect.check.vaults': 'Vaults',
+        'connect.check.vaultCount': '{n}',
+        'connect.check.index': 'Index',
+        'connect.check.notIndexed': 'not built',
+        'connect.steps': 'Install and connect',
+        'connect.step1.title': 'Install Vault Quote',
+        'connect.step1.body': 'In Obsidian Settings → Community plugins → Browse, search for Vault Quote and enable it.',
+        'connect.step2.title': 'Register vaults',
+        'connect.step2.body': 'Open Vault Quote settings and add one or more local vault folders.',
+        'connect.step3.title': 'Start the local service',
+        'connect.step3.body': 'Enable the local service; the token is written to ~/.obsidian-quote/config.json.',
+        'connect.step4.title': 'Enable this panel',
+        'connect.step4.body': 'Confirm dsh-obsidian-quote-panel is enabled in Harness, then refresh the page.',
+        'connect.copyId': 'Copy plugin ID',
+        'connect.copyConfig': 'Copy config path',
+        'connect.copyPanel': 'Copy panel ID',
+        'connect.copyInstall': 'Copy install command',
+        'connect.openDiag': 'Open diagnostics',
+        'connect.usage': 'How to use it',
+        'connect.use.search': 'Search → cite',
+        'connect.use.searchBody': 'Search, filter and collect snippets; the tray survives new queries.',
+        'connect.use.graph': 'Graph → note',
+        'connect.use.graphBody': 'Click a node for neighbors; double-click to open the note in Obsidian.',
+        'connect.use.diag': 'Diagnose',
+        'connect.use.diagBody': 'See connection, token, index and per-vault errors.',
+        'connect.use.sets': 'Citation sets',
+        'connect.use.setsBody': 'Name a shelf of snippets, then load or copy it in one click.',
+        'connect.docs': 'Full guide',
+        'connect.help': 'Troubleshooting',
+        'connect.help.offline': 'The panel is offline',
+        'connect.help.offlineBody': 'Make sure Obsidian is running and the local service is enabled in Vault Quote; then check again.',
+        'connect.help.token': 'Token missing',
+        'connect.help.tokenBody': 'Inspect ~/.obsidian-quote/config.json; restart Obsidian and the panel after writing it.',
+        'connect.help.vaults': 'No vaults',
+        'connect.help.vaultsBody': 'Add a vault folder in Vault Quote settings, then refresh this panel.',
+        'connect.help.graph': 'Graph is empty',
+        'connect.help.graphBody': 'The graph comes from [[wikilinks]]; without links only isolated notes appear. Turn on “unresolved” to see dangling links.',
+        'connect.help.port': 'Port already in use',
+        'connect.help.portBody': 'Default 43117; if you change it, update ~/.obsidian-quote/config.json or OBSIDIAN_QUOTE_URL.',
+        'connect.help.install': 'Installing 0.7.0',
+        'connect.help.installBody': '0.7.0 has no tarball yet; the command installs 0.5.1. To use the new panel now, install this repository’s harness-plugin/ locally.',
+        'overview.kicker': 'LOCAL FIRST / QUOTE ATLAS',
+        'overview.title': 'Every quote, with its source',
+        'overview.lead': 'Search several Obsidian vaults, extract rules, brief a stack, and carry cited snippets into the conversation.',
+        'overview.placeholder': 'Ask the vault, or search a note…',
+        'overview.search': 'Search',
+        'overview.try': 'Try',
+        'overview.activity': 'LAST 14 DAYS',
+        'overview.activityTitle': 'Citation activity',
+        'overview.activityLead': 'Local activity aggregated from recent citations; never uploaded.',
+        'overview.times': 'uses',
+        'overview.notesTitle': 'Most cited',
+        'overview.noNotes': 'No citations recorded yet.',
+        'overview.recentTitle': 'Recent queries and scopes',
+        'overview.openSearch': 'Open search',
+        'search.kicker': 'RETRIEVAL / LOCAL INDEX',
+        'search.title': 'Search the vault',
+        'search.lead': 'Search, filter and collect fragments; read-only, nothing is written back.',
+        'graph.kicker': 'CONSTELLATION / LOCAL GRAPH',
+        'graph.title': 'Knowledge graph',
+        'graph.lead': 'A draggable constellation of notes and wikilinks; select a node to open the note or keep searching.',
+        'graph.failed': 'Could not build the graph. Try again in a moment.',
+        'graph.nodes': 'nodes',
+        'graph.links': 'links',
+        'graph.vault': 'Vault',
+        'graph.allVaults': 'All vaults',
+        'graph.search': 'Filter the graph…',
+        'graph.unresolved': 'Unresolved',
+        'graph.relayout': 'Re-layout',
+        'graph.labels': 'Labels',
+        'graph.fit': 'Fit',
+        'graph.details': 'NODE DETAIL',
+        'graph.degree': 'Degree',
+        'graph.open': 'Open in Obsidian',
+        'graph.neighbors': 'Neighbors',
+        'graph.unresolvedShort': 'unresolved',
+        'graph.pickHint': 'Select a node for details; drag to move, scroll to zoom, double-click to open in Obsidian.',
+        'graph.loadHint': 'Preparing the graph; opening this tab builds it once.',
+        'graph.truncated': 'pruned by degree',
+        'graph.canvasLabel': 'Knowledge graph canvas',
+        'graph.empty': 'No nodes to show.',
+        'graph.hint': 'drag · scroll to zoom · double-click to open',
+        'hint.keys': '⌘K search · Esc close',
+        'diag.kicker': 'SYSTEM / READ-ONLY',
+        'diag.lead': 'Inspect the local service, token state and index; read-only, and never the token itself.',
+        'diag.open': 'Open connection diagnostics',
         'context.snippets': 'snippets',
       },
     }
@@ -506,12 +730,14 @@ window.__ModuleLoader__.load({
       return tail === '' ? name : `${name}/${tail}`
     }
     const STYLE_ID = 'dsh-oq-styles'
-    const PANEL_VERSION = '0.6.0'
+    const PANEL_VERSION = '0.7.0'
     const STATUS_POLL_MS = 30000
     const PRESET_KEY = 'dsh.oq.presets.v1'
     const RECENT_KEY = 'dsh.oq.recent.v1'
     const MAX_PRESETS = 6
     const MAX_RECENT = 8
+    const COLLECTION_KEY = 'dsh.oq.collections.v1'
+    const MAX_COLLECTIONS = 8
     const COPY_RESET_MS = 1500
     const TEMPLATES = ['markdown', 'prompt', 'plain']
 
@@ -534,10 +760,10 @@ window.__ModuleLoader__.load({
 .dsh-oq-dot.bad { background:var(--dsw-alias-state-error-primary); }
 .dsh-oq-build { flex:0 0 auto; padding:1px 6px; border-radius:5px; border:1px solid var(--dsw-alias-border-secondary); color:var(--dsw-alias-label-secondary); font-size:9px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:nowrap; }
 .dsh-oq-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-.dsh-oq-cell { position:relative; background:var(--dsw-alias-bg-layer-1); border:1px solid var(--dsw-alias-border-l1); border-radius:8px; padding:7px 9px 6px; min-width:0; overflow:hidden; }
+.dsh-oq-cell { position:relative; background:var(--dsw-alias-bg-layer-1); border:1px solid var(--dsw-alias-border-l1); border-radius:9px; padding:9px 11px 8px; min-width:0; min-height:58px; overflow:hidden; }
 .dsh-oq-cell::after { content:''; position:absolute; inset:0 auto 0 0; width:2px; background:var(--dsw-alias-brand-primary); opacity:.28; }
 .dsh-oq-cell.is-accent::after { opacity:.8; }
-.dsh-oq-cell b { display:block; font-size:15px; font-weight:650; font-variant-numeric:tabular-nums; line-height:1.15; }
+.dsh-oq-cell b { display:block; font-size:18px; font-weight:650; font-variant-numeric:tabular-nums; line-height:1.15; }
 .dsh-oq-cell span { display:block; margin-top:2px; color:var(--dsw-alias-label-secondary); font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .dsh-oq-command { display:flex; flex-direction:column; gap:9px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; padding:9px; background:linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-layer-1)), var(--dsw-alias-bg-layer-1)); }
 .dsh-oq-modes { display:flex; gap:2px; padding:3px; border-radius:8px; background:var(--dsw-alias-bg-layer-2); border:1px solid var(--dsw-alias-border-l1); }
@@ -626,7 +852,6 @@ window.__ModuleLoader__.load({
 .dsh-oq-scope-pick.off { opacity:.55; }
 .dsh-oq-scope-pick span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dsh-oq-scope-meta { flex:0 0 auto; font-style:normal; font-size:9px; color:var(--dsw-alias-label-secondary); font-variant-numeric:tabular-nums; }
-.dsh-oq-check { width:11px; height:11px; margin:0; accent-color:var(--dsw-alias-brand-primary); }
 .dsh-oq-pick { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; font-size:10px; line-height:16px; border-radius:5px; cursor:pointer; border:1px dashed var(--dsw-alias-border-l1); background:transparent; color:var(--dsw-alias-label-primary); }
 .dsh-oq-pick:hover:not(:disabled) { border-color:var(--dsw-alias-brand-primary); }
 .dsh-oq-pick:disabled { opacity:.55; cursor:default; }
@@ -695,6 +920,152 @@ window.__ModuleLoader__.load({
 @media (hover: none) {
   .dsh-oq-card-actions { opacity:1; }
 }
+
+/* citation desk 0.7.0 */
+.dsh-oq-main .dsh-oq-root { max-width:1240px; }
+.dsh-oq-root { gap:10px; padding:16px 20px 18px; }
+.dsh-oq-topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.dsh-oq-brand { display:flex; align-items:center; gap:10px; min-width:0; }
+.dsh-oq-brandmark { width:34px; height:34px; flex:0 0 auto; border-radius:10px; display:grid; place-items:center; font-family:Georgia,'Times New Roman',serif; font-size:25px; line-height:1; color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 13%, var(--dsw-alias-bg-layer-1)); border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 35%, var(--dsw-alias-border-l1)); }
+.dsh-oq-brandtext { min-width:0; display:flex; flex-direction:column; gap:1px; }
+.dsh-oq-eyebrow { font-size:9px; font-weight:650; letter-spacing:.18em; text-transform:uppercase; color:var(--dsw-alias-label-secondary); }
+.dsh-oq-title { font-family:Georgia,'Times New Roman',serif; font-size:22px; font-weight:600; line-height:1.15; letter-spacing:-.01em; }
+.dsh-oq-topactions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.dsh-oq-tabs { display:flex; gap:1px; border-bottom:1px solid var(--dsw-alias-border-l1); margin:0 0 2px; }
+.dsh-oq-tab { position:relative; display:flex; align-items:baseline; gap:7px; padding:8px 11px 9px; border:0; background:transparent; color:var(--dsw-alias-label-secondary); font:inherit; font-size:12px; cursor:pointer; }
+.dsh-oq-tab:hover { color:var(--dsw-alias-label-primary); }
+.dsh-oq-tab.on { color:var(--dsw-alias-label-primary); font-weight:650; }
+.dsh-oq-tab.on::after { content:''; position:absolute; left:7px; right:7px; bottom:-1px; height:2px; border-radius:2px; background:var(--dsw-alias-brand-primary); }
+.dsh-oq-tab-index { font-size:9px; opacity:.55; font-variant-numeric:tabular-nums; }
+.dsh-oq-panel { display:none; min-height:0; }
+.dsh-oq-panel.is-active { display:block; }
+.dsh-oq-hero-panel { position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); grid-template-areas:'copy search' 'copy suggestions'; column-gap:30px; row-gap:6px; align-items:center; border:1px solid var(--dsw-alias-border-l1); border-radius:12px; padding:20px 22px 18px; background:radial-gradient(120% 130% at 100% 0%, color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, transparent) 0%, transparent 55%), linear-gradient(160deg, var(--dsw-alias-bg-layer-1), var(--dsw-alias-bg-layer-0)); }
+.dsh-oq-kicker { margin:0; color:var(--dsw-alias-label-secondary); font-size:9px; font-weight:650; letter-spacing:.18em; text-transform:uppercase; }
+.dsh-oq-display { margin:6px 0 8px; max-width:660px; font-family:Georgia,'Times New Roman',serif; font-size:30px; font-weight:600; line-height:1.18; letter-spacing:-.015em; }
+.dsh-oq-lead { margin:0; max-width:720px; color:var(--dsw-alias-label-secondary); font-size:12px; line-height:1.6; }
+.dsh-oq-hero-copy { grid-area:copy; min-width:0; }
+.dsh-oq-hero-search { grid-area:search; display:flex; gap:8px; max-width:none; margin-top:0; }
+.dsh-oq-suggestions { grid-area:suggestions; margin-top:0; }
+.dsh-oq-hero-input { flex:1; min-width:0; height:34px; padding:0 11px; border:1px solid var(--dsw-alias-border-l1); border-radius:8px; background:var(--dsw-alias-bg-layer-0); color:var(--dsw-alias-label-primary); font:inherit; font-size:12px; outline:none; }
+.dsh-oq-hero-input:focus { border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 60%, var(--dsw-alias-border-l1)); }
+.dsh-oq-suggestions { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.dsh-oq-overview { display:flex; flex-direction:column; gap:12px; }
+.dsh-oq-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+.dsh-oq-dashboard { display:grid; grid-template-columns:1.25fr 1fr .75fr; gap:12px; align-items:stretch; }
+.dsh-oq-card-panel { min-width:0; display:flex; flex-direction:column; border:1px solid var(--dsw-alias-border-l1); border-radius:11px; padding:14px 15px; background:var(--dsw-alias-bg-layer-1); }
+.dsh-oq-card-panel .dsh-oq-sec, .dsh-oq-card-panel .dsh-oq-mini-label { display:none; }
+.dsh-oq-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.dsh-oq-card-title { margin:2px 0 0; font-size:13px; font-weight:650; }
+.dsh-oq-card-sub { margin:2px 0 0; color:var(--dsw-alias-label-secondary); font-size:10px; line-height:1.45; }
+.dsh-oq-activity { display:flex; align-items:flex-end; gap:5px; height:118px; padding-top:8px; }
+.dsh-oq-activity-col { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center; gap:5px; }
+.dsh-oq-activity-col i { width:100%; max-width:22px; margin-top:auto; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, var(--dsw-alias-brand-primary), color-mix(in srgb, var(--dsw-alias-brand-primary) 42%, transparent)); }
+.dsh-oq-activity-col span { color:var(--dsw-alias-label-secondary); font-size:8px; white-space:nowrap; }
+.dsh-oq-divider { height:1px; margin:9px 0; background:var(--dsw-alias-border-l1); }
+.dsh-oq-search-page, .dsh-oq-graph-page, .dsh-oq-diag-page { display:flex; flex-direction:column; gap:10px; }
+.dsh-oq-page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:2px 0 4px; }
+.dsh-oq-page-title { margin:3px 0 2px; font-family:Georgia,'Times New Roman',serif; font-size:23px; font-weight:600; line-height:1.2; }
+.dsh-oq-page-meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.dsh-oq-work { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:12px; align-items:start; }
+.dsh-oq-maincol { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.dsh-oq-side { position:sticky; top:10px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.dsh-oq-graph-shell { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:12px; align-items:stretch; }
+.dsh-oq-graph-card { padding:9px; display:flex; flex-direction:column; min-height:0; }
+.dsh-oq-graph-toolbar .dsh-oq-btn { flex:0 0 auto; white-space:nowrap; }
+.dsh-oq-graph-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-bottom:7px; }
+.dsh-oq-graph-control { display:flex; align-items:center; gap:5px; color:var(--dsw-alias-label-secondary); font-size:10px; }
+.dsh-oq-graph-search { width:160px; }
+.dsh-oq-graph-select { height:26px; max-width:170px; padding:0 7px; border:1px solid var(--dsw-alias-border-l1); border-radius:7px; background:var(--dsw-alias-bg-layer-0); color:var(--dsw-alias-label-primary); font:inherit; font-size:11px; }
+.dsh-oq-check { display:inline-flex; align-items:center; gap:5px; color:var(--dsw-alias-label-secondary); font-size:11px; cursor:pointer; }
+.dsh-oq-check input { accent-color:var(--dsw-alias-brand-primary); }
+.dsh-oq-graph-wrap { position:relative; flex:1; min-height:440px; height:min(60vh,620px); overflow:hidden; border-radius:9px; background:radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, transparent), transparent 60%), var(--dsw-alias-bg-layer-0); }
+.dsh-oq-graph-canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+.dsh-oq-graph-canvas:active { cursor:grabbing; }
+.dsh-oq-graph-empty { position:absolute; inset:0; margin:0; display:grid; place-items:center; color:var(--dsw-alias-label-secondary); font-size:11px; pointer-events:none; }
+.dsh-oq-graph-legend { position:absolute; left:8px; right:8px; bottom:7px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:5px 7px; border-radius:7px; background:color-mix(in srgb, var(--dsw-alias-bg-layer-1) 86%, transparent); font-size:9px; color:var(--dsw-alias-label-secondary); }
+.dsh-oq-legend-item { display:inline-flex; align-items:center; gap:4px; }
+.dsh-oq-legend-item i { width:7px; height:7px; border-radius:50%; display:inline-block; }
+.dsh-oq-legend-hint { margin-left:auto; opacity:.75; }
+.dsh-oq-graph-side { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.dsh-oq-graph-detail { display:flex; flex-direction:column; gap:7px; }
+.dsh-oq-graph-title { margin:2px 0 0; font-family:Georgia,'Times New Roman',serif; font-size:19px; line-height:1.25; }
+.dsh-oq-neighbors { display:flex; flex-direction:column; gap:4px; }
+.dsh-oq-neighbor { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:5px 7px; border:1px solid transparent; border-radius:6px; background:var(--dsw-alias-bg-layer-0); color:var(--dsw-alias-label-primary); font:inherit; font-size:11px; text-align:left; cursor:pointer; }
+.dsh-oq-neighbor:hover { border-color:var(--dsw-alias-border-l1); }
+.dsh-oq-neighbor em { color:var(--dsw-alias-label-secondary); font-size:9px; font-style:normal; }
+.dsh-oq-graph-loading { min-height:440px; display:grid; place-items:center; }
+.dsh-oq-diag-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:10px; align-items:start; }
+.dsh-oq-banner { border:1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 34%, var(--dsw-alias-border-l1)); border-radius:11px; padding:16px 18px; background:var(--dsw-alias-bg-layer-1); }
+.dsh-oq-foot-keys { margin-left:auto; color:var(--dsw-alias-label-secondary); font-size:9px; opacity:.75; }
+@container (max-width: 900px) {
+  .dsh-oq-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .dsh-oq-dashboard { grid-template-columns:1fr 1fr; }
+  .dsh-oq-hero-panel { grid-template-columns:1fr; grid-template-areas:'copy' 'search' 'suggestions'; column-gap:0; row-gap:10px; }
+  .dsh-oq-hero-search { margin-top:2px; }
+  .dsh-oq-dashboard > .dsh-oq-card-panel:last-child { grid-column:1 / -1; }
+  .dsh-oq-work, .dsh-oq-graph-shell { grid-template-columns:minmax(0,1fr); }
+  .dsh-oq-side { position:static; }
+  .dsh-oq-diag-grid { grid-template-columns:1fr; }
+}
+@container (max-width: 560px) {
+  .dsh-oq-root { padding:10px 11px 12px; }
+  .dsh-oq-title { font-size:18px; }
+  .dsh-oq-display { font-size:23px; }
+  .dsh-oq-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dsh-oq-dashboard { grid-template-columns:1fr; }
+  .dsh-oq-dashboard > .dsh-oq-card-panel:last-child { grid-column:auto; }
+  .dsh-oq-hero-search { flex-wrap:wrap; }
+  .dsh-oq-hero-input { min-width:100%; }
+  .dsh-oq-tab { padding:7px 8px; }
+  .dsh-oq-tab-index { display:none; }
+  .dsh-oq-topactions { width:100%; justify-content:flex-start; }
+  .dsh-oq-graph-search { width:100%; }
+  .dsh-oq-page-head { align-items:flex-start; }
+}
+/* connect tab + saved citation sets */
+.dsh-oq-connect-page { display:flex; flex-direction:column; gap:12px; }
+.dsh-oq-connect-checks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.dsh-oq-connect-check { display:flex; align-items:center; gap:7px; min-width:0; border:1px solid var(--dsw-alias-border-l1); border-radius:9px; padding:9px 11px; background:var(--dsw-alias-bg-layer-1); }
+.dsh-oq-connect-label { color:var(--dsw-alias-label-secondary); font-size:10px; flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dsh-oq-connect-check b { font-weight:600; font-size:10px; color:var(--dsw-alias-label-primary); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dsh-oq-connect-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:12px; align-items:start; }
+.dsh-oq-connect-side { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.dsh-oq-step { display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; padding:12px 0; border-top:1px solid var(--dsw-alias-border-l1); }
+.dsh-oq-step:first-of-type { border-top:0; padding-top:2px; }
+.dsh-oq-step-no { font-family:Georgia,'Times New Roman',serif; font-size:20px; line-height:1; color:var(--dsw-alias-brand-primary); opacity:.8; padding-top:1px; }
+.dsh-oq-step-body { min-width:0; }
+.dsh-oq-step-body h3 { margin:0 0 3px; font-size:13px; font-weight:650; }
+.dsh-oq-step-body p { margin:0 0 8px; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
+.dsh-oq-usage-list { display:flex; flex-direction:column; gap:6px; }
+.dsh-oq-usage-card { display:flex; flex-direction:column; gap:2px; width:100%; text-align:left; padding:9px 10px; border:1px solid var(--dsw-alias-border-l1); border-radius:8px; background:var(--dsw-alias-bg-layer-0); color:var(--dsw-alias-label-primary); font:inherit; cursor:pointer; transition:border-color .15s ease, background .15s ease; }
+.dsh-oq-usage-card:hover { border-color:color-mix(in srgb, var(--dsw-alias-brand-primary) 45%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-layer-0)); }
+.dsh-oq-usage-card b { font-size:11px; font-weight:650; }
+.dsh-oq-usage-card span { color:var(--dsw-alias-label-secondary); font-size:10px; line-height:1.5; }
+.dsh-oq-help-item { border-top:1px solid var(--dsw-alias-border-l1); padding:7px 0; }
+.dsh-oq-help-item:first-of-type { border-top:0; }
+.dsh-oq-help-item summary { cursor:pointer; font-size:11px; color:var(--dsw-alias-label-primary); }
+.dsh-oq-help-item summary:hover { color:var(--dsw-alias-brand-primary); }
+.dsh-oq-help-item p { margin:5px 0 0 14px; color:var(--dsw-alias-label-secondary); font-size:10px; line-height:1.55; }
+.dsh-oq-collections { display:flex; flex-direction:column; gap:5px; border-top:1px solid var(--dsw-alias-border-l1); margin-top:2px; padding-top:6px; }
+.dsh-oq-collections-head { display:flex; align-items:center; gap:6px; }
+.dsh-oq-collections-save { display:flex; align-items:center; gap:4px; }
+.dsh-oq-collections-save .dsh-oq-input { flex:1 1 auto; min-width:0; padding:4px 7px; font-size:10px; }
+.dsh-oq-collections-save .dsh-oq-btn { flex:0 0 auto; padding:4px 9px; font-size:10px; }
+.dsh-oq-collections-list { display:flex; flex-wrap:wrap; gap:4px; }
+.dsh-oq-collection { display:inline-flex; align-items:center; border-radius:999px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); overflow:hidden; max-width:100%; }
+.dsh-oq-collection .dsh-oq-collection-load { border:0; border-radius:0; background:transparent; max-width:150px; }
+.dsh-oq-collection .dsh-oq-x { border:0; border-left:1px solid var(--dsw-alias-border-l1); background:transparent; color:var(--dsw-alias-label-secondary); cursor:pointer; padding:0 4px; line-height:17px; }
+.dsh-oq-collection .dsh-oq-x:hover { color:var(--dsw-alias-brand-primary); }
+.dsh-oq-tray-templates { flex-wrap:wrap; margin-left:0; }
+@container (max-width: 900px) {
+  .dsh-oq-connect-checks { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dsh-oq-connect-grid { grid-template-columns:1fr; }
+}
+@container (max-width: 520px) {
+  .dsh-oq-connect-checks { grid-template-columns:1fr; }
+  .dsh-oq-step { grid-template-columns:26px minmax(0,1fr); gap:7px; }
+}
+
 `
 
     /** Mount the style sheet once; returns the disposer. */
@@ -792,6 +1163,49 @@ window.__ModuleLoader__.load({
       sharedRecent = Array.isArray(next) ? next.slice(0, MAX_RECENT) : []
       writeStoredArray(RECENT_KEY, sharedRecent)
       for (const listener of recentListeners) listener(sharedRecent)
+    }
+
+    /**
+     * A named shelf of cited snippets, kept beside the query history.
+     *
+     * Only the wire fields the tray prints are persisted; note bodies are never
+     * copied into localStorage, so a saved shelf cannot become a second, silent
+     * index of the vault.
+     */
+    function sanitizeCollection(value) {
+      if (value === null || typeof value !== 'object') return null
+      const name = typeof value.name === 'string' ? value.name.trim().slice(0, 60) : ''
+      if (name === '') return null
+      const items = Array.isArray(value.items)
+        ? value.items
+            .filter((item) => item !== null && typeof item === 'object')
+            .slice(0, 40)
+            .map((item) => ({
+              vault: typeof item.vault === 'string' ? item.vault : '',
+              vaultId: typeof item.vaultId === 'string' ? item.vaultId : '',
+              path: typeof item.path === 'string' ? item.path : '',
+              title: typeof item.title === 'string' ? item.title : '',
+              heading: typeof item.heading === 'string' ? item.heading : '',
+              score: typeof item.score === 'number' && Number.isFinite(item.score) ? item.score : 0,
+              excerpt: typeof item.excerpt === 'string' ? item.excerpt.slice(0, 4000) : '',
+            }))
+        : []
+      if (items.length === 0) return null
+      const id = typeof value.id === 'string' && value.id !== '' ? value.id : 'c-' + name
+      return { id, name, items, at: typeof value.at === 'string' ? value.at : '' }
+    }
+
+    let sharedCollections = readStoredArray(COLLECTION_KEY).map(sanitizeCollection).filter((item) => item !== null).slice(0, MAX_COLLECTIONS)
+    const collectionListeners = new Set()
+
+    function readSharedCollections() {
+      return sharedCollections
+    }
+
+    function writeSharedCollections(next) {
+      sharedCollections = Array.isArray(next) ? next.slice(0, MAX_COLLECTIONS) : []
+      writeStoredArray(COLLECTION_KEY, sharedCollections)
+      for (const listener of collectionListeners) listener(sharedCollections)
     }
 
     /* --------------------------------------------------------------- helpers */
@@ -1083,6 +1497,404 @@ window.__ModuleLoader__.load({
       )
     }
 
+    const GRAPH_PALETTE = ['#8b6fef', '#4ea1d9', '#e0a458', '#58b38a', '#d9779a', '#7f8ea8']
+
+    /**
+     * The note constellation.
+     *
+     * A deliberately small canvas force layout: the graph is metadata, not a
+     * map to navigate forever, so it warms up for a bounded 70 ms and then
+     * settles. Drag, pan, wheel zoom and double-click-to-open are enough to make
+     * it feel alive without a physics dependency. The fake DOM used by the
+     * probe has no canvas context; in that case the component renders the
+     * legend and does nothing, which keeps the probe honest.
+     */
+    const GraphView = (props) => {
+      const canvasRef = React.useRef(null)
+      const wrapRef = React.useRef(null)
+      const simRef = React.useRef(null)
+      const viewRef = React.useRef({ x: 0, y: 0, k: 1 })
+      const dragRef = React.useRef(null)
+      const drawRef = React.useRef(null)
+      const fitRef = React.useRef(null)
+      const hoverRef = React.useRef('')
+      const selectedIdRef = React.useRef(props.selectedId || '')
+      const selectedRef = React.useRef(props.selectedId || '')
+      const queryRef = React.useRef(props.query || '')
+      const showLabelsRef = React.useRef(props.showLabels !== false)
+      const graph = props.graph && Array.isArray(props.graph.nodes) ? props.graph : { nodes: [], links: [], vaults: [] }
+      const t = props.t
+
+      React.useEffect(() => {
+        selectedRef.current = props.selectedId || ''
+        if (drawRef.current) drawRef.current()
+      }, [props.selectedId])
+
+      React.useEffect(() => {
+        queryRef.current = props.query || ''
+        if (drawRef.current) drawRef.current()
+      }, [props.query])
+
+      React.useEffect(() => {
+        showLabelsRef.current = props.showLabels !== false
+        if (drawRef.current) drawRef.current()
+      }, [props.showLabels])
+
+      React.useEffect(() => {
+        if (typeof props.fitSignal === 'number' && props.fitSignal > 0 && fitRef.current) fitRef.current()
+      }, [props.fitSignal])
+
+      React.useEffect(() => {
+        const canvas = canvasRef.current
+        const wrap = wrapRef.current
+        if (!canvas || typeof canvas.getContext !== 'function') return () => {}
+        const ctx = canvas.getContext('2d')
+        if (!ctx) return () => {}
+        const width = Math.max(280, wrap && wrap.clientWidth ? wrap.clientWidth : 720)
+        const height = Math.max(320, wrap && wrap.clientHeight ? wrap.clientHeight : 520)
+        const dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1)
+        canvas.width = Math.floor(width * dpr)
+        canvas.height = Math.floor(height * dpr)
+        canvas.style.width = `${width}px`
+        canvas.style.height = `${height}px`
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+        const vaultIndex = new Map()
+        const vaults = Array.isArray(props.graph && props.graph.vaults) ? props.graph.vaults : []
+        vaults.forEach((vault, index) => vaultIndex.set(String(vault.id || ''), index))
+        const nodes = graph.nodes.map((node, index) => {
+          const angle = index * 2.399963229728653
+          const radius = 18 + Math.sqrt((index + 1) / Math.max(1, graph.nodes.length)) * Math.min(width, height) * 0.42
+          return {
+            ...node,
+            x: width / 2 + Math.cos(angle) * radius,
+            y: height / 2 + Math.sin(angle) * radius,
+            vx: 0,
+            vy: 0,
+            r: 3.6 + Math.sqrt(Math.max(0, Number(node.degree) || 0)) * 1.15,
+            color: node.unresolved ? '#7d6b8f' : GRAPH_PALETTE[(vaultIndex.get(String(node.vaultId || '')) || 0) % GRAPH_PALETTE.length],
+          }
+        })
+        const indexById = new Map(nodes.map((node, index) => [node.id, index]))
+        const links = graph.links
+          .map((link) => ({ s: indexById.get(link.source), t: indexById.get(link.target), kind: link.kind }))
+          .filter((link) => link.s !== undefined && link.t !== undefined)
+        simRef.current = { nodes, links, width, height }
+        viewRef.current = { x: 0, y: 0, k: 1 }
+
+        const step = () => {
+          const count = nodes.length
+          for (const node of nodes) {
+            node.fx = 0
+            node.fy = 0
+          }
+          for (let i = 0; i < count; i += 1) {
+            const a = nodes[i]
+            for (let j = i + 1; j < count; j += 1) {
+              const b = nodes[j]
+              let dx = a.x - b.x
+              let dy = a.y - b.y
+              if (dx === 0) dx = 0.01
+              if (dy === 0) dy = 0.01
+              const distance2 = dx * dx + dy * dy
+              if (distance2 > 90000) continue
+              const force = 900 / Math.max(120, distance2)
+              const ux = dx / Math.sqrt(distance2)
+              const uy = dy / Math.sqrt(distance2)
+              a.fx += ux * force
+              a.fy += uy * force
+              b.fx -= ux * force
+              b.fy -= uy * force
+            }
+          }
+          for (const link of links) {
+            const a = nodes[link.s]
+            const b = nodes[link.t]
+            const dx = b.x - a.x
+            const dy = b.y - a.y
+            const distance = Math.max(1, Math.sqrt(dx * dx + dy * dy))
+            const force = (distance - 112) * 0.011
+            const ux = dx / distance
+            const uy = dy / distance
+            a.fx += ux * force
+            a.fy += uy * force
+            b.fx -= ux * force
+            b.fy -= uy * force
+          }
+          for (const node of nodes) {
+            node.fx += (width / 2 - node.x) * 0.0016
+            node.fy += (height / 2 - node.y) * 0.0016
+            node.vx = (node.vx + node.fx) * 0.82
+            node.vy = (node.vy + node.fy) * 0.82
+            const speed = Math.sqrt(node.vx * node.vx + node.vy * node.vy)
+            if (speed > 14) {
+              node.vx = (node.vx / speed) * 14
+              node.vy = (node.vy / speed) * 14
+            }
+            node.x += node.vx
+            node.y += node.vy
+          }
+        }
+
+        const layout = (budget) => {
+          const start = Date.now()
+          let guard = 0
+          while (Date.now() - start < budget && guard < 260) {
+            step()
+            guard += 1
+          }
+        }
+        layout(70)
+
+        const draw = () => {
+          const sim = simRef.current
+          if (!sim) return
+          const view = viewRef.current
+          ctx.clearRect(0, 0, width, height)
+          ctx.save()
+          ctx.translate(view.x, view.y)
+          ctx.scale(view.k, view.k)
+          const labelColor = (() => {
+            try {
+              return getComputedStyle(canvas).color || 'rgba(226,226,238,0.9)'
+            } catch (error) {
+              return 'rgba(226,226,238,0.9)'
+            }
+          })()
+          ctx.lineWidth = 0.7 / view.k
+          for (const link of sim.links) {
+            const a = sim.nodes[link.s]
+            const b = sim.nodes[link.t]
+            const touched = selectedRef.current === a.id || selectedRef.current === b.id
+            ctx.strokeStyle = touched ? 'rgba(224,164,88,0.62)' : 'rgba(142,132,176,0.22)'
+            ctx.beginPath()
+            ctx.moveTo(a.x, a.y)
+            ctx.lineTo(b.x, b.y)
+            ctx.stroke()
+          }
+          const query = String(queryRef.current || '').trim().toLowerCase()
+          const matches = (node) =>
+            query === '' ||
+            String(node.label || '').toLowerCase().includes(query) ||
+            String(node.path || '').toLowerCase().includes(query) ||
+            (Array.isArray(node.tags) && node.tags.some((tag) => String(tag).toLowerCase().includes(query)))
+          for (const node of sim.nodes) {
+            const selected = selectedRef.current === node.id
+            const hovered = hoverRef.current === node.id
+            const matched = matches(node)
+            ctx.globalAlpha = query !== '' && !matched ? 0.16 : 1
+            ctx.beginPath()
+            ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2)
+            if (node.unresolved) {
+              ctx.fillStyle = 'rgba(125,107,143,0.18)'
+              ctx.fill()
+              ctx.setLineDash([2, 2])
+              ctx.strokeStyle = '#9b8bb0'
+              ctx.stroke()
+              ctx.setLineDash([])
+            } else {
+              ctx.fillStyle = node.color
+              ctx.fill()
+            }
+            if (selected || hovered) {
+              ctx.strokeStyle = selected ? '#f0b35e' : 'rgba(255,255,255,0.8)'
+              ctx.lineWidth = selected ? 2 : 1.2
+              ctx.stroke()
+              ctx.lineWidth = 0.7 / view.k
+            }
+          }
+          ctx.globalAlpha = 1
+          const ranked = sim.nodes
+            .slice()
+            .sort((a, b) => (Number(b.degree) || 0) - (Number(a.degree) || 0))
+            .slice(0, query === '' ? 26 : 70)
+          ctx.font = `${Math.max(9, 10 / view.k)}px ui-sans-serif, system-ui, sans-serif`
+          ctx.textAlign = 'center'
+          ctx.textBaseline = 'top'
+          ctx.fillStyle = labelColor
+          const placed = []
+          for (const node of ranked) {
+            if (!matches(node)) continue
+            const forced = selectedRef.current === node.id || hoverRef.current === node.id || query !== ''
+            if (!forced && !showLabelsRef.current) continue
+            if (!(forced || view.k >= 1.55 || (Number(node.degree) || 0) >= 14)) continue
+            const label = String(node.label || '').slice(0, 38)
+            const textWidth = ctx.measureText(label).width
+            const box = { x: node.x - textWidth / 2 - 2, y: node.y + node.r + 3, w: textWidth + 4, h: 13 }
+            if (!forced && placed.some((other) => box.x < other.x + other.w && box.x + box.w > other.x && box.y < other.y + other.h && box.y + box.h > other.y)) continue
+            placed.push(box)
+            ctx.globalAlpha = selectedRef.current === node.id ? 1 : 0.72
+            ctx.fillText(label, node.x, node.y + node.r + 4)
+          }
+          ctx.restore()
+          ctx.globalAlpha = 1
+        }
+        drawRef.current = draw
+        draw()
+
+        fitRef.current = () => {
+          if (nodes.length === 0) return
+          let minX = Infinity
+          let minY = Infinity
+          let maxX = -Infinity
+          let maxY = -Infinity
+          for (const node of nodes) {
+            minX = Math.min(minX, node.x - node.r)
+            minY = Math.min(minY, node.y - node.r)
+            maxX = Math.max(maxX, node.x + node.r)
+            maxY = Math.max(maxY, node.y + node.r)
+          }
+          const spanX = Math.max(1, maxX - minX)
+          const spanY = Math.max(1, maxY - minY)
+          const scale = Math.max(0.25, Math.min(2.2, Math.min((width - 80) / spanX, (height - 80) / spanY)))
+          viewRef.current = {
+            x: width / 2 - ((minX + maxX) / 2) * scale,
+            y: height / 2 - ((minY + maxY) / 2) * scale,
+            k: scale,
+          }
+          draw()
+        }
+        fitRef.current()
+        return () => {
+          drawRef.current = null
+          fitRef.current = null
+          simRef.current = null
+        }
+      }, [props.graph, props.epoch])
+
+      React.useEffect(() => {
+        selectedIdRef.current = props.selectedId || ''
+      }, [props.selectedId])
+
+      const pick = (event) => {
+        const canvas = canvasRef.current
+        const sim = simRef.current
+        if (!canvas || !sim || typeof canvas.getBoundingClientRect !== 'function') return null
+        const rect = canvas.getBoundingClientRect()
+        const view = viewRef.current
+        const x = ((event.clientX - rect.left) - view.x) / view.k
+        const y = ((event.clientY - rect.top) - view.y) / view.k
+        let best = null
+        let bestDistance = Infinity
+        for (const node of sim.nodes) {
+          const distance = Math.sqrt((node.x - x) ** 2 + (node.y - y) ** 2)
+          if (distance <= node.r + 8 / view.k && distance < bestDistance) {
+            best = node
+            bestDistance = distance
+          }
+        }
+        return best
+      }
+
+      const onPointerDown = (event) => {
+        const node = pick(event)
+        const canvas = canvasRef.current
+        if (node) {
+          selectedIdRef.current = node.id
+          dragRef.current = { kind: 'node', id: node.id, px: event.clientX, py: event.clientY }
+          props.onSelect(node.id)
+        } else {
+          const view = viewRef.current
+          dragRef.current = { kind: 'pan', px: event.clientX, py: event.clientY, ox: view.x, oy: view.y }
+        }
+        if (canvas && typeof canvas.setPointerCapture === 'function' && typeof event.pointerId === 'number') {
+          try {
+            canvas.setPointerCapture(event.pointerId)
+          } catch (error) {
+            /* older engines: dragging still works without capture */
+          }
+        }
+      }
+
+      const onPointerMove = (event) => {
+        const sim = simRef.current
+        if (!sim) return
+        const drag = dragRef.current
+        if (!drag) {
+          const node = pick(event)
+          const next = node ? node.id : ''
+          if (next !== hoverRef.current) {
+            hoverRef.current = next
+            if (drawRef.current) drawRef.current()
+          }
+          return
+        }
+        const view = viewRef.current
+        if (drag.kind === 'pan') {
+          view.x = drag.ox + (event.clientX - drag.px)
+          view.y = drag.oy + (event.clientY - drag.py)
+        } else {
+          const node = sim.nodes.find((item) => item.id === drag.id)
+          if (node) {
+            node.x += (event.clientX - drag.px) / view.k
+            node.y += (event.clientY - drag.py) / view.k
+            drag.px = event.clientX
+            drag.py = event.clientY
+          }
+        }
+        if (drawRef.current) drawRef.current()
+      }
+
+      const onPointerUp = () => {
+        dragRef.current = null
+      }
+
+      const onWheel = (event) => {
+        const sim = simRef.current
+        const canvas = canvasRef.current
+        if (!sim || !canvas || typeof canvas.getBoundingClientRect !== 'function') return
+        if (typeof event.preventDefault === 'function') event.preventDefault()
+        const rect = canvas.getBoundingClientRect()
+        const view = viewRef.current
+        const mx = event.clientX - rect.left
+        const my = event.clientY - rect.top
+        const next = Math.max(0.3, Math.min(3, view.k * (event.deltaY < 0 ? 1.12 : 0.89)))
+        view.x = mx - ((mx - view.x) / view.k) * next
+        view.y = my - ((my - view.y) / view.k) * next
+        view.k = next
+        if (drawRef.current) drawRef.current()
+      }
+
+      const onDoubleClick = (event) => {
+        const nodes = props.graph && Array.isArray(props.graph.nodes) ? props.graph.nodes : []
+        const node = pick(event) || nodes.find((item) => item && item.id === selectedIdRef.current) || null
+        if (node && typeof props.onOpen === 'function') props.onOpen(node)
+      }
+
+      return h(
+        'div',
+        { className: 'dsh-oq-graph-wrap', ref: wrapRef },
+        h('canvas', {
+          ref: canvasRef,
+          className: 'dsh-oq-graph-canvas',
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerLeave: onPointerUp,
+          onWheel,
+          onDoubleClick,
+          role: 'img',
+          'aria-label': t('graph.canvasLabel'),
+        }),
+        graph.nodes.length === 0
+          ? h('p', { className: 'dsh-oq-graph-empty' }, t('graph.empty'))
+          : null,
+        h(
+          'div',
+          { className: 'dsh-oq-graph-legend' },
+          ...(Array.isArray(graph.vaults) ? graph.vaults : []).map((vault, index) =>
+            h(
+              'span',
+              { key: `legend-${index}`, className: 'dsh-oq-legend-item', title: vault.name },
+              h('i', { style: { background: GRAPH_PALETTE[index % GRAPH_PALETTE.length] } }),
+              String(vault.name || ''),
+            ),
+          ),
+          h('span', { className: 'dsh-oq-legend-hint' }, t('graph.hint')),
+        ),
+      )
+    }
+
     /**
      * The tab body.
      *
@@ -1105,6 +1917,8 @@ window.__ModuleLoader__.load({
         }
       }, [])
 
+      const [tab, setTab] = React.useState('overview')
+      const [heroQuery, setHeroQuery] = React.useState('')
       const [mode, setMode] = React.useState('search')
       const [query, setQuery] = React.useState('')
       const [topic, setTopic] = React.useState('')
@@ -1128,8 +1942,20 @@ window.__ModuleLoader__.load({
       const [expanded, setExpanded] = React.useState({})
       const [sort, setSort] = React.useState('score')
       const [diagOpen, setDiagOpen] = React.useState(false)
+      const [graph, setGraph] = React.useState(null)
+      const [graphBusy, setGraphBusy] = React.useState(false)
+      const [graphError, setGraphError] = React.useState('')
+      const [graphVault, setGraphVault] = React.useState('')
+      const [graphQuery, setGraphQuery] = React.useState('')
+      const [graphUnresolved, setGraphUnresolved] = React.useState(false)
+      const [graphLabels, setGraphLabels] = React.useState(true)
+      const [graphSelectedId, setGraphSelectedId] = React.useState('')
+      const [graphEpoch, setGraphEpoch] = React.useState(0)
+      const [graphFit, setGraphFit] = React.useState(0)
       const [presets, setPresets] = React.useState(readSharedPresets())
       const [recent, setRecent] = React.useState(readSharedRecent())
+      const [collections, setCollections] = React.useState(readSharedCollections())
+      const [collectionName, setCollectionName] = React.useState('')
       const [presetName, setPresetName] = React.useState('')
       const [presetSaving, setPresetSaving] = React.useState(false)
       /**
@@ -1221,13 +2047,23 @@ window.__ModuleLoader__.load({
           recentListeners.delete(listener)
         }
       }, [])
+      React.useEffect(() => {
+        const listener = (value) => setCollections(value)
+        collectionListeners.add(listener)
+        return () => {
+          collectionListeners.delete(listener)
+        }
+      }, [])
       const alive = React.useRef(true)
       const queryInputRef = React.useRef(null)
+      const heroInputRef = React.useRef(null)
       const runSeq = React.useRef(0)
       const statusSeq = React.useRef(0)
       const busyRef = React.useRef('')
       const configAsked = React.useRef(false)
       const copyTimer = React.useRef(null)
+      const graphLoading = React.useRef(false)
+      const graphAsked = React.useRef(false)
 
       React.useEffect(() => {
         alive.current = true
@@ -1299,6 +2135,43 @@ window.__ModuleLoader__.load({
         return () => clearInterval(timer)
       }, [refresh])
 
+      const loadGraph = (force, vaultOverride, unresolvedOverride) => {
+        if (graphLoading.current) return
+        graphLoading.current = true
+        setGraphBusy(true)
+        setGraphError('')
+        const vault = typeof vaultOverride === 'string' ? vaultOverride : graphVault
+        const unresolved = typeof unresolvedOverride === 'boolean' ? unresolvedOverride : graphUnresolved
+        callHost('graph', {
+          limit: 900,
+          includeUnresolved: unresolved,
+          ...(vault === '' ? {} : { vault }),
+          ...(force === true ? { force: true } : {}),
+        }).then((reply) => {
+          if (!alive.current) return
+          if (reply && reply.ok === true) {
+            setGraph(reply)
+            if (graphSelectedId !== '') {
+              const exists = Array.isArray(reply.nodes) && reply.nodes.some((node) => node.id === graphSelectedId)
+              if (!exists) setGraphSelectedId('')
+            }
+          } else {
+            setGraphError((reply && reply.reason) || t('graph.failed'))
+          }
+        }).then(() => {
+          graphLoading.current = false
+          if (alive.current) setGraphBusy(false)
+        })
+      }
+
+      React.useEffect(() => {
+        if (tab !== 'graph') return
+        if (graphAsked.current) return
+        if (!status || status.ok !== true) return
+        graphAsked.current = true
+        loadGraph(false)
+      }, [tab, status, graph])
+
       const rememberQuery = (modeValue, queryValue) => {
         const text = String(queryValue || '').trim()
         if (text === '' || modeValue === 'ledger') return
@@ -1361,6 +2234,32 @@ window.__ModuleLoader__.load({
       const copyTray = () => {
         if (selected.length === 0) return
         copyTo('tray', trayText(selected, template, t))
+      }
+
+      const saveCollection = () => {
+        if (selected.length === 0) return
+        const fallback = t('collections.defaultName').replace('{n}', String(collections.length + 1))
+        const name = (collectionName.trim() || fallback).slice(0, 60)
+        const next = [
+          { id: 'c-' + Date.now().toString(36), name, items: selected.slice(), at: new Date().toISOString() },
+        ].concat(collections.filter((item) => item.name !== name)).slice(0, MAX_COLLECTIONS)
+        writeSharedCollections(next)
+        setCollectionName('')
+        setNotice(t('collections.saved').replace('{name}', name))
+      }
+      const loadCollection = (collection) => {
+        if (!collection || !Array.isArray(collection.items)) return
+        setSelected(collection.items)
+        setTab('search')
+        setNotice(t('collections.loaded').replace('{name}', collection.name))
+      }
+      const removeCollection = (id) => {
+        writeSharedCollections(collections.filter((item) => item.id !== id))
+        setNotice(t('collections.removed'))
+      }
+      const copyCollection = (collection) => {
+        if (!collection || !Array.isArray(collection.items)) return
+        copyTo('collection:' + collection.id, trayText(collection.items, template, t))
       }
       const clearResults = () => {
         runSeq.current += 1
@@ -1587,34 +2486,68 @@ window.__ModuleLoader__.load({
 
       const header = h(
         'div',
-        { className: 'dsh-oq-hero' },
+        { className: 'dsh-oq-topbar' },
         h(
           'div',
-          { className: 'dsh-oq-hero-text' },
-          h('div', { className: 'dsh-oq-title' }, t('tab.title')),
+          { className: 'dsh-oq-brand' },
+          h('span', { className: 'dsh-oq-brandmark', 'aria-hidden': 'true' }, '“'),
           h(
             'div',
-            { className: 'dsh-oq-sub' },
-            h(
-              'button',
-              {
-                type: 'button',
-                className: `dsh-oq-status ${online ? 'ok' : 'bad'}`,
-                title: t('diag.title'),
-                onClick: () => setDiagOpen(true),
-              },
-              h('span', { className: `dsh-oq-dot ${online ? 'ok' : 'bad'}` }),
-              h('span', null, online ? t('status.online') : t('status.offline')),
-              online && serviceVersion !== '' ? h('span', { className: 'dsh-oq-status-version' }, ` · ${serviceVersion}`) : null,
-              indexing ? h('span', { className: 'dsh-oq-status-indexing' }, ` · ${t('diag.indexingYes')}`) : null,
-            ),
+            { className: 'dsh-oq-brandtext' },
+            h('span', { className: 'dsh-oq-eyebrow' }, t('tab.eyebrow')),
+            h('div', { className: 'dsh-oq-title' }, t('tab.title')),
           ),
         ),
         h(
           'div',
-          { className: 'dsh-oq-hero-actions' },
+          { className: 'dsh-oq-topactions' },
+          h(
+            'button',
+            {
+              type: 'button',
+              className: `dsh-oq-status ${online ? 'ok' : 'bad'}`,
+              title: t('diag.title'),
+              onClick: () => setDiagOpen(true),
+            },
+            h('span', { className: `dsh-oq-dot ${online ? 'ok' : 'bad'}` }),
+            h('span', null, online ? t('status.online') : t('status.offline')),
+            online && serviceVersion !== '' ? h('span', { className: 'dsh-oq-status-version' }, ` · ${serviceVersion}`) : null,
+            indexing ? h('span', { className: 'dsh-oq-status-indexing' }, ` · ${t('diag.indexingYes')}`) : null,
+          ),
           h('span', { className: 'dsh-oq-build' }, BUILD_TAG),
           h(Button, { onClick: refresh, disabled: busy !== '' }, busy === 'status' ? t('state.loading') : t('action.refresh')),
+        ),
+      )
+
+      const tabs = h(
+        'div',
+        { className: 'dsh-oq-tabs', role: 'tablist' },
+        ...[
+          ['overview', t('tab.overview')],
+          ['search', t('tab.search')],
+          ['graph', t('tab.graph')],
+          ['connect', t('tab.connect')],
+          ['diag', t('tab.diag')],
+        ].map(([value, label], index) =>
+          h(
+            'button',
+            {
+              key: value,
+              type: 'button',
+              role: 'tab',
+              className: `dsh-oq-tab${tab === value ? ' on' : ''}`,
+              'aria-selected': tab === value ? 'true' : 'false',
+              onClick: () => {
+                setTab(value)
+                if (value === 'graph' && !graphAsked.current && online) {
+                  graphAsked.current = true
+                  loadGraph(false)
+                }
+              },
+            },
+            h('span', { className: 'dsh-oq-tab-index' }, `0${index + 1}`),
+            h('span', null, label),
+          ),
         ),
       )
 
@@ -2308,6 +3241,86 @@ window.__ModuleLoader__.load({
         )
       }
 
+      const collectionsBlock =
+        online && (selected.length > 0 || collections.length > 0)
+          ? h(
+              'div',
+              { className: 'dsh-oq-collections' },
+              h(
+                'div',
+                { className: 'dsh-oq-collections-head' },
+                h('span', { className: 'dsh-oq-tray-title' }, t('collections.title')),
+                h('span', { className: 'dsh-oq-pill' }, String(collections.length)),
+              ),
+              selected.length > 0
+                ? h(
+                    'div',
+                    { className: 'dsh-oq-collections-save' },
+                    h('input', {
+                      id: 'dsh-oq-collection-name',
+                      className: 'dsh-oq-input',
+                      type: 'text',
+                      value: collectionName,
+                      placeholder: t('collections.placeholder'),
+                      'aria-label': t('collections.placeholder'),
+                      onChange: (event) => setCollectionName(event.target.value),
+                      onKeyDown: (event) => {
+                        if (event.key === 'Enter') {
+                          event.preventDefault()
+                          saveCollection()
+                        }
+                      },
+                    }),
+                    h(Button, { primary: true, disabled: selected.length === 0, onClick: saveCollection }, t('collections.save')),
+                  )
+                : null,
+              collections.length === 0
+                ? h('p', { className: 'dsh-oq-scope-note' }, t('collections.empty'))
+                : h(
+                    'div',
+                    { className: 'dsh-oq-collections-list' },
+                    ...collections.map((collection) =>
+                      h(
+                        'span',
+                        { key: 'collection-' + collection.id, className: 'dsh-oq-collection' },
+                        h(
+                          'button',
+                          {
+                            type: 'button',
+                            className: 'dsh-oq-chip dsh-oq-collection-load',
+                            title: collection.name,
+                            onClick: () => loadCollection(collection),
+                          },
+                          collection.name,
+                        ),
+                        h(
+                          'button',
+                          {
+                            type: 'button',
+                            className: 'dsh-oq-x',
+                            title: t('tray.copy'),
+                            'aria-label': t('tray.copy'),
+                            onClick: () => copyCollection(collection),
+                          },
+                          '⧉',
+                        ),
+                        h(
+                          'button',
+                          {
+                            type: 'button',
+                            className: 'dsh-oq-x',
+                            title: t('collections.removed'),
+                            'aria-label': t('collections.removed'),
+                            onClick: () => removeCollection(collection.id),
+                          },
+                          '×',
+                        ),
+                      ),
+                    ),
+                  ),
+            )
+          : null
+
       const tray =
         online && mode !== 'ledger'
           ? h(
@@ -2316,8 +3329,12 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 { className: 'dsh-oq-tray-head' },
-                h('span', { className: 'dsh-oq-tray-title' }, t('tray.title')),
-                h('span', { className: 'dsh-oq-pill' }, `${selected.length} ${t('tray.count')}`),
+                h(
+                  'div',
+                  { className: 'dsh-oq-tray-top' },
+                  h('span', { className: 'dsh-oq-tray-title' }, t('tray.title')),
+                  h('span', { className: 'dsh-oq-pill' }, `${selected.length} ${t('tray.count')}`),
+                ),
                 h(
                   'div',
                   { className: 'dsh-oq-tray-templates' },
@@ -2335,12 +3352,17 @@ window.__ModuleLoader__.load({
                   ),
                 ),
                 h(
-                  Button,
-                  { primary: true, disabled: selected.length === 0, onClick: copyTray },
-                  copiedKey === 'tray' ? t('copied') : t('tray.copy'),
+                  'div',
+                  { className: 'dsh-oq-tray-actions' },
+                  h(
+                    Button,
+                    { primary: true, disabled: selected.length === 0, onClick: copyTray },
+                    copiedKey === 'tray' ? t('copied') : t('tray.copy'),
+                  ),
+                  selected.length > 0 ? h(Button, { onClick: clearSelection }, t('tray.clear')) : null,
                 ),
-                selected.length > 0 ? h(Button, { onClick: clearSelection }, t('tray.clear')) : null,
               ),
+              collectionsBlock,
               selected.length === 0
                 ? h('p', { className: 'dsh-oq-scope-note' }, t('tray.empty'))
                 : h(
@@ -2378,7 +3400,7 @@ window.__ModuleLoader__.load({
       diagnosticRows.push([t('diag.panelVersion'), panelVersion])
       diagnosticRows.push([t('diag.health'), online ? t('status.online') : t('status.offline')])
       diagnosticRows.push([t('diag.indexing'), online ? (indexing ? t('diag.indexingYes') : t('diag.indexingNo')) : '—'])
-      diagnosticRows.push([t('diag.lastBuilt'), online ? String(health.lastBuiltAt || '—') : '—'])
+      diagnosticRows.push([t('diag.lastBuilt'), online ? (timeAgo(health.lastBuiltAt, t) || String(health.lastBuiltAt || '—')) : '—'])
       const injection = health.injection && typeof health.injection === 'object' ? health.injection : null
       diagnosticRows.push([
         t('diag.injection'),
@@ -2394,7 +3416,7 @@ window.__ModuleLoader__.load({
           `token: ${config === null ? 'unknown' : config.hasToken === false ? 'missing' : 'configured'}`,
           `serviceVersion: ${online ? String(health.version || '—') : '—'}`,
           `indexing: ${online ? (indexing ? 'yes' : 'no') : '—'}`,
-          `lastBuiltAt: ${online ? String(health.lastBuiltAt || '—') : '—'}`,
+          `lastBuiltAt: ${online ? (timeAgo(health.lastBuiltAt, t) || String(health.lastBuiltAt || '—')) : '—'}`,
           `injection: ${injection ? `${String(injection.format || '—')}/${String(injection.timing || '—')}` : '—'}`,
         ]
         for (const vault of vaultList) {
@@ -2455,22 +3477,583 @@ window.__ModuleLoader__.load({
           )
         : null
 
+      const dayKey = (date) =>
+        `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+      const activity = (() => {
+        const counts = {}
+        for (const record of recentCitations) {
+          const raw = record ? record.at : null
+          const date = typeof raw === 'number' ? new Date(raw) : typeof raw === 'string' && raw !== '' ? new Date(raw) : null
+          if (!date || Number.isNaN(date.getTime())) continue
+          const key = dayKey(date)
+          counts[key] = (counts[key] || 0) + 1
+        }
+        const days = []
+        for (let offset = 13; offset >= 0; offset -= 1) {
+          const date = new Date()
+          date.setHours(12, 0, 0, 0)
+          date.setDate(date.getDate() - offset)
+          const key = dayKey(date)
+          days.push({ key, label: `${date.getMonth() + 1}/${date.getDate()}`, count: counts[key] || 0 })
+        }
+        return days
+      })()
+      const activityTotal = activity.reduce((sum, day) => sum + day.count, 0)
+      const activityMax = activity.reduce((max, day) => (day.count > max ? day.count : max), 0)
+      const activityBlock = h(
+        'div',
+        { className: 'dsh-oq-activity' },
+        ...activity.map((day) =>
+          h(
+            'div',
+            { key: day.key, className: 'dsh-oq-activity-col', title: `${day.label} · ${day.count}` },
+            h('i', { style: { height: `${activityMax === 0 ? 3 : Math.max(6, Math.round((day.count / activityMax) * 100))}%` } }),
+            h('span', null, day.label),
+          ),
+        ),
+      )
+
+      const runHero = () => {
+        const text = heroQuery.trim()
+        setTab('search')
+        if (text === '') {
+          if (heroInputRef.current && typeof heroInputRef.current.focus === 'function') heroInputRef.current.focus()
+          return
+        }
+        setMode('search')
+        setQuery(text)
+        run({ mode: 'search', query: text })
+      }
+      const runSuggestion = (text) => {
+        setHeroQuery(text)
+        setTab('search')
+        setMode('search')
+        setQuery(text)
+        run({ mode: 'search', query: text })
+      }
+
+      const overviewView = h(
+        'div',
+        { className: 'dsh-oq-overview' },
+        online
+          ? h(
+              'section',
+              { className: 'dsh-oq-hero-panel' },
+              h(
+                'div',
+                { className: 'dsh-oq-hero-copy' },
+                h('p', { className: 'dsh-oq-kicker' }, t('overview.kicker')),
+                h('h2', { className: 'dsh-oq-display' }, t('overview.title')),
+                h('p', { className: 'dsh-oq-lead' }, t('overview.lead')),
+              ),
+              h(
+                'div',
+                { className: 'dsh-oq-hero-search' },
+                h('input', {
+                  className: 'dsh-oq-hero-input',
+                  value: heroQuery,
+                  placeholder: t('overview.placeholder'),
+                  'aria-label': t('overview.placeholder'),
+                  ref: heroInputRef,
+                  onChange: (event) => setHeroQuery(event.target.value),
+                  onKeyDown: (event) => {
+                    if (event && event.key === 'Enter') {
+                      event.preventDefault()
+                      runHero()
+                    }
+                  },
+                }),
+                h(Button, { primary: true, onClick: runHero }, t('overview.search')),
+              ),
+              h(
+                'div',
+                { className: 'dsh-oq-suggestions' },
+                h('span', { className: 'dsh-oq-mini-label' }, t('overview.try')),
+                ...['命名规范', '项目架构', '组件设计', '规则'].map((text) =>
+                  h('button', { key: `suggest-${text}`, type: 'button', className: 'dsh-oq-chip', onClick: () => runSuggestion(text) }, text),
+                ),
+              ),
+            )
+          : h(
+              'section',
+              { className: 'dsh-oq-banner' },
+              h('p', { className: 'dsh-oq-kicker' }, t('status.offline')),
+              h('h2', { className: 'dsh-oq-page-title' }, t('overview.title')),
+              h('p', { className: 'dsh-oq-lead' }, status && typeof status.reason === 'string' && status.reason !== '' ? status.reason : t('hint.offline')),
+              tokenMissing ? h('p', { className: 'dsh-oq-scope-note' }, t('hint.noToken')) : null,
+            ),
+        online ? grid : null,
+        online
+          ? h(
+              'div',
+              { className: 'dsh-oq-dashboard' },
+              h(
+                'section',
+                { className: 'dsh-oq-card-panel' },
+                h(
+                  'div',
+                  { className: 'dsh-oq-card-head' },
+                  h(
+                    'div',
+                    null,
+                    h('p', { className: 'dsh-oq-kicker' }, t('overview.activity')),
+                    h('h3', { className: 'dsh-oq-card-title' }, t('overview.activityTitle')),
+                    h('p', { className: 'dsh-oq-card-sub' }, t('overview.activityLead')),
+                  ),
+                  h('span', { className: 'dsh-oq-pill' }, `${activityTotal} ${t('overview.times')}`),
+                ),
+                activityBlock,
+              ),
+              h(
+                'section',
+                { className: 'dsh-oq-card-panel' },
+                h(
+                  'div',
+                  { className: 'dsh-oq-card-head' },
+                  h(
+                    'div',
+                    null,
+                    h('p', { className: 'dsh-oq-kicker' }, t('stats.topNotes')),
+                    h('h3', { className: 'dsh-oq-card-title' }, t('overview.notesTitle')),
+                  ),
+                  h('span', { className: 'dsh-oq-pill' }, `${topNotes.length}`),
+                ),
+                topNotesBlock || h('p', { className: 'dsh-oq-hint' }, t('overview.noNotes')),
+              ),
+              h(
+                'section',
+                { className: 'dsh-oq-card-panel' },
+                h(
+                  'div',
+                  { className: 'dsh-oq-card-head' },
+                  h(
+                    'div',
+                    null,
+                    h('p', { className: 'dsh-oq-kicker' }, t('recent.title')),
+                    h('h3', { className: 'dsh-oq-card-title' }, t('overview.recentTitle')),
+                  ),
+                  h('button', { type: 'button', className: 'dsh-oq-linkbtn', onClick: () => setTab('search') }, t('overview.openSearch')),
+                ),
+                recentBlock,
+                h('div', { className: 'dsh-oq-divider' }),
+                h('p', { className: 'dsh-oq-hint' }, t('scope.presetHint')),
+              ),
+            )
+          : null,
+      )
+
+      const searchView = h(
+        'div',
+        { className: 'dsh-oq-search-page' },
+        h(
+          'div',
+          { className: 'dsh-oq-page-head' },
+          h(
+            'div',
+            null,
+            h('p', { className: 'dsh-oq-kicker' }, t('search.kicker')),
+            h('h2', { className: 'dsh-oq-page-title' }, t('search.title')),
+            h('p', { className: 'dsh-oq-lead' }, t('search.lead')),
+          ),
+          h(
+            'div',
+            { className: 'dsh-oq-page-meta' },
+            h('span', { className: 'dsh-oq-pill' }, t(`mode.${mode}`)),
+            h('span', { className: 'dsh-oq-pill' }, sources.length === 0 ? t('sources.all') : `${sources.length} ${t('sources.selected')}`),
+          ),
+        ),
+        h(
+          'div',
+          { className: 'dsh-oq-work' },
+          h(
+            'div',
+            { className: 'dsh-oq-maincol' },
+            online ? scopeBlock : null,
+            commandDeck,
+            error !== '' ? h('p', { className: 'dsh-oq-err' }, error) : null,
+            notice !== '' ? h('p', { className: 'dsh-oq-notice' }, notice) : null,
+            h('div', { className: 'dsh-oq-list' }, body),
+          ),
+          online ? tray : null,
+        ),
+      )
+
+      const graphNode =
+        graph && Array.isArray(graph.nodes) ? graph.nodes.find((node) => node && node.id === graphSelectedId) || null : null
+      const graphNeighbors =
+        graphNode && graph && Array.isArray(graph.links)
+          ? graph.links
+              .filter((link) => link && (link.source === graphNode.id || link.target === graphNode.id))
+              .map((link) => {
+                const id = link.source === graphNode.id ? link.target : link.source
+                const node = graph.nodes.find((item) => item && item.id === id) || null
+                return node ? { node, kind: link.kind || 'link' } : null
+              })
+              .filter(Boolean)
+              .slice(0, 12)
+          : []
+      const graphVaultChoices = graph && Array.isArray(graph.vaults) && graph.vaults.length > 0 ? graph.vaults : vaultList
+      const openGraphNode = (node) => {
+        if (!node || node.unresolved) return
+        if (openExternal(obsidianUri({ vault: node.vault, path: node.path, title: node.label }))) setNotice('')
+        else setNotice(t('error.openFailed'))
+      }
+
+      const graphView = h(
+        'div',
+        { className: 'dsh-oq-graph-page' },
+        h(
+          'div',
+          { className: 'dsh-oq-page-head' },
+          h(
+            'div',
+            null,
+            h('p', { className: 'dsh-oq-kicker' }, t('graph.kicker')),
+            h('h2', { className: 'dsh-oq-page-title' }, t('graph.title')),
+            h('p', { className: 'dsh-oq-lead' }, t('graph.lead')),
+          ),
+          h(
+            'div',
+            { className: 'dsh-oq-page-meta' },
+            h('span', { className: 'dsh-oq-pill' }, `${graph ? graph.totalNodes : '—'} ${t('graph.nodes')}`),
+            h('span', { className: 'dsh-oq-pill' }, `${graph ? graph.totalLinks : '—'} ${t('graph.links')}`),
+          ),
+        ),
+        online
+          ? h(
+              'div',
+              { className: 'dsh-oq-graph-shell' },
+              h(
+                'section',
+                { className: 'dsh-oq-card-panel dsh-oq-graph-card' },
+                h(
+                  'div',
+                  { className: 'dsh-oq-graph-toolbar' },
+                  h(
+                    'label',
+                    { className: 'dsh-oq-graph-control' },
+                    h('span', null, t('graph.vault')),
+                    h(
+                      'select',
+                      {
+                        className: 'dsh-oq-graph-select',
+                        value: graphVault,
+                        onChange: (event) => {
+                          const value = event && event.target ? event.target.value : ''
+                          setGraphVault(value)
+                          graphAsked.current = true
+                          loadGraph(true, value)
+                        },
+                      },
+                      h('option', { value: '' }, t('graph.allVaults')),
+                      ...graphVaultChoices.map((vault) =>
+                        h('option', { key: `graph-vault-${String(vault.id || vault.name)}`, value: String(vault.name || vault.id || '') }, String(vault.name || vault.id || '')),
+                      ),
+                    ),
+                  ),
+                  h('input', {
+                    className: 'dsh-oq-input dsh-oq-graph-search',
+                    value: graphQuery,
+                    placeholder: t('graph.search'),
+                    'aria-label': t('graph.search'),
+                    onChange: (event) => setGraphQuery(event.target.value),
+                  }),
+                  h(
+                    'label',
+                    { className: 'dsh-oq-check' },
+                    h('input', {
+                      type: 'checkbox',
+                      checked: graphUnresolved,
+                      onChange: (event) => {
+                        const value = !!(event && event.target && event.target.checked)
+                        setGraphUnresolved(value)
+                        graphAsked.current = true
+                        loadGraph(true, graphVault, value)
+                      },
+                    }),
+                    t('graph.unresolved'),
+                  ),
+                  h(
+                    Button,
+                    {
+                      onClick: () => {
+                        setGraphLabels((value) => !value)
+                        graphAsked.current = true
+                      },
+                    },
+                    `${t('graph.labels')}${graphLabels ? ' ✓' : ''}`,
+                  ),
+                  h(Button, { onClick: () => setGraphEpoch((value) => value + 1) }, t('graph.relayout')),
+                  h(Button, { onClick: () => setGraphFit((value) => value + 1) }, t('graph.fit')),
+                ),
+                graphError !== '' ? h('p', { className: 'dsh-oq-err' }, graphError) : null,
+                graphBusy && !graph
+                  ? h('div', { className: 'dsh-oq-graph-loading' }, h('p', { className: 'dsh-oq-hint' }, t('state.loading')))
+                  : h(GraphView, {
+                      graph,
+                      selectedId: graphSelectedId,
+                      query: graphQuery,
+                      showLabels: graphLabels,
+                      fitSignal: graphFit,
+                      epoch: graphEpoch,
+                      t,
+                      onSelect: setGraphSelectedId,
+                      onOpen: openGraphNode,
+                    }),
+              ),
+              h(
+                'aside',
+                { className: 'dsh-oq-graph-side' },
+                h(
+                  'div',
+                  { className: 'dsh-oq-card-panel' },
+                  h('p', { className: 'dsh-oq-kicker' }, t('graph.details')),
+                  graphNode
+                    ? h(
+                        'div',
+                        { className: 'dsh-oq-graph-detail' },
+                        h('h3', { className: 'dsh-oq-graph-title' }, graphNode.label || '—'),
+                        h('p', { className: 'dsh-oq-meta' }, `${String(graphNode.vault || '—')}${graphNode.path ? ` · ${String(graphNode.path)}` : ''}`),
+                        Array.isArray(graphNode.tags) && graphNode.tags.length > 0
+                          ? h(
+                              'div',
+                              { className: 'dsh-oq-chiprow' },
+                              ...graphNode.tags.slice(0, 8).map((tag) => h('span', { key: `node-tag-${tag}`, className: 'dsh-oq-chip' }, `#${tag}`)),
+                            )
+                          : null,
+                        h('p', { className: 'dsh-oq-card-sub' }, `${t('graph.degree')} ${String(graphNode.degree || 0)}`),
+                        h(
+                          'div',
+                          { className: 'dsh-oq-actions' },
+                          h(Button, { primary: true, onClick: () => openGraphNode(graphNode) }, t('graph.open')),
+                          h(Button, { onClick: () => copyTo('graph:wiki', wikiLink({ path: graphNode.path, title: graphNode.label })) }, copiedKey === 'graph:wiki' ? t('copied') : t('hit.wikilink')),
+                          h(Button, { onClick: () => runSuggestion(graphNode.label) }, t('mode.search')),
+                        ),
+                        graphNeighbors.length > 0
+                          ? h(
+                              'div',
+                              { className: 'dsh-oq-neighbors' },
+                              h('p', { className: 'dsh-oq-sec' }, t('graph.neighbors')),
+                              ...graphNeighbors.map(({ node, kind }) =>
+                                h(
+                                  'button',
+                                  {
+                                    key: `neighbor-${node.id}`,
+                                    type: 'button',
+                                    className: 'dsh-oq-neighbor',
+                                    onClick: () => setGraphSelectedId(node.id),
+                                  },
+                                  h('span', null, node.label || '—'),
+                                  h('em', null, kind === 'unresolved' ? t('graph.unresolvedShort') : ''),
+                                ),
+                              ),
+                            )
+                          : null,
+                      )
+                    : h(
+                        'div',
+                        null,
+                        h('p', { className: 'dsh-oq-hint' }, graph ? t('graph.pickHint') : t('graph.loadHint')),
+                        graph
+                          ? h(
+                              'p',
+                              { className: 'dsh-oq-card-sub' },
+                              `${String(graph.totalNodes)} ${t('graph.nodes')} · ${String(graph.totalLinks)} ${t('graph.links')}${graph.truncated ? ` · ${t('graph.truncated')}` : ''}`,
+                            )
+                          : null,
+                      ),
+                ),
+              ),
+            )
+          : h('p', { className: 'dsh-oq-hint' }, t('hint.offline')),
+      )
+
+      const diagnosticsView = h(
+        'div',
+        { className: 'dsh-oq-diag-page' },
+        h(
+          'div',
+          { className: 'dsh-oq-page-head' },
+          h(
+            'div',
+            null,
+            h('p', { className: 'dsh-oq-kicker' }, t('diag.kicker')),
+            h('h2', { className: 'dsh-oq-page-title' }, t('diag.title')),
+            h('p', { className: 'dsh-oq-lead' }, t('diag.lead')),
+          ),
+          h(Button, { onClick: () => copyTo('diag', diagnosticsText()) }, copiedKey === 'diag' ? t('diag.copied') : t('diag.copy')),
+        ),
+        h(
+          'div',
+          { className: 'dsh-oq-diag-grid' },
+          h(
+            'section',
+            { className: 'dsh-oq-card-panel' },
+            h('p', { className: 'dsh-oq-sec' }, t('diag.health')),
+            h(
+              'dl',
+              { className: 'dsh-oq-kv' },
+              ...diagnosticRows.map(([label, value], index) => [
+                h('dt', { key: `dt-${index}` }, label),
+                h('dd', { key: `dd-${index}` }, value),
+              ]),
+            ),
+          ),
+          h(
+            'section',
+            { className: 'dsh-oq-card-panel' },
+            h('p', { className: 'dsh-oq-sec' }, t('diag.vaultErrors')),
+            vaultErrors.length === 0
+              ? h('p', { className: 'dsh-oq-hint' }, t('diag.noErrors'))
+              : vaultErrors.map((vault, index) =>
+                  h('p', { key: `vault-error-${index}`, className: 'dsh-oq-err' }, `${String(vault.name || vault.id || '—')}: ${vault.error}`),
+                ),
+            h(
+              'div',
+              { className: 'dsh-oq-actions' },
+              h(Button, { onClick: () => setDiagOpen(true) }, t('diag.open')),
+            ),
+          ),
+        ),
+      )
+
+      const openObsidian = () => {
+        if (!openExternal('obsidian://open')) setNotice(t('error.openFailed'))
+      }
+      const connectChecks = [
+        { ok: online, label: t('connect.check.service'), value: online ? t('connect.check.online') : t('connect.check.offline') },
+        { ok: !tokenMissing, label: t('connect.check.token'), value: tokenMissing ? t('connect.check.missing') : config && config.hasToken ? t('connect.check.ready') : t('connect.check.unknown') },
+        { ok: vaultList.length > 0, label: t('connect.check.vaults'), value: t('connect.check.vaultCount').replace('{n}', String(vaultList.length)) },
+        { ok: Boolean(health.lastBuiltAt), label: t('connect.check.index'), value: health.lastBuiltAt ? timeAgo(health.lastBuiltAt, t) : t('connect.check.notIndexed') },
+      ]
+      const copyConnect = (key, text, label) =>
+        h(Button, { onClick: () => copyTo(key, text) }, copiedKey === key ? t('copied') : label)
+      const setupStep = (number, title, body, actions) =>
+        h(
+          'div',
+          { className: 'dsh-oq-step' },
+          h('span', { className: 'dsh-oq-step-no' }, number),
+          h('div', { className: 'dsh-oq-step-body' }, h('h3', null, title), h('p', null, body), h('div', { className: 'dsh-oq-actions' }, ...actions)),
+        )
+      const usageCard = (title, body, onClick) =>
+        h(
+          'button',
+          { type: 'button', className: 'dsh-oq-usage-card', onClick },
+          h('b', null, title),
+          h('span', null, body),
+        )
+      const helpItem = (title, body) => h('details', { className: 'dsh-oq-help-item' }, h('summary', null, title), h('p', null, body))
+      const installCommand = ['dsh', 'plugin', '--profile', 'web', 'add', 'https://' + 'github.com/kleinklein0824/dsh-obsidian-quote/releases/download/v0.2.7/dsh-obsidian-quote-panel-0.5.1.tgz'].join(' ')
+      const connectView = h(
+        'div',
+        { className: 'dsh-oq-connect-page' },
+        h(
+          'div',
+          { className: 'dsh-oq-page-head' },
+          h(
+            'div',
+            null,
+            h('p', { className: 'dsh-oq-kicker' }, t('connect.kicker')),
+            h('h2', { className: 'dsh-oq-page-title' }, t('connect.title')),
+            h('p', { className: 'dsh-oq-lead' }, t('connect.lead')),
+          ),
+          h(
+            'div',
+            { className: 'dsh-oq-actions' },
+            h(Button, { onClick: () => refresh() }, t('connect.refresh')),
+            h(Button, { primary: true, onClick: openObsidian }, t('connect.openObsidian')),
+            h(Button, { onClick: () => openExternal('https://' + 'github.com/kleinklein0824/dsh-obsidian-quote#readme') }, t('connect.docs')),
+          ),
+        ),
+        h(
+          'div',
+          { className: 'dsh-oq-connect-checks' },
+          ...connectChecks.map((check, index) =>
+            h(
+              'div',
+              { key: 'connect-check-' + index, className: 'dsh-oq-connect-check' },
+              h('span', { className: `dsh-oq-dot ${check.ok ? 'ok' : 'bad'}` }),
+              h('span', { className: 'dsh-oq-connect-label' }, check.label),
+              h('b', null, check.value),
+            ),
+          ),
+        ),
+        h(
+          'div',
+          { className: 'dsh-oq-connect-grid' },
+          h(
+            'section',
+            { className: 'dsh-oq-card-panel' },
+            h('p', { className: 'dsh-oq-sec' }, t('connect.steps')),
+            setupStep('01', t('connect.step1.title'), t('connect.step1.body'), [
+              copyConnect('connect:id', 'vault-quote', t('connect.copyId')),
+              h(Button, { onClick: openObsidian }, t('connect.openObsidian')),
+            ]),
+            setupStep('02', t('connect.step2.title'), t('connect.step2.body'), [
+              copyConnect('connect:config', (config && config.tokenPath) || '~/.obsidian-quote/config.json', t('connect.copyConfig')),
+              h(Button, { onClick: openObsidian }, t('connect.openObsidian')),
+            ]),
+            setupStep('03', t('connect.step3.title'), t('connect.step3.body'), [
+              h(Button, { onClick: () => setTab('diag') }, t('connect.openDiag')),
+            ]),
+            setupStep('04', t('connect.step4.title'), t('connect.step4.body'), [
+              copyConnect('connect:panel', 'dsh-obsidian-quote-panel', t('connect.copyPanel')),
+              copyConnect('connect:install', installCommand, t('connect.copyInstall')),
+            ]),
+          ),
+          h(
+            'div',
+            { className: 'dsh-oq-connect-side' },
+            h(
+              'section',
+              { className: 'dsh-oq-card-panel' },
+              h('p', { className: 'dsh-oq-sec' }, t('connect.usage')),
+              h(
+                'div',
+                { className: 'dsh-oq-usage-list' },
+                usageCard(t('connect.use.search'), t('connect.use.searchBody'), () => setTab('search')),
+                usageCard(t('connect.use.graph'), t('connect.use.graphBody'), () => {
+                  setTab('graph')
+                  if (!graphAsked.current && online) {
+                    graphAsked.current = true
+                    loadGraph(false)
+                  }
+                }),
+                usageCard(t('connect.use.diag'), t('connect.use.diagBody'), () => setTab('diag')),
+                usageCard(t('connect.use.sets'), t('connect.use.setsBody'), () => setTab('search')),
+              ),
+            ),
+            h(
+              'section',
+              { className: 'dsh-oq-card-panel' },
+              h('p', { className: 'dsh-oq-sec' }, t('connect.help')),
+              helpItem(t('connect.help.offline'), t('connect.help.offlineBody')),
+              helpItem(t('connect.help.token'), t('connect.help.tokenBody')),
+              helpItem(t('connect.help.vaults'), t('connect.help.vaultsBody')),
+              helpItem(t('connect.help.graph'), t('connect.help.graphBody')),
+              helpItem(t('connect.help.port'), t('connect.help.portBody')),
+              helpItem(t('connect.help.install'), t('connect.help.installBody')),
+            ),
+          ),
+        ),
+      )
+
       return h(
         'div',
         { className: 'dsh-oq-root', onKeyDown },
         header,
-        online ? grid : null,
-        online ? scopeBlock : null,
-        commandDeck,
-        error !== '' ? h('p', { className: 'dsh-oq-err' }, error) : null,
-        notice !== '' ? h('p', { className: 'dsh-oq-notice' }, notice) : null,
-        online ? tray : null,
-        h('div', { className: 'dsh-oq-list' }, body),
+        tabs,
+        h('section', { className: `dsh-oq-panel${tab === 'overview' ? ' is-active' : ''}`, role: 'tabpanel' }, overviewView),
+        h('section', { className: `dsh-oq-panel${tab === 'search' ? ' is-active' : ''}`, role: 'tabpanel' }, searchView),
+        h('section', { className: `dsh-oq-panel${tab === 'graph' ? ' is-active' : ''}`, role: 'tabpanel' }, graphView),
+        h('section', { className: `dsh-oq-panel${tab === 'connect' ? ' is-active' : ''}`, role: 'tabpanel' }, connectView),
+        h('section', { className: `dsh-oq-panel${tab === 'diag' ? ' is-active' : ''}`, role: 'tabpanel' }, diagnosticsView),
         h(
           'div',
           { className: 'dsh-oq-foot' },
           h('span', null, t('hint.readonly')),
           tokenMissing ? h('span', { className: 'dsh-oq-foot-warn' }, t('hint.noToken')) : null,
+          h('span', { className: 'dsh-oq-foot-keys' }, t('hint.keys')),
           h('button', { type: 'button', className: 'dsh-oq-linkbtn', onClick: () => setDiagOpen(true) }, t('diag.title')),
         ),
         diagnostics,

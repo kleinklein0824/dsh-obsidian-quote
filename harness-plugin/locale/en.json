@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Obsidian Knowledge Base",
-    "description": "Reads the local Obsidian knowledge base: pick the vaults or sub-folders that take part in a query, then run read-only search, context, rule, and brief lookups over the obsidian-quote service."
+    "description": "Turn local Obsidian vaults into citable context: a wide dashboard, five read-only retrieval modes, rules and briefs, an interactive wikilink graph, named citation sets and a connect guide — local, read-only, no token in the browser."
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "dsh-obsidian-quote-panel",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
-  "description": "Obsidian knowledge base for the harness: a left-rail panel and a right-sidebar tab over the obsidian-quote service — status, vault/folder scope picking, read-only search, context, rules, brief, ledger, and a citation tray with copy/wikilink actions.",
+  "description": "Obsidian knowledge base for the harness: a wide citation desk with an overview dashboard, five read-only retrieval modes, named citation sets, an interactive wikilink graph, a setup guide for the Obsidian plugin, and connection diagnostics — all local and read-only.",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -17,7 +17,8 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "icon.svg"
+    "icon.svg",
+    "graph.js"
   ],
   "dsh": {
     "bundle": {

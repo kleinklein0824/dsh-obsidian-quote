@@ -1,5 +1,13 @@
 # Changelog
 
+## DeepSeek Harness panel 0.7.0 — 2026-12-01 (Citation Desk)
+
+- Add the Overview, Graph and Connect pages to the existing retrieval, citation and diagnostics workflows; allow named citation sets in the local browser.
+- Build a bounded, read-only wikilink graph from registered local vaults. Return vault-relative paths and graph metadata only; do not write to notes or transmit note bodies to a remote service.
+- Update the README with three reviewed 0.7.0 screenshots, version-aware captions and corrected installation instructions.
+- Keep the Harness package independently versioned. Obsidian remains Vault Quote 0.2.10 (`vault-quote`), Codex remains 0.1.6, and the shared service API and connection settings are unchanged.
+- Client renderer probe: 111/111. Isolated graph fixture and package dry-run verified; see [Harness 0.7.0 release notes](RELEASE-NOTES-HARNESS-0.7.0.md).
+
 ## DeepSeek Harness panel 0.6.0 — 2026-12-01 (Quote desk)
 
 - Upgrade the DeepSeek panel from a query form to a quote desk: highlight and sort search hits, show source breakdowns, expand excerpts, copy text, create wikilinks, open notes, and collect citations across queries.

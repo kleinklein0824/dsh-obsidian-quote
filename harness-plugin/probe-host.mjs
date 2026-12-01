@@ -223,6 +223,26 @@ const record = (name, ok, detail) => {
   )
 }
 
+// 5d. graph — the wikilink constellation, built read-only in the Host.
+{
+  const { status, json } = await post({ method: 'graph', args: { limit: 80 } })
+  const nodes = json?.nodes
+  const links = json?.links
+  const ok = status === 200 && json?.ok === true && Array.isArray(nodes) && Array.isArray(links)
+  record(
+    'graph returns nodes and links',
+    ok,
+    ok ? `nodes=${nodes.length} links=${links.length} took=${json.tookMs}ms` : `reason=${json?.reason}`,
+  )
+  if (ok) {
+    const relative = nodes.every((node) => typeof node.path === 'string' && !/^([a-zA-Z]:[\\/]|\/)/.test(node.path))
+    record('graph never leaks absolute vault paths', relative, relative ? 'all relative' : 'absolute path found')
+    const ids = new Set(nodes.map((node) => node.id))
+    const resolved = links.every((link) => ids.has(link.source) && ids.has(link.target))
+    record('graph links point at known nodes', resolved, `${links.length} link(s)`)
+  }
+}
+
 // 6. cross-origin refusal
 {
   const { status, json } = await post({ method: 'status' }, { origin: 'http://evil.example.com' })
