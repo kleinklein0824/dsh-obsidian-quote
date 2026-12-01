@@ -46,7 +46,7 @@ window.__ModuleLoader__.load({
      * without anyone reading devtools. Bump it whenever the rendered shape
      * changes in a way a user would notice.
      */
-    const BUILD_TAG = 'v0.5.1 · i18n'
+    const BUILD_TAG = 'v0.6.0 · quote-desk'
 
     /**
      * Dictionaries live in the bundle: the Client half is one plain-JS file
@@ -124,6 +124,81 @@ window.__ModuleLoader__.load({
         'vaults.docs': '篇',
         'stats.citations': '次',
         'context.snippets': '段',
+        'mode.ledger': '台账',
+        'scope.presets': '范围预设',
+        'scope.presetSave': '存为预设',
+        'scope.presetName': '预设名称',
+        'scope.presetPlaceholder': '例如：前端规范',
+        'scope.presetEmpty': '还没有预设：选好范围后点「存为预设」。',
+        'scope.presetDelete': '删除这个预设',
+        'scope.presetHint': '预设只保存在本机浏览器。',
+        'recent.title': '最近查询',
+        'recent.empty': '还没有查询记录。',
+        'recent.clear': '清空记录',
+        'search.summary': '结果',
+        'search.breakdown': '来源分布',
+        'sort.score': '相关度',
+        'sort.updated': '更新时间',
+        'hit.copy': '复制',
+        'hit.wikilink': '双链',
+        'hit.open': '打开',
+        'hit.select': '加入引用篮',
+        'hit.deselect': '移出引用篮',
+        'hit.expand': '展开全文',
+        'hit.collapse': '收起',
+        'copied': '已复制',
+        'copy.failed': '复制失败，请手动选择文本。',
+        'tray.title': '引用篮',
+        'tray.empty': '点卡片右上角的 + 把片段收进来；引用篮跨查询保留。',
+        'tray.count': '条',
+        'tray.markdown': 'Markdown',
+        'tray.prompt': '提示词',
+        'tray.plain': '纯文本',
+        'tray.copy': '复制全部',
+        'tray.clear': '清空',
+        'tray.remove': '移出引用篮',
+        'cite.header': '引用片段',
+        'cite.promptIntro': '请参考以下本地知识库片段：',
+        'cite.source': '来源',
+        'ledger.title': '引用台账',
+        'ledger.hint': '台账展示本机服务记录的检索与引用统计。',
+        'ledger.totalQueries': '检索次数',
+        'ledger.totalCitations': '引用片段',
+        'ledger.recent': '最近引用',
+        'ledger.notes': '笔记',
+        'ledger.perQuery': '平均每查',
+        'ledger.vaultDist': '知识库分布',
+        'ledger.noVaults': '还没有知识库分布数据。',
+        'ledger.privacy': '台账只存在本机，服务不会上传。',
+        'ledger.empty': '还没有引用记录：先做一次检索。',
+        'diag.title': '连接诊断',
+        'diag.endpoint': '接入地址',
+        'diag.hasToken': '接入令牌',
+        'diag.tokenYes': '已配置',
+        'diag.tokenNo': '未配置',
+        'diag.tokenPath': '令牌文件',
+        'diag.panelVersion': '面板版本',
+        'diag.serviceVersion': '服务版本',
+        'diag.indexing': '索引状态',
+        'diag.indexingYes': '索引中',
+        'diag.indexingNo': '空闲',
+        'diag.lastBuilt': '上次索引',
+        'diag.injection': '注入格式',
+        'diag.vaultErrors': '知识库异常',
+        'diag.noErrors': '没有异常',
+        'diag.copy': '复制诊断',
+        'diag.copied': '已复制诊断',
+        'diag.close': '关闭',
+        'diag.health': '服务健康',
+        'diag.notLoaded': '未读取',
+        'time.justNow': '刚刚',
+        'time.minutes': '分钟前',
+        'time.hours': '小时前',
+        'time.days': '天前',
+        'common.remove': '移除',
+        'context.copy': '复制上下文',
+        'brief.stack': '技术栈',
+        'error.openFailed': '无法打开 Obsidian：可能没有安装，或浏览器拦截了新窗口。',
       },
       en: {
         'tab.title': 'Knowledge',
@@ -195,6 +270,81 @@ window.__ModuleLoader__.load({
         'error.needStack': 'Name a stack, for example typescript, react.',
         'vaults.docs': 'notes',
         'stats.citations': 'uses',
+        'mode.ledger': 'Ledger',
+        'scope.presets': 'Presets',
+        'scope.presetSave': 'Save preset',
+        'scope.presetName': 'Preset name',
+        'scope.presetPlaceholder': 'e.g. frontend rules',
+        'scope.presetEmpty': 'No presets yet: choose a scope, then save it.',
+        'scope.presetDelete': 'Delete this preset',
+        'scope.presetHint': 'Presets live in this browser only.',
+        'recent.title': 'Recent',
+        'recent.empty': 'No queries yet.',
+        'recent.clear': 'Clear history',
+        'search.summary': 'Results',
+        'search.breakdown': 'By source',
+        'sort.score': 'Score',
+        'sort.updated': 'Updated',
+        'hit.copy': 'Copy',
+        'hit.wikilink': 'Wikilink',
+        'hit.open': 'Open',
+        'hit.select': 'Add to quote tray',
+        'hit.deselect': 'Remove from quote tray',
+        'hit.expand': 'Show more',
+        'hit.collapse': 'Show less',
+        'copied': 'Copied',
+        'copy.failed': 'Copy failed; select the text manually.',
+        'tray.title': 'Quote tray',
+        'tray.empty': 'Use + on a card to collect a snippet; the tray survives new queries.',
+        'tray.count': 'items',
+        'tray.markdown': 'Markdown',
+        'tray.prompt': 'Prompt',
+        'tray.plain': 'Plain',
+        'tray.copy': 'Copy all',
+        'tray.clear': 'Clear',
+        'tray.remove': 'Remove from tray',
+        'cite.header': 'Quoted snippets',
+        'cite.promptIntro': 'Use these local knowledge-base snippets:',
+        'cite.source': 'Source',
+        'ledger.title': 'Citation ledger',
+        'ledger.hint': 'The ledger reads the local service’s query and citation counters.',
+        'ledger.totalQueries': 'Searches',
+        'ledger.totalCitations': 'Citations',
+        'ledger.recent': 'Recent citations',
+        'ledger.notes': 'Notes',
+        'ledger.perQuery': 'Per search',
+        'ledger.vaultDist': 'By vault',
+        'ledger.noVaults': 'No vault distribution yet.',
+        'ledger.privacy': 'The ledger stays on this machine; nothing is uploaded.',
+        'ledger.empty': 'No citations yet: run a search first.',
+        'diag.title': 'Diagnostics',
+        'diag.endpoint': 'Endpoint',
+        'diag.hasToken': 'Access token',
+        'diag.tokenYes': 'configured',
+        'diag.tokenNo': 'missing',
+        'diag.tokenPath': 'Token file',
+        'diag.panelVersion': 'Panel version',
+        'diag.serviceVersion': 'Service version',
+        'diag.indexing': 'Indexing',
+        'diag.indexingYes': 'indexing',
+        'diag.indexingNo': 'idle',
+        'diag.lastBuilt': 'Last indexed',
+        'diag.injection': 'Injection',
+        'diag.vaultErrors': 'Vault errors',
+        'diag.noErrors': 'No errors',
+        'diag.copy': 'Copy diagnostics',
+        'diag.copied': 'Diagnostics copied',
+        'diag.close': 'Close',
+        'diag.health': 'Service health',
+        'diag.notLoaded': 'not read',
+        'time.justNow': 'just now',
+        'time.minutes': 'min ago',
+        'time.hours': 'h ago',
+        'time.days': 'd ago',
+        'common.remove': 'Remove',
+        'context.copy': 'Copy context',
+        'brief.stack': 'Stack',
+        'error.openFailed': 'Could not open Obsidian: it may not be installed, or the browser blocked the new window.',
         'context.snippets': 'snippets',
       },
     }
@@ -356,41 +506,107 @@ window.__ModuleLoader__.load({
       return tail === '' ? name : `${name}/${tail}`
     }
     const STYLE_ID = 'dsh-oq-styles'
+    const PANEL_VERSION = '0.6.0'
+    const STATUS_POLL_MS = 30000
+    const PRESET_KEY = 'dsh.oq.presets.v1'
+    const RECENT_KEY = 'dsh.oq.recent.v1'
+    const MAX_PRESETS = 6
+    const MAX_RECENT = 8
+    const COPY_RESET_MS = 1500
+    const TEMPLATES = ['markdown', 'prompt', 'plain']
+
     const CSS = `
-.dsh-oq-root { display:flex; flex-direction:column; gap:10px; height:100%; min-height:0; padding:10px 12px 14px; box-sizing:border-box; font-size:12px; color:var(--dsw-alias-label-primary); }
+.dsh-oq-root { container-type:inline-size; display:flex; flex-direction:column; gap:12px; height:100%; min-height:0; padding:12px 14px 14px; box-sizing:border-box; font-size:12px; color:var(--dsw-alias-label-primary); background:var(--dsw-alias-bg-layer-0); }
 .dsh-oq-main { height:100%; min-height:0; overflow:auto; background:var(--dsw-alias-bg-layer-0); }
-.dsh-oq-main .dsh-oq-root { max-width:760px; margin:0 auto; height:auto; min-height:100%; }
+.dsh-oq-main .dsh-oq-root { max-width:820px; margin:0 auto; height:auto; min-height:100%; }
 .dsh-oq-main .dsh-oq-list { flex:0 0 auto; }
-.dsh-oq-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
-.dsh-oq-title { font-size:13px; font-weight:600; }
-.dsh-oq-sub { color:var(--dsw-alias-label-secondary); font-size:11px; word-break:break-all; }
-.dsh-oq-dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:middle; background:var(--dsw-alias-label-secondary); }
-.dsh-oq-dot.ok { background:var(--dsw-alias-state-success-primary); }
+.dsh-oq-hero { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.dsh-oq-hero-text { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.dsh-oq-title { font-size:15px; font-weight:650; letter-spacing:.01em; line-height:1.2; }
+.dsh-oq-sub { display:flex; align-items:center; gap:6px; flex-wrap:wrap; color:var(--dsw-alias-label-secondary); font-size:11px; }
+.dsh-oq-hero-actions { display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+.dsh-oq-status { display:inline-flex; align-items:center; gap:5px; padding:2px 7px; border-radius:999px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); font-size:10px; line-height:16px; font-variant-numeric:tabular-nums; }
+.dsh-oq-status.ok { color:var(--dsw-alias-state-success-primary); border-color:color-mix(in srgb, var(--dsw-alias-state-success-primary) 40%, var(--dsw-alias-border-l1)); }
+.dsh-oq-status.bad { color:var(--dsw-alias-state-error-primary); border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 40%, var(--dsw-alias-border-l1)); }
+.dsh-oq-status-indexing { color:var(--dsw-alias-state-warn-primary); }
+.dsh-oq-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--dsw-alias-label-secondary); flex:0 0 auto; }
+.dsh-oq-dot.ok { background:var(--dsw-alias-state-success-primary); box-shadow:0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-success-primary) 22%, transparent); }
 .dsh-oq-dot.bad { background:var(--dsw-alias-state-error-primary); }
-.dsh-oq-build { flex:0 0 auto; padding:1px 6px; border-radius:5px; border:1px solid var(--dsw-alias-border-secondary); color:var(--dsw-alias-label-secondary); font-size:9px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dsh-oq-build { flex:0 0 auto; padding:1px 6px; border-radius:5px; border:1px solid var(--dsw-alias-border-secondary); color:var(--dsw-alias-label-secondary); font-size:9px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:nowrap; }
 .dsh-oq-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-.dsh-oq-cell { background:var(--dsw-alias-bg-layer-1); border:1px solid var(--dsw-alias-border-l1); border-radius:6px; padding:6px 8px; min-width:0; }
-.dsh-oq-cell b { display:block; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; }
-.dsh-oq-cell span { color:var(--dsw-alias-label-secondary); font-size:10px; }
-.dsh-oq-modes { display:flex; gap:4px; }
-.dsh-oq-mode { flex:1 1 0; padding:4px 6px; font-size:11px; border-radius:5px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-secondary); }
-.dsh-oq-mode.on { color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-brand-primary); background:var(--dsw-alias-bg-layer-2); }
-.dsh-oq-field { display:flex; flex-direction:column; gap:3px; }
+.dsh-oq-cell { position:relative; background:var(--dsw-alias-bg-layer-1); border:1px solid var(--dsw-alias-border-l1); border-radius:8px; padding:7px 9px 6px; min-width:0; overflow:hidden; }
+.dsh-oq-cell::after { content:''; position:absolute; inset:0 auto 0 0; width:2px; background:var(--dsw-alias-brand-primary); opacity:.28; }
+.dsh-oq-cell.is-accent::after { opacity:.8; }
+.dsh-oq-cell b { display:block; font-size:15px; font-weight:650; font-variant-numeric:tabular-nums; line-height:1.15; }
+.dsh-oq-cell span { display:block; margin-top:2px; color:var(--dsw-alias-label-secondary); font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dsh-oq-command { display:flex; flex-direction:column; gap:9px; border:1px solid var(--dsw-alias-border-l1); border-radius:10px; padding:9px; background:linear-gradient(180deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 5%, var(--dsw-alias-bg-layer-1)), var(--dsw-alias-bg-layer-1)); }
+.dsh-oq-modes { display:flex; gap:2px; padding:3px; border-radius:8px; background:var(--dsw-alias-bg-layer-2); border:1px solid var(--dsw-alias-border-l1); }
+.dsh-oq-mode { flex:1 1 0; min-width:0; padding:5px 8px; font-size:11px; border-radius:6px; cursor:pointer; border:1px solid transparent; background:transparent; color:var(--dsw-alias-label-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dsh-oq-mode:hover { color:var(--dsw-alias-label-primary); background:var(--dsw-alias-bg-layer-3); }
+.dsh-oq-mode.on { color:var(--dsw-alias-label-primary); background:var(--dsw-alias-bg-layer-0); border-color:var(--dsw-alias-border-l1); box-shadow:0 1px 2px color-mix(in srgb, var(--dsw-alias-label-primary) 12%, transparent); font-weight:600; }
+.dsh-oq-recent { display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-height:18px; }
+.dsh-oq-mini-label { color:var(--dsw-alias-label-secondary); font-size:9px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; flex:0 0 auto; }
+.dsh-oq-chiprow { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.dsh-oq-chip { display:inline-flex; align-items:center; gap:4px; max-width:100%; padding:1px 7px; font-size:10px; line-height:17px; border-radius:999px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); }
+.dsh-oq-chip:hover { color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-border-secondary); }
+.dsh-oq-chip.on { color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, var(--dsw-alias-bg-layer-2)); }
+.dsh-oq-chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dsh-oq-preset { display:inline-flex; align-items:center; gap:0; border-radius:999px; }
+.dsh-oq-preset .dsh-oq-chip { border-radius:999px 0 0 999px; border-right:none; }
+.dsh-oq-preset .dsh-oq-x { width:17px; height:19px; border-radius:0 999px 999px 0; border:1px solid var(--dsw-alias-border-l1); border-left:none; background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); line-height:17px; text-align:center; cursor:pointer; padding:0; }
+.dsh-oq-preset .dsh-oq-x:hover { color:var(--dsw-alias-state-error-primary); }
+.dsh-oq-fields { display:flex; flex-direction:column; gap:8px; }
+.dsh-oq-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
 .dsh-oq-field label { color:var(--dsw-alias-label-secondary); font-size:10px; }
-.dsh-oq-input { width:100%; box-sizing:border-box; padding:5px 7px; font-size:12px; border-radius:5px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-1); color:var(--dsw-alias-label-primary); font-family:inherit; }
-.dsh-oq-input:focus { outline:none; border-color:var(--dsw-alias-brand-primary); }
-.dsh-oq-actions { display:flex; gap:6px; }
-.dsh-oq-btn { padding:5px 12px; font-size:11px; border-radius:5px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-primary); }
-.dsh-oq-btn.primary { border-color:var(--dsw-alias-brand-primary); }
+.dsh-oq-input { width:100%; box-sizing:border-box; padding:6px 8px; font-size:12px; border-radius:6px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-0); color:var(--dsw-alias-label-primary); font-family:inherit; transition:border-color .15s ease, box-shadow .15s ease; }
+.dsh-oq-input::placeholder { color:var(--dsw-alias-label-secondary); opacity:.75; }
+.dsh-oq-input:focus { outline:none; border-color:var(--dsw-alias-brand-primary); box-shadow:0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary) 20%, transparent); }
+.dsh-oq-input:disabled { opacity:.55; cursor:not-allowed; }
+.dsh-oq-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.dsh-oq-btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:5px 12px; font-size:11px; line-height:16px; border-radius:6px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-primary); transition:background .15s ease, border-color .15s ease, transform .08s ease; }
+.dsh-oq-btn:hover:not(:disabled) { background:var(--dsw-alias-bg-layer-3); }
+.dsh-oq-btn:active:not(:disabled) { transform:translateY(1px); }
+.dsh-oq-btn.primary { border-color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, var(--dsw-alias-bg-layer-2)); font-weight:600; }
+.dsh-oq-btn.primary:hover:not(:disabled) { background:color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, var(--dsw-alias-bg-layer-2)); }
 .dsh-oq-btn:disabled { opacity:.5; cursor:default; }
-.dsh-oq-hint { margin:0; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.5; }
+.dsh-oq-linkbtn { padding:0; border:none; background:transparent; color:var(--dsw-alias-brand-primary); font:inherit; font-size:10px; cursor:pointer; }
+.dsh-oq-linkbtn:hover { text-decoration:underline; }
+.dsh-oq-hint { margin:0; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
 .dsh-oq-err { margin:0; color:var(--dsw-alias-state-error-primary); font-size:11px; line-height:1.5; word-break:break-word; }
-.dsh-oq-list { flex:1 1 auto; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:8px; }
-.dsh-oq-card { border:1px solid var(--dsw-alias-border-l1); border-radius:6px; background:var(--dsw-alias-bg-layer-1); padding:7px 9px; min-width:0; }
-.dsh-oq-card h4 { margin:0 0 3px; font-size:12px; font-weight:600; word-break:break-word; }
-.dsh-oq-meta { color:var(--dsw-alias-label-secondary); font-size:10px; margin:0 0 4px; word-break:break-all; }
+.dsh-oq-notice { margin:0; color:var(--dsw-alias-state-warn-primary); font-size:10px; line-height:1.45; }
+.dsh-oq-list { flex:1 1 auto; min-height:0; overflow:auto; display:flex; flex-direction:column; gap:8px; padding-bottom:2px; }
+.dsh-oq-result-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; color:var(--dsw-alias-label-secondary); font-size:10px; }
+.dsh-oq-sorts { display:flex; gap:2px; padding:2px; border-radius:6px; background:var(--dsw-alias-bg-layer-2); }
+.dsh-oq-sort { padding:1px 6px; border:none; border-radius:4px; background:transparent; color:var(--dsw-alias-label-secondary); font:inherit; font-size:9px; cursor:pointer; }
+.dsh-oq-sort.on { background:var(--dsw-alias-bg-layer-0); color:var(--dsw-alias-label-primary); }
+.dsh-oq-breakdown { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.dsh-oq-warnings { display:flex; flex-direction:column; gap:2px; padding:5px 7px; border-radius:6px; border:1px dashed color-mix(in srgb, var(--dsw-alias-state-warn-primary) 45%, var(--dsw-alias-border-l1)); background:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 7%, transparent); }
+.dsh-oq-warn { margin:0; color:var(--dsw-alias-state-warn-primary); font-size:10px; line-height:1.4; }
+.dsh-oq-card { border:1px solid var(--dsw-alias-border-l1); border-radius:8px; background:var(--dsw-alias-bg-layer-1); padding:8px 9px; min-width:0; transition:border-color .15s ease, background .15s ease; }
+.dsh-oq-card:hover { border-color:var(--dsw-alias-border-secondary); background:var(--dsw-alias-bg-layer-2); }
+.dsh-oq-hit { display:flex; flex-direction:column; gap:3px; }
+.dsh-oq-hit.is-selected { border-color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 7%, var(--dsw-alias-bg-layer-1)); }
+.dsh-oq-hit-head { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; }
+.dsh-oq-hit-head h4 { margin:0; font-size:12px; font-weight:600; word-break:break-word; line-height:1.35; }
+.dsh-oq-select { flex:0 0 auto; width:18px; height:18px; padding:0; border-radius:50%; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); font-size:12px; line-height:16px; text-align:center; cursor:pointer; }
+.dsh-oq-select:hover { border-color:var(--dsw-alias-brand-primary); color:var(--dsw-alias-brand-primary); }
+.dsh-oq-select.on { border-color:var(--dsw-alias-brand-primary); background:var(--dsw-alias-brand-primary); color:var(--dsw-alias-bg-layer-0); }
+.dsh-oq-meta { display:flex; align-items:center; gap:4px; flex-wrap:wrap; color:var(--dsw-alias-label-secondary); font-size:10px; margin:0; word-break:break-all; }
+.dsh-oq-meta .dsh-oq-sep { opacity:.55; }
+.dsh-oq-score { display:inline-flex; align-items:center; gap:4px; margin-left:auto; flex:0 0 auto; font-variant-numeric:tabular-nums; }
+.dsh-oq-score b { font-weight:600; color:var(--dsw-alias-label-secondary); }
+.dsh-oq-score-bar { display:inline-block; width:44px; height:4px; border-radius:999px; background:var(--dsw-alias-border-l1); overflow:hidden; }
+.dsh-oq-score-bar i { display:block; height:100%; border-radius:999px; background:var(--dsw-alias-brand-primary); }
 .dsh-oq-excerpt { margin:0; font-size:11px; line-height:1.55; white-space:pre-wrap; word-break:break-word; color:var(--dsw-alias-label-primary); }
-.dsh-oq-pre { margin:0; padding:8px 10px; border:1px solid var(--dsw-alias-border-l1); border-radius:6px; background:var(--dsw-alias-bg-layer-1); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.55; white-space:pre-wrap; word-break:break-word; overflow-x:auto; color:var(--dsw-alias-label-primary); }
+.dsh-oq-excerpt.is-clamped { max-height:88px; overflow:hidden; -webkit-mask-image:linear-gradient(180deg, currentColor 72%, transparent); mask-image:linear-gradient(180deg, currentColor 72%, transparent); }
+.dsh-oq-mark { background:color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, transparent); color:inherit; border-radius:2px; padding:0 1px; }
+.dsh-oq-card-actions { display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:2px; opacity:.55; transition:opacity .15s ease; }
+.dsh-oq-card:hover .dsh-oq-card-actions, .dsh-oq-card:focus-within .dsh-oq-card-actions { opacity:1; }
+.dsh-oq-mini { padding:1px 6px; border-radius:4px; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); font:inherit; font-size:9px; line-height:15px; cursor:pointer; }
+.dsh-oq-mini:hover { color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-border-secondary); }
+.dsh-oq-mini.on { color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-brand-primary); background:var(--dsw-alias-bg-layer-3); }
+.dsh-oq-updated { margin-left:auto; color:var(--dsw-alias-label-secondary); font-size:9px; }
+.dsh-oq-pre { margin:0; padding:9px 10px; border:1px solid var(--dsw-alias-border-l1); border-radius:8px; background:var(--dsw-alias-bg-layer-1); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.55; white-space:pre-wrap; word-break:break-word; overflow-x:auto; color:var(--dsw-alias-label-primary); }
 .dsh-oq-sec { margin:2px 0 0; color:var(--dsw-alias-label-secondary); font-size:10px; font-weight:600; letter-spacing:.04em; }
 .dsh-oq-rows { display:flex; flex-direction:column; gap:3px; }
 .dsh-oq-row { display:flex; align-items:baseline; gap:6px; min-width:0; font-size:11px; }
@@ -398,26 +614,87 @@ window.__ModuleLoader__.load({
 .dsh-oq-row-meta { flex:0 0 auto; color:var(--dsw-alias-label-secondary); font-size:10px; font-variant-numeric:tabular-nums; }
 .dsh-oq-pill { flex:0 0 auto; padding:0 5px; border-radius:4px; font-size:9px; line-height:15px; border:1px solid var(--dsw-alias-border-l1); color:var(--dsw-alias-label-secondary); }
 .dsh-oq-pill.on { color:var(--dsw-alias-state-success-primary); border-color:var(--dsw-alias-state-success-primary); }
-.dsh-oq-scope { display:flex; flex-direction:column; gap:4px; border:1px solid var(--dsw-alias-border-l1); border-radius:6px; padding:6px 8px; background:var(--dsw-alias-bg-layer-1); }
-.dsh-oq-scope-head { display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
-.dsh-oq-scope-btn { padding:1px 6px; font-size:10px; line-height:15px; border-radius:4px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-primary); }
+.dsh-oq-scope { display:flex; flex-direction:column; gap:7px; border:1px solid var(--dsw-alias-border-l1); border-radius:9px; padding:8px 9px; background:var(--dsw-alias-bg-layer-1); }
+.dsh-oq-scope-head { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.dsh-oq-scope-head-left { display:flex; align-items:baseline; gap:6px; min-width:0; }
+.dsh-oq-scope-btn { padding:1px 6px; font-size:10px; line-height:16px; border-radius:4px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-primary); }
+.dsh-oq-scope-btn:disabled { opacity:.5; cursor:default; }
 .dsh-oq-scope-list { display:flex; flex-wrap:wrap; gap:4px; }
-.dsh-oq-scope-pick { display:inline-flex; align-items:center; gap:4px; padding:1px 6px; font-size:10px; line-height:16px; border-radius:4px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); max-width:100%; }
-.dsh-oq-scope-pick.on { color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-brand-primary); background:var(--dsw-alias-bg-layer-3); }
-.dsh-oq-tick { width:8px; flex:0 0 8px; text-align:center; font-size:9px; line-height:1; color:var(--dsw-alias-brand-primary); }
+.dsh-oq-scope-pick { display:inline-flex; align-items:center; gap:4px; padding:1px 6px; font-size:10px; line-height:17px; border-radius:999px; cursor:pointer; border:1px solid var(--dsw-alias-border-l1); background:var(--dsw-alias-bg-layer-2); color:var(--dsw-alias-label-secondary); max-width:100%; }
+.dsh-oq-scope-pick.on { color:var(--dsw-alias-label-primary); border-color:var(--dsw-alias-brand-primary); background:color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, var(--dsw-alias-bg-layer-2)); }
+.dsh-oq-tick { width:9px; flex:0 0 9px; text-align:center; font-size:9px; line-height:1; color:var(--dsw-alias-brand-primary); }
 .dsh-oq-scope-pick.off { opacity:.55; }
 .dsh-oq-scope-pick span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dsh-oq-scope-meta { flex:0 0 auto; font-style:normal; font-size:9px; color:var(--dsw-alias-label-secondary); font-variant-numeric:tabular-nums; }
 .dsh-oq-check { width:11px; height:11px; margin:0; accent-color:var(--dsw-alias-brand-primary); }
-.dsh-oq-pick { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; font-size:10px; line-height:16px; border-radius:4px; cursor:pointer; border:1px dashed var(--dsw-alias-border-l1); background:transparent; color:var(--dsw-alias-label-primary); }
+.dsh-oq-pick { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; font-size:10px; line-height:16px; border-radius:5px; cursor:pointer; border:1px dashed var(--dsw-alias-border-l1); background:transparent; color:var(--dsw-alias-label-primary); }
+.dsh-oq-pick:hover:not(:disabled) { border-color:var(--dsw-alias-brand-primary); }
 .dsh-oq-pick:disabled { opacity:.55; cursor:default; }
-.dsh-oq-scope-pick .dsh-oq-x { flex:0 0 auto; width:12px; height:12px; margin-left:2px; border-radius:50%; line-height:11px; text-align:center; font-size:10px; opacity:.65; }
+.dsh-oq-scope-pick .dsh-oq-x { flex:0 0 auto; width:13px; height:13px; margin-left:2px; border:none; border-radius:50%; line-height:12px; text-align:center; font-size:10px; opacity:.65; background:transparent; color:inherit; padding:0; cursor:pointer; }
 .dsh-oq-scope-pick .dsh-oq-x:hover { opacity:1; background:var(--dsw-alias-bg-layer-4); }
 .dsh-oq-scope-note { margin:0; color:var(--dsw-alias-label-secondary); font-size:10px; line-height:1.45; }
 .dsh-oq-badge { display:inline-block; padding:0 5px; margin-right:4px; border-radius:4px; font-size:9px; line-height:15px; border:1px solid var(--dsw-alias-border-l1); color:var(--dsw-alias-label-secondary); }
 .dsh-oq-badge.must { color:var(--dsw-alias-state-error-primary); border-color:var(--dsw-alias-state-error-primary); }
 .dsh-oq-badge.should { color:var(--dsw-alias-state-warn-primary); border-color:var(--dsw-alias-state-warn-primary); }
-.dsh-oq-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--dsw-alias-label-secondary); font-size:10px; }
+.dsh-oq-empty { display:flex; flex-direction:column; align-items:center; gap:7px; padding:14px 8px 8px; text-align:center; }
+.dsh-oq-empty-title { margin:0; color:var(--dsw-alias-label-secondary); font-size:11px; line-height:1.55; }
+.dsh-oq-empty .dsh-oq-rows { align-items:stretch; width:100%; max-width:360px; text-align:left; }
+.dsh-oq-tray { display:flex; flex-direction:column; gap:6px; border:1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 38%, var(--dsw-alias-border-l1)); border-radius:9px; padding:7px 9px; background:var(--dsw-alias-bg-layer-1); }
+.dsh-oq-tray-head { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.dsh-oq-tray-title { font-size:11px; font-weight:600; }
+.dsh-oq-tray-templates { display:flex; gap:2px; margin-left:auto; }
+.dsh-oq-tray-list { display:flex; flex-direction:column; gap:2px; max-height:96px; overflow:auto; }
+.dsh-oq-tray-item { display:flex; align-items:center; gap:6px; min-width:0; font-size:10px; }
+.dsh-oq-tray-item span { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dsh-oq-tray-item .dsh-oq-x { flex:0 0 auto; border:none; background:transparent; color:var(--dsw-alias-label-secondary); cursor:pointer; padding:0 3px; }
+.dsh-oq-ledger { display:flex; flex-direction:column; gap:10px; }
+.dsh-oq-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.dsh-oq-kpi { border:1px solid var(--dsw-alias-border-l1); border-radius:7px; padding:6px 8px; background:var(--dsw-alias-bg-layer-1); min-width:0; }
+.dsh-oq-kpi b { display:block; font-size:14px; font-variant-numeric:tabular-nums; }
+.dsh-oq-kpi span { color:var(--dsw-alias-label-secondary); font-size:9px; }
+.dsh-oq-dist { display:flex; flex-direction:column; gap:4px; }
+.dsh-oq-dist-row { display:grid; grid-template-columns:minmax(0,1fr) 2fr auto; gap:6px; align-items:center; font-size:10px; }
+.dsh-oq-dist-row span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--dsw-alias-label-secondary); }
+.dsh-oq-dist-bar { height:5px; border-radius:999px; background:var(--dsw-alias-bg-layer-2); overflow:hidden; }
+.dsh-oq-dist-bar i { display:block; height:100%; border-radius:999px; background:var(--dsw-alias-brand-primary); opacity:.75; }
+.dsh-oq-dist-row b { font-weight:500; color:var(--dsw-alias-label-secondary); font-variant-numeric:tabular-nums; }
+.dsh-oq-recent-row { display:flex; align-items:baseline; gap:6px; min-width:0; font-size:10px; }
+.dsh-oq-recent-row .dsh-oq-recent-q { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--dsw-alias-label-primary); }
+.dsh-oq-recent-row .dsh-oq-recent-path { flex:0 1 auto; max-width:42%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--dsw-alias-label-secondary); font-size:10px; }
+.dsh-oq-recent-row .dsh-oq-recent-at { flex:0 0 auto; color:var(--dsw-alias-label-secondary); font-size:9px; }
+.dsh-oq-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--dsw-alias-label-secondary); font-size:10px; flex-wrap:wrap; }
+.dsh-oq-foot-warn { color:var(--dsw-alias-state-warn-primary); }
+.dsh-oq-modal { position:fixed; inset:0; z-index:40; display:flex; align-items:center; justify-content:center; padding:16px; background:color-mix(in srgb, var(--dsw-alias-label-primary) 42%, transparent); backdrop-filter:blur(2px); }
+.dsh-oq-sheet { width:min(420px,100%); max-height:min(76vh,560px); overflow:auto; border:1px solid var(--dsw-alias-border-secondary); border-radius:11px; background:var(--dsw-alias-bg-layer-0); box-shadow:0 18px 48px color-mix(in srgb, var(--dsw-alias-label-primary) 36%, transparent); padding:12px; display:flex; flex-direction:column; gap:8px; }
+.dsh-oq-sheet-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.dsh-oq-sheet-head b { font-size:12px; }
+.dsh-oq-sheet-close { border:none; background:transparent; color:var(--dsw-alias-label-secondary); font-size:16px; line-height:1; cursor:pointer; padding:2px 4px; }
+.dsh-oq-kv { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 10px; font-size:10px; }
+.dsh-oq-kv dt { color:var(--dsw-alias-label-secondary); }
+.dsh-oq-kv dd { margin:0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--dsw-alias-label-primary); font-variant-numeric:tabular-nums; }
+.dsh-oq-kv dd.bad { color:var(--dsw-alias-state-error-primary); white-space:normal; }
+.dsh-oq-skeleton { display:flex; flex-direction:column; gap:6px; }
+.dsh-oq-skeleton i { display:block; height:34px; border-radius:7px; background:linear-gradient(90deg, var(--dsw-alias-bg-layer-1) 0%, var(--dsw-alias-bg-layer-2) 50%, var(--dsw-alias-bg-layer-1) 100%); background-size:200% 100%; animation:dsh-oq-shimmer 1.2s linear infinite; }
+@keyframes dsh-oq-shimmer { from { background-position:200% 0; } to { background-position:-200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dsh-oq-skeleton i { animation:none; }
+  .dsh-oq-btn, .dsh-oq-card, .dsh-oq-input { transition:none; }
+}
+@container (max-width: 300px) {
+  .dsh-oq-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dsh-oq-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dsh-oq-mode { padding:5px 4px; font-size:10px; }
+  .dsh-oq-build { display:none; }
+}
+@media (max-width: 520px) {
+  .dsh-oq-root { padding:10px; gap:10px; }
+  .dsh-oq-hero { flex-wrap:wrap; }
+  .dsh-oq-score { margin-left:0; }
+  .dsh-oq-card-actions { opacity:1; }
+}
+@media (hover: none) {
+  .dsh-oq-card-actions { opacity:1; }
+}
 `
 
     /** Mount the style sheet once; returns the disposer. */
@@ -449,9 +726,232 @@ window.__ModuleLoader__.load({
         .catch(() => ({ ok: false, offline: true, reason: 'Host 没有响应。' }))
     }
 
+    /* ------------------------------------------------ persisted local stores */
+
+    function readStoredArray(key) {
+      try {
+        if (typeof localStorage === 'undefined' || localStorage === null) return []
+        const raw = localStorage.getItem(key)
+        if (typeof raw !== 'string' || raw === '') return []
+        const parsed = JSON.parse(raw)
+        return Array.isArray(parsed) ? parsed : []
+      } catch (error) {
+        return []
+      }
+    }
+
+    function writeStoredArray(key, value) {
+      try {
+        if (typeof localStorage === 'undefined' || localStorage === null) return
+        localStorage.setItem(key, JSON.stringify(value))
+      } catch (error) {
+        // Storage may be full or disabled; the in-memory copy still works.
+      }
+    }
+
+    function sanitizePreset(value) {
+      if (value === null || typeof value !== 'object') return null
+      const name = typeof value.name === 'string' ? value.name.trim().slice(0, 40) : ''
+      if (name === '') return null
+      const sources = Array.isArray(value.sources)
+        ? value.sources.filter((item) => typeof item === 'string' && item !== '').slice(0, 30)
+        : []
+      const id = typeof value.id === 'string' && value.id !== '' ? value.id : `p-${name}`
+      return { id, name, sources, at: typeof value.at === 'string' ? value.at : '' }
+    }
+
+    function sanitizeRecent(value) {
+      if (value === null || typeof value !== 'object') return null
+      const q = typeof value.q === 'string' ? value.q.trim().slice(0, 120) : ''
+      if (q === '') return null
+      const mode = ['search', 'context', 'rules', 'brief'].indexOf(value.mode) === -1 ? 'search' : value.mode
+      return { q, mode, at: typeof value.at === 'string' ? value.at : '' }
+    }
+
+    let sharedPresets = readStoredArray(PRESET_KEY).map(sanitizePreset).filter((item) => item !== null).slice(0, MAX_PRESETS)
+    const presetListeners = new Set()
+
+    function readSharedPresets() {
+      return sharedPresets
+    }
+
+    function writeSharedPresets(next) {
+      sharedPresets = Array.isArray(next) ? next.slice(0, MAX_PRESETS) : []
+      writeStoredArray(PRESET_KEY, sharedPresets)
+      for (const listener of presetListeners) listener(sharedPresets)
+    }
+
+    let sharedRecent = readStoredArray(RECENT_KEY).map(sanitizeRecent).filter((item) => item !== null).slice(0, MAX_RECENT)
+    const recentListeners = new Set()
+
+    function readSharedRecent() {
+      return sharedRecent
+    }
+
+    function writeSharedRecent(next) {
+      sharedRecent = Array.isArray(next) ? next.slice(0, MAX_RECENT) : []
+      writeStoredArray(RECENT_KEY, sharedRecent)
+      for (const listener of recentListeners) listener(sharedRecent)
+    }
+
+    /* --------------------------------------------------------------- helpers */
+
+    function hitKey(hit) {
+      const value = hit === null || typeof hit !== 'object' ? {} : hit
+      return [value.vaultId, value.vault, value.path, value.heading, value.title]
+        .filter((part) => typeof part === 'string' && part !== '')
+        .join('\u0001')
+    }
+
+    function hitTitle(hit) {
+      const value = hit === null || typeof hit !== 'object' ? {} : hit
+      if (typeof value.title === 'string' && value.title !== '') return value.title
+      if (typeof value.path === 'string' && value.path !== '') return value.path
+      return '—'
+    }
+
+    function hitWhere(hit) {
+      const value = hit === null || typeof hit !== 'object' ? {} : hit
+      return [value.vault, value.path].filter((part) => typeof part === 'string' && part !== '').join(' · ')
+    }
+
+    function stripExtension(path) {
+      return String(path || '').replace(/\.md$/i, '')
+    }
+
+    function escapeRegExp(value) {
+      return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    }
+
+    function highlightParts(text, query) {
+      const source = String(text === null || text === undefined ? '' : text)
+      const terms = String(query || '')
+        .trim()
+        .split(/\s+/)
+        .map((item) => item.trim())
+        .filter((item) => item.length >= 2)
+        .sort((a, b) => b.length - a.length)
+        .slice(0, 8)
+      if (source === '' || terms.length === 0) return [source]
+      let pattern = null
+      try {
+        pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'gi')
+      } catch (error) {
+        return [source]
+      }
+      return source.split(pattern).map((part, index) => (index % 2 === 1 ? { mark: part } : part))
+    }
+
+    function wikiLink(hit) {
+      const value = hit === null || typeof hit !== 'object' ? {} : hit
+      const target = stripExtension(value.path || value.title)
+      const label = hitTitle(value)
+      const heading = typeof value.heading === 'string' ? value.heading.trim() : ''
+      const clean = (part) => String(part || '').replace(/\|/g, '\\|').replace(/\]/g, '\\]').replace(/\r?\n/g, ' ')
+      if (target === '') return label
+      const anchor = heading === '' ? '' : `#${clean(heading)}`
+      const alias = label !== '' && label !== target ? `|${clean(label)}` : ''
+      return `[[${clean(target)}${anchor}${alias}]]`
+    }
+
+    function obsidianUri(hit) {
+      const value = hit === null || typeof hit !== 'object' ? {} : hit
+      const params = []
+      if (typeof value.vault === 'string' && value.vault !== '') params.push(`vault=${encodeURIComponent(value.vault)}`)
+      if (typeof value.path === 'string' && value.path !== '') params.push(`file=${encodeURIComponent(stripExtension(value.path))}`)
+      return `obsidian://open?${params.join('&')}`
+    }
+
+    function citationText(hit, template, t) {
+      const value = hit === null || typeof hit !== 'object' ? {} : hit
+      const title = hitTitle(value)
+      const heading = typeof value.heading === 'string' ? value.heading.trim() : ''
+      const where = hitWhere(value) || title
+      const label = heading === '' ? title : `${title} · ${heading}`
+      const excerpt = typeof value.excerpt === 'string' ? value.excerpt.trim() : ''
+      const body = excerpt === '' ? title : excerpt
+      if (template === 'prompt') {
+        return `${label}\n   ${t('cite.source')}: ${where}\n   ${body.split(/\r?\n/).join('\n   ')}`
+      }
+      if (template === 'plain') {
+        return `${label}\n${t('cite.source')}: ${where}\n${body}`
+      }
+      const quoted = body.split(/\r?\n/).map((line) => `> ${line}`).join('\n')
+      return `> [!quote] ${label}\n${quoted}\n>\n> — ${where}`
+    }
+
+    function trayText(hits, template, t) {
+      const list = hits.map((hit, index) =>
+        template === 'prompt' ? `${index + 1}. ${citationText(hit, 'prompt', t)}` : citationText(hit, template, t),
+      )
+      const header = `${t('cite.header')} (${hits.length})`
+      if (template === 'prompt') return `${t('cite.promptIntro')}\n\n${list.join('\n\n')}`
+      return `${header}\n\n${list.join(template === 'markdown' ? '\n\n---\n\n' : '\n\n')}`
+    }
+
+    function timeAgo(value, t) {
+      const ms = typeof value === 'number' ? value : Date.parse(String(value || ''))
+      if (!isFinite(ms)) return ''
+      const diff = Math.max(0, Date.now() - ms)
+      const minute = 60000
+      if (diff < minute) return t('time.justNow')
+      if (diff < 60 * minute) return `${Math.floor(diff / minute)} ${t('time.minutes')}`
+      if (diff < 24 * 60 * minute) return `${Math.floor(diff / (60 * minute))} ${t('time.hours')}`
+      return `${Math.floor(diff / (24 * 60 * minute))} ${t('time.days')}`
+    }
+
+    function fallbackCopy(value) {
+      try {
+        if (typeof document === 'undefined' || !document.body) return false
+        const area = document.createElement('textarea')
+        area.value = value
+        area.setAttribute('readonly', '')
+        area.style.position = 'fixed'
+        area.style.opacity = '0'
+        document.body.appendChild(area)
+        if (typeof area.select === 'function') area.select()
+        const ok = typeof document.execCommand === 'function' && document.execCommand('copy') === true
+        if (typeof area.remove === 'function') area.remove()
+        return ok
+      } catch (error) {
+        return false
+      }
+    }
+
+    function copyText(value) {
+      const text = String(value === null || value === undefined ? '' : value)
+      try {
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).then(
+            () => true,
+            () => fallbackCopy(text),
+          )
+        }
+      } catch (error) {
+        return Promise.resolve(fallbackCopy(text))
+      }
+      return Promise.resolve(fallbackCopy(text))
+    }
+
+    function openExternal(uri) {
+      try {
+        if (typeof window === 'undefined' || typeof window.open !== 'function') return false
+        const opened = window.open(uri, '_blank', 'noopener,noreferrer')
+        return opened !== null && opened !== undefined
+      } catch (error) {
+        return false
+      }
+    }
+
     /* ------------------------------------------------------------- fragments */
 
-    const Cell = (props) => h('div', { className: 'dsh-oq-cell' }, h('b', null, props.value), h('span', null, props.label))
+    const Cell = (props) =>
+      h(
+        'div',
+        { className: `dsh-oq-cell${props.accent ? ' is-accent' : ''}` },
+        h('b', null, props.value),
+        h('span', null, props.label),
+      )
 
     const Field = (props) =>
       h(
@@ -459,6 +959,7 @@ window.__ModuleLoader__.load({
         { className: 'dsh-oq-field' },
         h('label', { htmlFor: props.id }, props.label),
         h('input', {
+          ref: props.inputRef,
           id: props.id,
           className: 'dsh-oq-input',
           type: 'text',
@@ -466,6 +967,7 @@ window.__ModuleLoader__.load({
           placeholder: props.placeholder,
           spellCheck: false,
           autoComplete: 'off',
+          disabled: props.disabled === true,
           onChange: (event) => props.onChange(String(event.target.value || '')),
           onKeyDown: (event) => {
             if (event.key === 'Enter') props.onSubmit()
@@ -481,35 +983,89 @@ window.__ModuleLoader__.load({
           className: `dsh-oq-btn${props.primary ? ' primary' : ''}`,
           disabled: props.disabled === true,
           onClick: props.onClick,
+          title: props.title,
         },
         props.children,
       )
 
-    /* ---------------------------------------------------------------- bodies */
+    const Highlight = (props) => {
+      const parts = highlightParts(props.text, props.query)
+      return h(
+        'span',
+        null,
+        ...parts.map((part, index) =>
+          typeof part === 'string' ? part : h('mark', { key: `mark-${index}`, className: 'dsh-oq-mark' }, part.mark),
+        ),
+      )
+    }
 
     /** One search hit, rendered from the service's own field names. */
     const HitCard = (props) => {
-      const hit = props.hit || {}
-      const heading = typeof hit.heading === 'string' ? hit.heading : ''
-      const title = typeof hit.title === 'string' && hit.title !== '' ? hit.title : hit.path || '—'
-      const score = typeof hit.score === 'number' ? hit.score.toFixed(2) : ''
+      const hit = props.hit === null || typeof props.hit !== 'object' ? {} : props.hit
+      const title = hitTitle(hit)
+      const heading = typeof hit.heading === 'string' ? hit.heading.trim() : ''
+      const where = hitWhere(hit)
+      const excerpt = typeof hit.excerpt === 'string' ? hit.excerpt : ''
+      const score = typeof hit.score === 'number' && isFinite(hit.score) ? hit.score.toFixed(2) : '—'
+      const long = excerpt.length > 240 || excerpt.split(/\r?\n/).length > 6
+      const copied = props.copiedKey === `hit:${props.cardKey}`
+      const copyKey = `wiki:${props.cardKey}`
+      const wikilinkCopied = props.copiedKey === copyKey
       return h(
         'div',
-        { className: 'dsh-oq-card' },
-        h('h4', null, title),
+        { className: `dsh-oq-card dsh-oq-hit${props.selected ? ' is-selected' : ''}` },
+        h(
+          'div',
+          { className: 'dsh-oq-hit-head' },
+          h('h4', null, h(Highlight, { text: title, query: props.query })),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: `dsh-oq-select${props.selected ? ' on' : ''}`,
+              'aria-pressed': props.selected ? 'true' : 'false',
+              'aria-label': props.selected ? props.t('hit.deselect') : props.t('hit.select'),
+              title: props.selected ? props.t('hit.deselect') : props.t('hit.select'),
+              onClick: () => props.onSelect(hit),
+            },
+            props.selected ? '✓' : '+',
+          ),
+        ),
         h(
           'p',
           { className: 'dsh-oq-meta' },
-          [hit.vault, heading].filter((part) => typeof part === 'string' && part !== '').join(' · ') +
-            (score !== '' ? `  ·  ${props.t('hit.score')} ${score}` : ''),
+          where !== '' ? h('span', null, where) : null,
+          heading !== '' ? h('span', { className: 'dsh-oq-sep' }, '·') : null,
+          heading !== '' ? h('span', null, heading) : null,
+          h(
+            'span',
+            { className: 'dsh-oq-score' },
+            h('span', { className: 'dsh-oq-score-bar' }, h('i', { style: { width: props.scoreWidth } })),
+            h('b', null, score),
+          ),
         ),
-        typeof hit.excerpt === 'string' && hit.excerpt !== '' ? h('p', { className: 'dsh-oq-excerpt' }, hit.excerpt) : null,
+        excerpt !== '' ? h('p', { className: `dsh-oq-excerpt${long && !props.expanded ? ' is-clamped' : ''}` }, h(Highlight, { text: excerpt, query: props.query })) : null,
+        long
+          ? h(
+              'button',
+              { type: 'button', className: 'dsh-oq-linkbtn', onClick: () => props.onExpand(props.cardKey) },
+              props.expanded ? props.t('hit.collapse') : props.t('hit.expand'),
+            )
+          : null,
+        h(
+          'div',
+          { className: 'dsh-oq-card-actions' },
+          h('button', { type: 'button', className: 'dsh-oq-mini', onClick: () => props.onCopy(hit) }, copied ? props.t('copied') : props.t('hit.copy')),
+          h('button', { type: 'button', className: 'dsh-oq-mini', onClick: () => props.onWikilink(hit) }, wikilinkCopied ? props.t('copied') : props.t('hit.wikilink')),
+          h('button', { type: 'button', className: 'dsh-oq-mini', onClick: () => props.onOpen(hit) }, props.t('hit.open')),
+          typeof hit.updated === 'string' && hit.updated !== '' ? h('span', { className: 'dsh-oq-updated' }, timeAgo(hit.updated, props.t)) : null,
+        ),
       )
     }
 
     /** One extracted rule, with its priority badge. */
     const RuleCard = (props) => {
-      const rule = props.rule || {}
+      const rule = props.rule === null || typeof props.rule !== 'object' ? {} : props.rule
       const priority = typeof rule.priority === 'string' ? rule.priority : ''
       return h(
         'div',
@@ -548,6 +1104,7 @@ window.__ModuleLoader__.load({
           localeListeners.delete(listener)
         }
       }, [])
+
       const [mode, setMode] = React.useState('search')
       const [query, setQuery] = React.useState('')
       const [topic, setTopic] = React.useState('')
@@ -561,6 +1118,20 @@ window.__ModuleLoader__.load({
       const [budget, setBudget] = React.useState('4000')
       const [rules, setRules] = React.useState(null)
       const [brief, setBrief] = React.useState(null)
+      const [config, setConfig] = React.useState(null)
+      const [searchInfo, setSearchInfo] = React.useState(null)
+      const [rulesInfo, setRulesInfo] = React.useState(null)
+      const [notice, setNotice] = React.useState('')
+      const [selected, setSelected] = React.useState([])
+      const [template, setTemplate] = React.useState('markdown')
+      const [copiedKey, setCopiedKey] = React.useState('')
+      const [expanded, setExpanded] = React.useState({})
+      const [sort, setSort] = React.useState('score')
+      const [diagOpen, setDiagOpen] = React.useState(false)
+      const [presets, setPresets] = React.useState(readSharedPresets())
+      const [recent, setRecent] = React.useState(readSharedRecent())
+      const [presetName, setPresetName] = React.useState('')
+      const [presetSaving, setPresetSaving] = React.useState(false)
       /**
        * Which vaults (or `vault/folder` folders) the next query is limited to.
        *
@@ -636,7 +1207,27 @@ window.__ModuleLoader__.load({
           pickerListeners.delete(listener)
         }
       }, [])
+      React.useEffect(() => {
+        const listener = (value) => setPresets(value)
+        presetListeners.add(listener)
+        return () => {
+          presetListeners.delete(listener)
+        }
+      }, [])
+      React.useEffect(() => {
+        const listener = (value) => setRecent(value)
+        recentListeners.add(listener)
+        return () => {
+          recentListeners.delete(listener)
+        }
+      }, [])
       const alive = React.useRef(true)
+      const queryInputRef = React.useRef(null)
+      const runSeq = React.useRef(0)
+      const statusSeq = React.useRef(0)
+      const busyRef = React.useRef('')
+      const configAsked = React.useRef(false)
+      const copyTimer = React.useRef(null)
 
       React.useEffect(() => {
         alive.current = true
@@ -645,13 +1236,54 @@ window.__ModuleLoader__.load({
         }
       }, [])
 
+      React.useEffect(
+        () => () => {
+          if (copyTimer.current !== null) {
+            clearTimeout(copyTimer.current)
+            copyTimer.current = null
+          }
+        },
+        [],
+      )
+
+      const setBusyState = (value) => {
+        busyRef.current = value
+        setBusy(value)
+      }
+
       const refresh = React.useCallback(() => {
-        setBusy((current) => (current === '' ? 'status' : current))
+        const seq = ++statusSeq.current
+        const marking = busyRef.current === ''
+        if (marking) setBusyState('status')
         return callHost('status', {}).then((reply) => {
-          if (!alive.current) return
-          setStatus(reply)
-          setBusy('')
-          setError(reply.ok ? '' : String(reply.reason || ''))
+          if (!alive.current || seq !== statusSeq.current) return
+          setStatus(reply !== null && typeof reply === 'object' ? reply : { ok: false, reason: 'Host 没有响应。' })
+          const result = reply !== null && typeof reply === 'object' ? reply.result : null
+          // The live Host returns the connection in a separate config call; the
+          // probe (and older Host builds) can attach it to the status reply. Read
+          // both shapes so diagnostics never silently loses the endpoint.
+          const embedded = reply !== null && typeof reply === 'object' && reply.config !== null && typeof reply.config === 'object' ? reply.config : null
+          const sources = [embedded, result]
+          const next = {}
+          for (const source of sources) {
+            if (source === null || typeof source !== 'object') continue
+            if (typeof source.url === 'string') next.url = source.url
+            if (typeof source.hasToken === 'boolean') next.hasToken = source.hasToken
+            if (typeof source.tokenPath === 'string') next.tokenPath = source.tokenPath
+          }
+          if (Object.keys(next).length > 0) {
+            setConfig((current) => Object.assign({}, current || {}, next))
+          }
+          if (!configAsked.current) {
+            configAsked.current = true
+            callHost('config', {}).then((configReply) => {
+              if (!alive.current) return
+              if (configReply && configReply.ok === true && configReply.result && typeof configReply.result === 'object') {
+                setConfig(configReply.result)
+              }
+            })
+          }
+          if (marking) setBusyState('')
         })
       }, [])
 
@@ -660,98 +1292,285 @@ window.__ModuleLoader__.load({
         // The service is a local app that can start or stop at any moment; a slow
         // poll keeps the badge honest without asking the user to press anything.
         const timer = setInterval(() => {
-          if (alive.current) refresh()
-        }, 30000)
+          if (!alive.current) return
+          if (typeof document !== 'undefined' && document.hidden === true) return
+          refresh()
+        }, STATUS_POLL_MS)
         return () => clearInterval(timer)
       }, [refresh])
 
-      const run = () => {
+      const rememberQuery = (modeValue, queryValue) => {
+        const text = String(queryValue || '').trim()
+        if (text === '' || modeValue === 'ledger') return
+        const entry = { q: text.slice(0, 120), mode: modeValue, at: new Date().toISOString() }
+        const next = [entry]
+          .concat(sharedRecent.filter((item) => !(item.q === entry.q && item.mode === entry.mode)))
+          .slice(0, MAX_RECENT)
+        writeSharedRecent(next)
+        setRecent(next)
+      }
+
+      const flashCopied = (key) => {
+        setCopiedKey(key)
+        if (copyTimer.current !== null) clearTimeout(copyTimer.current)
+        copyTimer.current = setTimeout(() => {
+          copyTimer.current = null
+          if (alive.current) setCopiedKey('')
+        }, COPY_RESET_MS)
+      }
+
+      const copyTo = (key, text) => {
+        copyText(text).then((ok) => {
+          if (!alive.current) return
+          if (!ok) {
+            setNotice(t('copy.failed'))
+            return
+          }
+          setNotice('')
+          flashCopied(key)
+        })
+      }
+
+      const copyHit = (hit) => copyTo(`hit:${hitKey(hit)}`, citationText(hit, 'markdown', t))
+      const copyWikilink = (hit) => copyTo(`wiki:${hitKey(hit)}`, wikiLink(hit))
+      const openHit = (hit) => {
+        if (openExternal(obsidianUri(hit))) setNotice('')
+        else setNotice(t('error.openFailed'))
+      }
+      const toggleExpanded = (key) => {
+        setExpanded((current) => {
+          const next = Object.assign({}, current)
+          if (next[key]) delete next[key]
+          else next[key] = true
+          return next
+        })
+      }
+      const toggleSelect = (hit) => {
+        const key = hitKey(hit)
+        setSelected((current) => {
+          const at = current.findIndex((item) => hitKey(item) === key)
+          if (at === -1) return current.concat([hit])
+          return current.slice(0, at).concat(current.slice(at + 1))
+        })
+      }
+      const removeSelected = (hit) => {
+        const key = hitKey(hit)
+        setSelected((current) => current.filter((item) => hitKey(item) !== key))
+      }
+      const clearSelection = () => setSelected([])
+      const copyTray = () => {
+        if (selected.length === 0) return
+        copyTo('tray', trayText(selected, template, t))
+      }
+      const clearResults = () => {
+        runSeq.current += 1
+        setBusyState('')
+        setHits(null)
+        setRules(null)
+        setContext(null)
+        setBrief(null)
+        setSearchInfo(null)
+        setRulesInfo(null)
+        setError('')
+      }
+
+      const run = (overrides) => {
+        const activeMode = overrides && typeof overrides.mode === 'string' ? overrides.mode : mode
+        const activeQuery = overrides && typeof overrides.query === 'string' ? overrides.query : query
+        const activeStack = overrides && typeof overrides.stack === 'string' ? overrides.stack : stack
         const numericLimit = Math.max(1, Math.min(50, Number.parseInt(limit, 10) || 8))
         // `undefined` (not `[]`) when nothing is picked: the Host treats an empty
         // list as "no filter" anyway, but sending nothing keeps the request shape
         // identical to what the MCP tools send for an unscoped query.
         const scope = sources.length > 0 ? sources : undefined
         setError('')
-        if (mode === 'search') {
-          if (query.trim() === '') {
-            setError(t('error.needQuery'))
-            return
-          }
-          setBusy('run')
-          callHost('search', { query, limit: numericLimit, sources: scope }).then((reply) => {
-            if (!alive.current) return
-            setBusy('')
-            if (reply.ok) {
-              setHits(Array.isArray(reply.result?.hits) ? reply.result.hits : [])
-              setRules(null)
-              setContext(null)
-            } else {
-              setError(String(reply.reason || t('error.queryFailed')))
+        setNotice('')
+        if (activeMode === 'ledger') return
+        if ((activeMode === 'search' || activeMode === 'context') && activeQuery.trim() === '') {
+          setError(t('error.needQuery'))
+          return
+        }
+        const stackList = activeStack
+          .split(',')
+          .map((item) => item.trim())
+          .filter((item) => item !== '')
+        if (activeMode === 'brief' && stackList.length === 0) {
+          setError(t('error.needStack'))
+          return
+        }
+        const seq = ++runSeq.current
+        const stale = () => !alive.current || seq !== runSeq.current
+        setBusyState('run')
+        if (activeMode === 'search') {
+          callHost('search', { query: activeQuery, limit: numericLimit, sources: scope }).then((reply) => {
+            if (stale()) return
+            setBusyState('')
+            if (!reply || reply.ok !== true) {
+              setError(String((reply && reply.reason) || t('error.queryFailed')))
+              return
             }
+            const result = reply.result !== null && typeof reply.result === 'object' ? reply.result : {}
+            const nextHits = Array.isArray(result.hits) ? result.hits : []
+            setHits(nextHits)
+            setSearchInfo({
+              total: typeof result.total === 'number' ? result.total : nextHits.length,
+              tookMs: typeof result.tookMs === 'number' ? result.tookMs : null,
+              warnings: Array.isArray(result.warnings) ? result.warnings : [],
+            })
+            setRules(null)
+            setRulesInfo(null)
+            setContext(null)
+            setBrief(null)
+            rememberQuery('search', activeQuery)
           })
           return
         }
-        if (mode === 'context') {
-          if (query.trim() === '') {
-            setError(t('error.needQuery'))
-            return
-          }
-          setBusy('run')
+        if (activeMode === 'context') {
           callHost('context', {
-            query,
+            query: activeQuery,
             limit: numericLimit,
             budget: Math.max(200, Math.min(20000, Number.parseInt(budget, 10) || 4000)),
             sources: scope,
           }).then((reply) => {
-            if (!alive.current) return
-            setBusy('')
-            if (reply.ok) {
-              setContext(reply.result)
-              setHits(null)
-              setRules(null)
-              setBrief(null)
-            } else {
-              setError(String(reply.reason || t('error.buildFailed')))
+            if (stale()) return
+            setBusyState('')
+            if (!reply || reply.ok !== true) {
+              setError(String((reply && reply.reason) || t('error.buildFailed')))
+              return
             }
-          })
-          return
-        }
-        if (mode === 'rules') {
-          setBusy('run')
-          callHost('rules', { query, topic, limit: numericLimit * 4, sources: scope }).then((reply) => {
-            if (!alive.current) return
-            setBusy('')
-            if (reply.ok) {
-              setRules(Array.isArray(reply.result?.rules) ? reply.result.rules : [])
-              setHits(null)
-              setContext(null)
-            } else {
-              setError(String(reply.reason || t('error.queryFailed')))
-            }
-          })
-          return
-        }
-        const stackList = stack
-          .split(',')
-          .map((item) => item.trim())
-          .filter((item) => item !== '')
-        if (stackList.length === 0) {
-          setError(t('error.needStack'))
-          return
-        }
-        setBusy('run')
-        callHost('brief', { stack: stackList, budget: 4000, limit: 24, sources: scope }).then((reply) => {
-          if (!alive.current) return
-          setBusy('')
-          if (reply.ok) {
-            setBrief(reply.result)
+            setContext(reply.result)
             setHits(null)
+            setSearchInfo(null)
             setRules(null)
+            setRulesInfo(null)
+            setBrief(null)
+            rememberQuery('context', activeQuery)
+          })
+          return
+        }
+        if (activeMode === 'rules') {
+          callHost('rules', { query: activeQuery, topic, limit: numericLimit * 4, sources: scope }).then((reply) => {
+            if (stale()) return
+            setBusyState('')
+            if (!reply || reply.ok !== true) {
+              setError(String((reply && reply.reason) || t('error.queryFailed')))
+              return
+            }
+            const result = reply.result !== null && typeof reply.result === 'object' ? reply.result : {}
+            setRules(Array.isArray(result.rules) ? result.rules : [])
+            setRulesInfo({
+              total: typeof result.total === 'number' ? result.total : 0,
+              tookMs: typeof result.tookMs === 'number' ? result.tookMs : null,
+              warnings: Array.isArray(result.warnings) ? result.warnings : [],
+            })
+            setHits(null)
+            setSearchInfo(null)
             setContext(null)
-          } else {
-            setError(String(reply.reason || t('error.buildFailed')))
+            setBrief(null)
+            rememberQuery('rules', activeQuery)
+          })
+          return
+        }
+        callHost('brief', { stack: stackList, budget: 4000, limit: 24, sources: scope }).then((reply) => {
+          if (stale()) return
+          setBusyState('')
+          if (!reply || reply.ok !== true) {
+            setError(String((reply && reply.reason) || t('error.buildFailed')))
+            return
           }
+          setBrief(reply.result)
+          setHits(null)
+          setSearchInfo(null)
+          setRules(null)
+          setRulesInfo(null)
+          setContext(null)
+          rememberQuery('brief', activeStack)
         })
+      }
+
+      const applyPreset = (preset) => {
+        const nextImported = imported.slice()
+        const nextSources = sources.slice()
+        for (const source of preset.sources) {
+          if (nextImported.indexOf(source) === -1) nextImported.push(source)
+          if (nextSources.indexOf(source) === -1) nextSources.push(source)
+        }
+        setImportedState(nextImported)
+        writeSharedImported(nextImported)
+        setSources(nextSources)
+        setPickNote('')
+      }
+      const savePreset = () => {
+        const name = presetName.trim()
+        if (name === '') {
+          setPresetSaving(true)
+          return
+        }
+        const entry = {
+          id: `p-${Date.now().toString(36)}`,
+          name: name.slice(0, 40),
+          sources: sources.slice(),
+          at: new Date().toISOString(),
+        }
+        const next = [entry].concat(presets.filter((item) => item.name !== entry.name)).slice(0, MAX_PRESETS)
+        writeSharedPresets(next)
+        setPresets(next)
+        setPresetName('')
+        setPresetSaving(false)
+      }
+      const removePreset = (id) => {
+        const next = presets.filter((item) => item.id !== id)
+        writeSharedPresets(next)
+        setPresets(next)
+      }
+      const clearRecent = () => {
+        writeSharedRecent([])
+        setRecent([])
+      }
+      const runRecent = (entry) => {
+        setMode(entry.mode)
+        if (entry.mode === 'brief') {
+          setStack(entry.q)
+          run({ mode: 'brief', stack: entry.q })
+          return
+        }
+        setQuery(entry.q)
+        run({ mode: entry.mode, query: entry.q })
+      }
+      const runNote = (note) => {
+        const q = String((note && (note.title || note.path)) || '').trim()
+        if (q === '') return
+        setMode('search')
+        setQuery(q)
+        run({ mode: 'search', query: q })
+      }
+
+      const onKeyDown = (event) => {
+        if (!event || typeof event.key !== 'string') return
+        const mod = event.metaKey === true || event.ctrlKey === true
+        if (mod && (event.key === 'k' || event.key === 'K')) {
+          if (typeof event.preventDefault === 'function') event.preventDefault()
+          if (mode === 'ledger') {
+            setMode('search')
+            setTimeout(() => {
+              if (queryInputRef.current && typeof queryInputRef.current.focus === 'function') queryInputRef.current.focus()
+            }, 0)
+          } else if (queryInputRef.current && typeof queryInputRef.current.focus === 'function') {
+            queryInputRef.current.focus()
+          }
+          return
+        }
+        if (event.key === 'Escape') {
+          if (diagOpen) {
+            setDiagOpen(false)
+            return
+          }
+          if (query !== '') {
+            setQuery('')
+            return
+          }
+          if (event.currentTarget && typeof event.currentTarget.blur === 'function') event.currentTarget.blur()
+        }
       }
 
       const online = status !== null && status.ok === true
@@ -759,19 +1578,44 @@ window.__ModuleLoader__.load({
       const stats = online ? status.stats || {} : {}
       const vaultList = online && status.vaults && Array.isArray(status.vaults.vaults) ? status.vaults.vaults : []
       const topNotes = online && Array.isArray(stats.topNotes) ? stats.topNotes : []
+      const recentCitations = online && Array.isArray(stats.recent) ? stats.recent : []
       const number = (value) => (typeof value === 'number' ? String(value) : '—')
+      const indexing = online && (health.indexing === true || (status.vaults && status.vaults.indexing === true))
+      const tokenMissing = config !== null && config.hasToken === false
+      const serviceVersion = String(health.version || '')
+      const panelVersion = PANEL_VERSION
 
       const header = h(
         'div',
-        { className: 'dsh-oq-head' },
-        h('div', null, h('div', { className: 'dsh-oq-title' }, t('tab.title')), h(
+        { className: 'dsh-oq-hero' },
+        h(
           'div',
-          { className: 'dsh-oq-sub' },
-          h('span', { className: `dsh-oq-dot ${online ? 'ok' : 'bad'}` }),
-          online ? `${String(health.version || '')} · ${t('status.online')}` : t('status.offline'),
-        )),
-        h('span', { className: 'dsh-oq-build' }, BUILD_TAG),
-        h(Button, { onClick: refresh, disabled: busy !== '' }, t('action.refresh')),
+          { className: 'dsh-oq-hero-text' },
+          h('div', { className: 'dsh-oq-title' }, t('tab.title')),
+          h(
+            'div',
+            { className: 'dsh-oq-sub' },
+            h(
+              'button',
+              {
+                type: 'button',
+                className: `dsh-oq-status ${online ? 'ok' : 'bad'}`,
+                title: t('diag.title'),
+                onClick: () => setDiagOpen(true),
+              },
+              h('span', { className: `dsh-oq-dot ${online ? 'ok' : 'bad'}` }),
+              h('span', null, online ? t('status.online') : t('status.offline')),
+              online && serviceVersion !== '' ? h('span', { className: 'dsh-oq-status-version' }, ` · ${serviceVersion}`) : null,
+              indexing ? h('span', { className: 'dsh-oq-status-indexing' }, ` · ${t('diag.indexingYes')}`) : null,
+            ),
+          ),
+        ),
+        h(
+          'div',
+          { className: 'dsh-oq-hero-actions' },
+          h('span', { className: 'dsh-oq-build' }, BUILD_TAG),
+          h(Button, { onClick: refresh, disabled: busy !== '' }, busy === 'status' ? t('state.loading') : t('action.refresh')),
+        ),
       )
 
       const grid = h(
@@ -784,7 +1628,7 @@ window.__ModuleLoader__.load({
         // Field names mirror `StatsResponse` in ../plugin/src/types.ts — the
         // service's own spelling, not a paraphrase that would silently render "—".
         h(Cell, { label: t('status.searches'), value: number(stats.totalQueries) }),
-        h(Cell, { label: t('status.citations'), value: number(stats.totalCitations) }),
+        h(Cell, { label: t('status.citations'), value: number(stats.totalCitations), accent: true }),
       )
 
       /**
@@ -795,10 +1639,6 @@ window.__ModuleLoader__.load({
        * first `/`. The chips are the registered vaults; the text field is the
        * escape hatch for a folder inside a vault, which the Host cannot
        * enumerate without walking the whole tree.
-       *
-       * This one block is also the vault list: name, enabled state and per-vault
-       * counts all live on the chip. Showing the same vaults twice — once as a
-       * read-only list, once as a picker — was what made the panel look partial.
        *
        * Nothing picked means "all enabled vaults", which is also what the MCP
        * tools do when called without `sources` — same default, one mental model.
@@ -822,9 +1662,7 @@ window.__ModuleLoader__.load({
           h(
             'em',
             { className: 'dsh-oq-scope-meta' },
-            enabled
-              ? `${number(vault.docs)} ${t('vaults.docs')}`
-              : t('vaults.disabled'),
+            enabled ? `${number(vault.docs)} ${t('vaults.docs')}` : t('vaults.disabled'),
           ),
         )
       })
@@ -905,32 +1743,138 @@ window.__ModuleLoader__.load({
           )
         })
 
+      const presetActive = (preset) =>
+        preset.sources.length === sources.length && preset.sources.every((source) => sources.indexOf(source) !== -1)
+
+      const presetBlock = h(
+        'div',
+        { className: 'dsh-oq-chiprow' },
+        h('span', { className: 'dsh-oq-mini-label' }, t('scope.presets')),
+        presets.length === 0 ? h('span', { className: 'dsh-oq-scope-note' }, t('scope.presetEmpty')) : null,
+        ...presets.map((preset, index) =>
+          h(
+            'span',
+            { key: `preset-${index}`, className: 'dsh-oq-preset' },
+            h(
+              'button',
+              {
+                type: 'button',
+                className: `dsh-oq-chip${presetActive(preset) ? ' on' : ''}`,
+                title: preset.sources.join(', ') || t('sources.all'),
+                onClick: () => applyPreset(preset),
+              },
+              h('span', null, preset.name),
+            ),
+            h(
+              'button',
+              {
+                type: 'button',
+                className: 'dsh-oq-x',
+                title: t('scope.presetDelete'),
+                'aria-label': t('scope.presetDelete'),
+                onClick: () => removePreset(preset.id),
+              },
+              '×',
+            ),
+          ),
+        ),
+        presetSaving
+          ? null
+          : h(
+              'button',
+              {
+                type: 'button',
+                className: 'dsh-oq-scope-btn',
+                disabled: sources.length === 0,
+                onClick: () => setPresetSaving(true),
+              },
+              t('scope.presetSave'),
+            ),
+      )
+
+      const presetEditor = presetSaving
+        ? h(
+            'div',
+            { className: 'dsh-oq-fields' },
+            h(Field, {
+              id: 'dsh-oq-preset-name',
+              label: t('scope.presetName'),
+              placeholder: t('scope.presetPlaceholder'),
+              value: presetName,
+              onChange: setPresetName,
+              onSubmit: savePreset,
+            }),
+            h(
+              'div',
+              { className: 'dsh-oq-actions' },
+              h(Button, { primary: true, onClick: savePreset }, t('scope.presetSave')),
+              h(
+                Button,
+                {
+                  onClick: () => {
+                    setPresetSaving(false)
+                    setPresetName('')
+                  },
+                },
+                t('action.clear'),
+              ),
+            ),
+            h('p', { className: 'dsh-oq-scope-note' }, t('scope.presetHint')),
+          )
+        : null
+
+      const recentBlock = h(
+        'div',
+        { className: 'dsh-oq-recent' },
+        h('span', { className: 'dsh-oq-mini-label' }, t('recent.title')),
+        recent.length === 0 ? h('span', { className: 'dsh-oq-scope-note' }, t('recent.empty')) : null,
+        ...recent.map((entry, index) =>
+          h(
+            'button',
+            {
+              key: `recent-${index}`,
+              type: 'button',
+              className: 'dsh-oq-chip',
+              title: `${entry.mode} · ${entry.q}`,
+              onClick: () => runRecent(entry),
+            },
+            h('span', null, `${t(`mode.${entry.mode}`)} · ${entry.q}`),
+          ),
+        ),
+        recent.length > 0
+          ? h('button', { type: 'button', className: 'dsh-oq-linkbtn', onClick: clearRecent }, t('recent.clear'))
+          : null,
+      )
+
       const scopeBlock = h(
         'div',
         { className: 'dsh-oq-scope' },
         h(
           'div',
           { className: 'dsh-oq-scope-head' },
-          h('p', { className: 'dsh-oq-sec', style: { margin: 0 } }, t('sources.title')),
           h(
-            'span',
-            { className: 'dsh-oq-row-meta' },
-            sources.length === 0 ? t('sources.all') : `${t('sources.selected')} ${sources.length}`,
+            'div',
+            { className: 'dsh-oq-scope-head-left' },
+            h('p', { className: 'dsh-oq-sec', style: { margin: 0 } }, t('sources.title')),
+            h(
+              'span',
+              { className: 'dsh-oq-row-meta' },
+              sources.length === 0 ? t('sources.all') : `${t('sources.selected')} ${sources.length}`,
+            ),
           ),
-          sources.length === 0
-            ? null
-            : h(
-                'button',
-                {
-                  type: 'button',
-                  className: 'dsh-oq-scope-btn',
-                  onClick: () => {
-                    setSources([])
-                    setScopeText('')
-                  },
-                },
-                t('sources.clear'),
-              ),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'dsh-oq-scope-btn',
+              disabled: sources.length === 0,
+              onClick: () => {
+                setSources([])
+                setScopeText('')
+              },
+            },
+            t('sources.clear'),
+          ),
         ),
         // The picker is the primary way in; the field below stays as the escape
         // hatch for paths the Host cannot reach (and for headless Hosts), so it
@@ -980,6 +1924,8 @@ window.__ModuleLoader__.load({
               },
             })
           : null,
+        presetBlock,
+        presetEditor,
       )
 
       const topNotesBlock =
@@ -993,7 +1939,16 @@ window.__ModuleLoader__.load({
                 h(
                   'div',
                   { key: `note-${index}`, className: 'dsh-oq-row' },
-                  h('span', { className: 'dsh-oq-row-name' }, String(note.title || note.path || '—')),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'dsh-oq-row-name dsh-oq-linkbtn',
+                      title: t('mode.search'),
+                      onClick: () => runNote(note),
+                    },
+                    String(note.title || note.path || '—'),
+                  ),
                   // `/stats` spells this `count`; `citations` guards a later rename.
                   h('span', { className: 'dsh-oq-row-meta' }, `${number(note.count ?? note.citations)} ${t('stats.citations')}`),
                 ),
@@ -1008,6 +1963,7 @@ window.__ModuleLoader__.load({
           ['context', t('mode.context')],
           ['rules', t('mode.rules')],
           ['brief', t('mode.brief')],
+          ['ledger', t('mode.ledger')],
         ].map(([value, label]) =>
           h(
             'button',
@@ -1015,9 +1971,11 @@ window.__ModuleLoader__.load({
               key: value,
               type: 'button',
               className: `dsh-oq-mode${mode === value ? ' on' : ''}`,
+              'aria-current': mode === value ? 'true' : 'false',
               onClick: () => {
                 setMode(value)
                 setError('')
+                setNotice('')
               },
             },
             label,
@@ -1027,51 +1985,265 @@ window.__ModuleLoader__.load({
 
       const fields = h(
         'div',
-        { className: 'dsh-oq-field' },
-        mode === 'brief'
-          ? h(Field, { id: 'dsh-oq-stack', label: t('field.stack'), placeholder: t('field.stackPlaceholder'), value: stack, onChange: setStack, onSubmit: run })
-          : h(Field, { id: 'dsh-oq-query', label: t('field.query'), placeholder: t('field.queryPlaceholder'), value: query, onChange: setQuery, onSubmit: run }),
+        { className: 'dsh-oq-fields' },
+        mode === 'ledger'
+          ? h('p', { className: 'dsh-oq-scope-note' }, t('ledger.hint'))
+          : mode === 'brief'
+            ? h(Field, {
+                id: 'dsh-oq-stack',
+                label: t('field.stack'),
+                placeholder: t('field.stackPlaceholder'),
+                value: stack,
+                onChange: setStack,
+                onSubmit: run,
+                inputRef: queryInputRef,
+                disabled: !online,
+              })
+            : h(Field, {
+                id: 'dsh-oq-query',
+                label: t('field.query'),
+                placeholder: t('field.queryPlaceholder'),
+                value: query,
+                onChange: setQuery,
+                onSubmit: run,
+                inputRef: queryInputRef,
+                disabled: !online,
+              }),
         mode === 'rules'
-          ? h(Field, { id: 'dsh-oq-topic', label: t('field.topic'), placeholder: t('field.topicPlaceholder'), value: topic, onChange: setTopic, onSubmit: run })
+          ? h(Field, {
+              id: 'dsh-oq-topic',
+              label: t('field.topic'),
+              placeholder: t('field.topicPlaceholder'),
+              value: topic,
+              onChange: setTopic,
+              onSubmit: run,
+              disabled: !online,
+            })
           : null,
         mode === 'context'
-          ? h(Field, { id: 'dsh-oq-budget', label: t('field.budget'), placeholder: '4000', value: budget, onChange: setBudget, onSubmit: run })
+          ? h(Field, {
+              id: 'dsh-oq-budget',
+              label: t('field.budget'),
+              placeholder: '4000',
+              value: budget,
+              onChange: setBudget,
+              onSubmit: run,
+              disabled: !online,
+            })
           : null,
-        mode !== 'brief'
-          ? h(Field, { id: 'dsh-oq-limit', label: t('field.limit'), placeholder: '8', value: limit, onChange: setLimit, onSubmit: run })
+        mode !== 'brief' && mode !== 'ledger'
+          ? h(Field, {
+              id: 'dsh-oq-limit',
+              label: t('field.limit'),
+              placeholder: '8',
+              value: limit,
+              onChange: setLimit,
+              onSubmit: run,
+              disabled: !online,
+            })
           : null,
       )
 
-      const actions = h(
+      const actions =
+        mode === 'ledger'
+          ? null
+          : h(
+              'div',
+              { className: 'dsh-oq-actions' },
+              h(
+                Button,
+                { primary: true, onClick: run, disabled: busy !== '' || !online },
+                busy === 'run' ? t('state.loading') : t('action.run'),
+              ),
+              h(Button, { onClick: clearResults, disabled: busy === 'run' }, t('action.clear')),
+            )
+
+      const commandDeck = h(
         'div',
-        { className: 'dsh-oq-actions' },
-        h(Button, { primary: true, onClick: run, disabled: busy !== '' }, busy === 'run' ? t('state.loading') : t('action.run')),
-        h(
-          Button,
-          {
-            onClick: () => {
-              setHits(null)
-              setRules(null)
-              setContext(null)
-              setBrief(null)
-              setError('')
-            },
-          },
-          t('action.clear'),
-        ),
+        { className: 'dsh-oq-command' },
+        modes,
+        recentBlock,
+        fields,
+        actions,
       )
+
+      const warningList = (warnings) =>
+        Array.isArray(warnings) && warnings.length > 0
+          ? h(
+              'div',
+              { className: 'dsh-oq-warnings' },
+              warnings.map((warning, index) => h('p', { key: `warning-${index}`, className: 'dsh-oq-warn' }, String(warning))),
+            )
+          : null
+
+      const selectedKeys = {}
+      for (const item of selected) selectedKeys[hitKey(item)] = true
+
+      const sortedHits = Array.isArray(hits)
+        ? hits.slice().sort((a, b) => {
+            if (sort === 'updated') {
+              const at = Date.parse(String((a && a.updated) || '')) || 0
+              const bt = Date.parse(String((b && b.updated) || '')) || 0
+              return bt - at
+            }
+            const as = a && typeof a.score === 'number' ? a.score : 0
+            const bs = b && typeof b.score === 'number' ? b.score : 0
+            return bs - as
+          })
+        : []
+      const maxScore = sortedHits.reduce((max, hit) => {
+        const score = hit && typeof hit.score === 'number' ? hit.score : 0
+        return score > max ? score : max
+      }, 0)
+
+      const breakdown = (() => {
+        const counts = {}
+        for (const hit of sortedHits) {
+          const key = String((hit && (hit.vault || hit.vaultId)) || '—')
+          counts[key] = (counts[key] || 0) + 1
+        }
+        return Object.keys(counts).map((key) => ({ key, count: counts[key] }))
+      })()
 
       let body = null
-      if (hits !== null) {
+      if (mode === 'ledger') {
+        const totalQueries = typeof stats.totalQueries === 'number' ? stats.totalQueries : 0
+        const totalCitations = typeof stats.totalCitations === 'number' ? stats.totalCitations : 0
+        const average = totalQueries > 0 ? (totalCitations / totalQueries).toFixed(1) : '—'
+        const distTotal = vaultList.reduce((sum, vault) => sum + (typeof vault.docs === 'number' ? vault.docs : 0), 0)
+        body = h(
+          'div',
+          { className: 'dsh-oq-ledger' },
+          h(
+            'div',
+            { className: 'dsh-oq-kpis' },
+            h('div', { className: 'dsh-oq-kpi' }, h('b', null, number(stats.totalQueries)), h('span', null, t('ledger.totalQueries'))),
+            h('div', { className: 'dsh-oq-kpi' }, h('b', null, number(stats.totalCitations)), h('span', null, t('ledger.totalCitations'))),
+            h('div', { className: 'dsh-oq-kpi' }, h('b', null, number(topNotes.length)), h('span', null, t('ledger.notes'))),
+            h('div', { className: 'dsh-oq-kpi' }, h('b', null, average), h('span', null, t('ledger.perQuery'))),
+          ),
+          h(
+            'div',
+            { className: 'dsh-oq-dist' },
+            h('p', { className: 'dsh-oq-sec' }, t('ledger.vaultDist')),
+            vaultList.length === 0
+              ? h('p', { className: 'dsh-oq-hint' }, t('ledger.noVaults'))
+              : vaultList.map((vault, index) => {
+                  const docs = typeof vault.docs === 'number' ? vault.docs : 0
+                  const width = distTotal > 0 ? `${Math.max(2, Math.round((docs / distTotal) * 100))}%` : '0%'
+                  return h(
+                    'div',
+                    { key: `dist-${index}`, className: 'dsh-oq-dist-row' },
+                    h('span', null, String(vault.name || vault.id || '—')),
+                    h('span', { className: 'dsh-oq-dist-bar' }, h('i', { style: { width } })),
+                    h('b', null, String(docs)),
+                  )
+                }),
+          ),
+          topNotesBlock,
+          h(
+            'div',
+            { className: 'dsh-oq-rows' },
+            h('p', { className: 'dsh-oq-sec' }, t('ledger.recent')),
+            recentCitations.length === 0
+              ? h('p', { className: 'dsh-oq-hint' }, t('ledger.empty'))
+              : recentCitations.slice(0, 8).map((record, index) => {
+                  const top = record && Array.isArray(record.top) && record.top.length > 0 ? record.top[0] : null
+                  const label = top ? String(top.title || top.path || '') : String((record && record.query) || '')
+                  return h(
+                    'div',
+                    { key: `recent-citation-${index}`, className: 'dsh-oq-recent-row' },
+                    h('span', { className: 'dsh-oq-recent-q' }, label === '' ? '—' : label),
+                    top && top.path
+                      ? h('span', { className: 'dsh-oq-recent-path', title: String(top.path) }, String(top.path))
+                      : null,
+                    h('span', { className: 'dsh-oq-recent-at' }, timeAgo(record && record.at, t)),
+                  )
+                }),
+          ),
+          h('p', { className: 'dsh-oq-hint' }, t('ledger.privacy')),
+        )
+      } else if (busy === 'run' && hits === null && context === null && rules === null && brief === null) {
+        body = h('div', { className: 'dsh-oq-skeleton' }, h('i'), h('i'), h('i'))
+      } else if (hits !== null) {
         body =
           hits.length === 0
             ? h('p', { className: 'dsh-oq-hint' }, t('state.empty'))
-            : hits.map((hit, index) => h(HitCard, { key: `hit-${index}`, hit, t }))
+            : [
+                h(
+                  'div',
+                  { key: 'result-head', className: 'dsh-oq-result-head' },
+                  h(
+                    'span',
+                    null,
+                    `${t('search.summary')} ${searchInfo && typeof searchInfo.total === 'number' ? searchInfo.total : hits.length}` +
+                      (searchInfo && typeof searchInfo.tookMs === 'number' ? ` · ${searchInfo.tookMs} ms` : ''),
+                  ),
+                  h(
+                    'div',
+                    { className: 'dsh-oq-sorts' },
+                    h(
+                      'button',
+                      { type: 'button', className: `dsh-oq-sort${sort === 'score' ? ' on' : ''}`, onClick: () => setSort('score') },
+                      t('sort.score'),
+                    ),
+                    h(
+                      'button',
+                      { type: 'button', className: `dsh-oq-sort${sort === 'updated' ? ' on' : ''}`, onClick: () => setSort('updated') },
+                      t('sort.updated'),
+                    ),
+                  ),
+                ),
+                breakdown.length > 0
+                  ? h(
+                      'div',
+                      { key: 'breakdown', className: 'dsh-oq-breakdown' },
+                      h('span', { className: 'dsh-oq-mini-label' }, t('search.breakdown')),
+                      ...breakdown.map((item, index) =>
+                        h('span', { key: `breakdown-${index}`, className: 'dsh-oq-pill' }, `${item.key} ${item.count}`),
+                      ),
+                    )
+                  : null,
+                warningList(searchInfo && searchInfo.warnings),
+                ...sortedHits.map((hit, index) => {
+                  const key = hitKey(hit)
+                  const score = hit && typeof hit.score === 'number' ? hit.score : 0
+                  const width = maxScore > 0 ? `${Math.max(6, Math.round((score / maxScore) * 100))}%` : '0%'
+                  return h(HitCard, {
+                    key: `hit-${index}`,
+                    cardKey: key,
+                    hit,
+                    t,
+                    query,
+                    selected: selectedKeys[key] === true,
+                    expanded: expanded[key] === true,
+                    copiedKey,
+                    scoreWidth: width,
+                    onSelect: toggleSelect,
+                    onExpand: toggleExpanded,
+                    onCopy: copyHit,
+                    onWikilink: copyWikilink,
+                    onOpen: openHit,
+                  })
+                }),
+              ]
       } else if (rules !== null) {
-        body =
+        body = [
+          h(
+            'p',
+            { key: 'rules-meta', className: 'dsh-oq-result-head' },
+            h(
+              'span',
+              null,
+              `${t('mode.rules')} ${rulesInfo && typeof rulesInfo.total === 'number' ? rulesInfo.total : rules.length}` +
+                (rulesInfo && typeof rulesInfo.tookMs === 'number' ? ` · ${rulesInfo.tookMs} ms` : ''),
+            ),
+          ),
+          warningList(rulesInfo && rulesInfo.warnings),
           rules.length === 0
-            ? h('p', { className: 'dsh-oq-hint' }, t('state.empty'))
-            : rules.map((rule, index) => h(RuleCard, { key: `rule-${index}`, rule }))
+            ? h('p', { key: 'rules-empty', className: 'dsh-oq-hint' }, t('state.empty'))
+            : rules.map((rule, index) => h(RuleCard, { key: `rule-${index}`, rule })),
+        ]
       } else if (context !== null) {
         // `/context` is the only endpoint that returns *ready-to-use* markdown
         // rather than a hit list, and it is the one the model itself consumes
@@ -1086,10 +2258,24 @@ window.__ModuleLoader__.load({
             ? h('p', { className: 'dsh-oq-hint' }, t('state.empty'))
             : [
                 h(
+                  'div',
+                  { key: 'ctx-actions', className: 'dsh-oq-actions' },
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'dsh-oq-mini',
+                      onClick: () => copyTo('ctx', markdown),
+                    },
+                    copiedKey === 'ctx' ? t('copied') : t('context.copy'),
+                  ),
+                ),
+                h(
                   'p',
                   { key: 'ctx-meta', className: 'dsh-oq-meta' },
                   `${t('context.used')} ${used} · ${contextHits.length} ${t('context.snippets')} · ${t('context.hint')}`,
                 ),
+                warningList(context.warnings),
                 h('pre', { key: 'ctx-md', className: 'dsh-oq-pre' }, markdown),
               ]
       } else if (brief !== null) {
@@ -1106,32 +2292,188 @@ window.__ModuleLoader__.load({
         body =
           briefRules.length === 0
             ? h('p', { className: 'dsh-oq-hint' }, briefNote)
-            : [h('p', { key: 'brief-head', className: 'dsh-oq-meta' }, stackLabel)].concat(
+            : [h('p', { key: 'brief-head', className: 'dsh-oq-meta' }, `${t('brief.stack')}: ${stackLabel}`)].concat(
                 briefRules.map((rule, index) => h(RuleCard, { key: `brief-rule-${index}`, rule })),
               )
       } else {
-        body = h('p', { className: 'dsh-oq-hint' }, busy === 'status' ? t('state.loading') : t('state.idle'))
+        body = h(
+          'div',
+          { className: 'dsh-oq-empty' },
+          h('p', { className: 'dsh-oq-empty-title' }, online ? (busy === 'status' ? t('state.loading') : t('state.idle')) : t('hint.offline')),
+          online ? topNotesBlock : null,
+          !online && status && typeof status.reason === 'string' && status.reason !== ''
+            ? h('p', { key: 'offline-reason', className: 'dsh-oq-hint' }, status.reason)
+            : null,
+          tokenMissing ? h('p', { className: 'dsh-oq-scope-note' }, t('hint.noToken')) : null,
+        )
       }
+
+      const tray =
+        online && mode !== 'ledger'
+          ? h(
+              'div',
+              { className: 'dsh-oq-tray' },
+              h(
+                'div',
+                { className: 'dsh-oq-tray-head' },
+                h('span', { className: 'dsh-oq-tray-title' }, t('tray.title')),
+                h('span', { className: 'dsh-oq-pill' }, `${selected.length} ${t('tray.count')}`),
+                h(
+                  'div',
+                  { className: 'dsh-oq-tray-templates' },
+                  ...TEMPLATES.map((value) =>
+                    h(
+                      'button',
+                      {
+                        key: `template-${value}`,
+                        type: 'button',
+                        className: `dsh-oq-mini${template === value ? ' on' : ''}`,
+                        onClick: () => setTemplate(value),
+                      },
+                      t(`tray.${value}`),
+                    ),
+                  ),
+                ),
+                h(
+                  Button,
+                  { primary: true, disabled: selected.length === 0, onClick: copyTray },
+                  copiedKey === 'tray' ? t('copied') : t('tray.copy'),
+                ),
+                selected.length > 0 ? h(Button, { onClick: clearSelection }, t('tray.clear')) : null,
+              ),
+              selected.length === 0
+                ? h('p', { className: 'dsh-oq-scope-note' }, t('tray.empty'))
+                : h(
+                    'div',
+                    { className: 'dsh-oq-tray-list' },
+                    ...selected.map((hit, index) =>
+                      h(
+                        'div',
+                        { key: `tray-${index}`, className: 'dsh-oq-tray-item' },
+                        h('span', null, hitTitle(hit)),
+                        h(
+                          'button',
+                          {
+                            type: 'button',
+                            className: 'dsh-oq-x',
+                            title: t('tray.remove'),
+                            'aria-label': t('tray.remove'),
+                            onClick: () => removeSelected(hit),
+                          },
+                          '×',
+                        ),
+                      ),
+                    ),
+                  ),
+            )
+          : null
+
+      const diagnosticRows = []
+      diagnosticRows.push([t('diag.endpoint'), String((config && config.url) || '—')])
+      diagnosticRows.push([t('diag.hasToken'), config === null ? t('diag.notLoaded') : config.hasToken === false ? t('diag.tokenNo') : t('diag.tokenYes')])
+      if (config && typeof config.tokenPath === 'string' && config.tokenPath !== '') {
+        diagnosticRows.push([t('diag.tokenPath'), config.tokenPath])
+      }
+      diagnosticRows.push([t('diag.serviceVersion'), online ? String(health.version || '—') : t('status.offline')])
+      diagnosticRows.push([t('diag.panelVersion'), panelVersion])
+      diagnosticRows.push([t('diag.health'), online ? t('status.online') : t('status.offline')])
+      diagnosticRows.push([t('diag.indexing'), online ? (indexing ? t('diag.indexingYes') : t('diag.indexingNo')) : '—'])
+      diagnosticRows.push([t('diag.lastBuilt'), online ? String(health.lastBuiltAt || '—') : '—'])
+      const injection = health.injection && typeof health.injection === 'object' ? health.injection : null
+      diagnosticRows.push([
+        t('diag.injection'),
+        injection ? `${String(injection.format || '—')} · ${String(injection.timing || '—')}` : '—',
+      ])
+      const vaultErrors = vaultList.filter((vault) => vault && typeof vault.error === 'string' && vault.error !== '')
+
+      const diagnosticsText = () => {
+        const lines = [
+          `dsh-obsidian-quote-panel ${panelVersion}`,
+          `service: ${online ? 'online' : 'offline'}`,
+          `endpoint: ${String((config && config.url) || '—')}`,
+          `token: ${config === null ? 'unknown' : config.hasToken === false ? 'missing' : 'configured'}`,
+          `serviceVersion: ${online ? String(health.version || '—') : '—'}`,
+          `indexing: ${online ? (indexing ? 'yes' : 'no') : '—'}`,
+          `lastBuiltAt: ${online ? String(health.lastBuiltAt || '—') : '—'}`,
+          `injection: ${injection ? `${String(injection.format || '—')}/${String(injection.timing || '—')}` : '—'}`,
+        ]
+        for (const vault of vaultList) {
+          lines.push(`vault: ${String(vault.name || vault.id || '—')}${vault.error ? ` · error: ${vault.error}` : ''}`)
+        }
+        return lines.join('\n')
+      }
+
+      const diagnostics = diagOpen
+        ? h(
+            'div',
+            {
+              className: 'dsh-oq-modal',
+              role: 'dialog',
+              'aria-modal': 'true',
+              onClick: (event) => {
+                if (event && event.target === event.currentTarget) setDiagOpen(false)
+              },
+            },
+            h(
+              'div',
+              { className: 'dsh-oq-sheet', onClick: (event) => event && typeof event.stopPropagation === 'function' && event.stopPropagation() },
+              h(
+                'div',
+                { className: 'dsh-oq-sheet-head' },
+                h('b', null, t('diag.title')),
+                h(
+                  'button',
+                  { type: 'button', className: 'dsh-oq-sheet-close', 'aria-label': t('diag.close'), onClick: () => setDiagOpen(false) },
+                  '×',
+                ),
+              ),
+              h(
+                'dl',
+                { className: 'dsh-oq-kv' },
+                ...diagnosticRows.map(([label, value], index) => [
+                  h('dt', { key: `dt-${index}` }, label),
+                  h('dd', { key: `dd-${index}` }, value),
+                ]),
+              ),
+              h(
+                'div',
+                null,
+                h('p', { className: 'dsh-oq-sec' }, t('diag.vaultErrors')),
+                vaultErrors.length === 0
+                  ? h('p', { className: 'dsh-oq-hint' }, t('diag.noErrors'))
+                  : vaultErrors.map((vault, index) =>
+                      h('p', { key: `vault-error-${index}`, className: 'dsh-oq-err' }, `${String(vault.name || vault.id || '—')}: ${vault.error}`),
+                    ),
+              ),
+              h(
+                'div',
+                { className: 'dsh-oq-actions' },
+                h(Button, { primary: true, onClick: () => copyTo('diag', diagnosticsText()) }, copiedKey === 'diag' ? t('diag.copied') : t('diag.copy')),
+                h(Button, { onClick: () => setDiagOpen(false) }, t('diag.close')),
+              ),
+            ),
+          )
+        : null
 
       return h(
         'div',
-        { className: 'dsh-oq-root' },
+        { className: 'dsh-oq-root', onKeyDown },
         header,
         online ? grid : null,
         online ? scopeBlock : null,
-        online ? topNotesBlock : null,
+        commandDeck,
         error !== '' ? h('p', { className: 'dsh-oq-err' }, error) : null,
-        !online && status !== null && error === '' ? h('p', { className: 'dsh-oq-hint' }, t('hint.offline')) : null,
-        modes,
-        fields,
-        actions,
+        notice !== '' ? h('p', { className: 'dsh-oq-notice' }, notice) : null,
+        online ? tray : null,
         h('div', { className: 'dsh-oq-list' }, body),
         h(
           'div',
           { className: 'dsh-oq-foot' },
           h('span', null, t('hint.readonly')),
-          online && status.config && status.config.hasToken === false ? h('span', null, t('hint.noToken')) : null,
+          tokenMissing ? h('span', { className: 'dsh-oq-foot-warn' }, t('hint.noToken')) : null,
+          h('button', { type: 'button', className: 'dsh-oq-linkbtn', onClick: () => setDiagOpen(true) }, t('diag.title')),
         ),
+        diagnostics,
       )
     }
 

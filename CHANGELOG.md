@@ -1,5 +1,13 @@
 # Changelog
 
+## DeepSeek Harness panel 0.6.0 — 2026-12-01 (Quote desk)
+
+- Upgrade the DeepSeek panel from a query form to a quote desk: highlight and sort search hits, show source breakdowns, expand excerpts, copy text, create wikilinks, open notes, and collect citations across queries.
+- Add Markdown, prompt and plain-text citation templates; local-browser scope presets and recent queries; shared citation-ledger views; and token-redacted connection diagnostics.
+- Keep the component independently versioned: Obsidian remains Vault Quote 0.2.10 (`vault-quote`), Codex remains 0.1.6, and the service API, existing settings and connection credentials are unchanged.
+- Package only the installable Harness adapter and its locales/icon; omit synthetic vault fixtures and generated workspace files. Attach the `.tgz` and SHA-256 manifest to the existing `0.2.10` GitHub Release.
+- Client probe: 106/106. See [Harness 0.6.0 release notes](RELEASE-NOTES-HARNESS-0.6.0.md).
+
 ## 0.2.10 — 2026-11-10 (add paths from the Codex panel)
 
 - Add an authenticated Codex panel action for registering a local folder through the running Obsidian service. Validate absolute paths, reject duplicates, persist settings and start indexing.

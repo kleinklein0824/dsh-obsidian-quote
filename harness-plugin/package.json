@@ -1,8 +1,8 @@
 {
   "name": "dsh-obsidian-quote-panel",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
-  "description": "Obsidian knowledge base for the harness: a left-rail panel and a right-sidebar tab over the obsidian-quote service — status, vault/folder scope picking, and read-only search, context, rule and brief queries.",
+  "description": "Obsidian knowledge base for the harness: a left-rail panel and a right-sidebar tab over the obsidian-quote service — status, vault/folder scope picking, read-only search, context, rules, brief, ledger, and a citation tray with copy/wikilink actions.",
   "type": "module",
   "main": "index.js",
   "exports": {

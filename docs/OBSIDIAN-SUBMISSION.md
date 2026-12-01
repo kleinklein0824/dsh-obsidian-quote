@@ -1,10 +1,10 @@
 # Obsidian 社区上架与配置迁移
 
-更新日期：2026-11-10。
+更新日期：2026-12-01。
 
-**截至 2026-11-06 22:37（台北时间）：0.2.8 自动审核已完成（Completed），原两项 Risks 已清除，官网按钮已启用，官方导出数据已收录；桌面端使用的 GitHub 目录镜像尚未收录，应用内搜索仍可能没有结果。** 旧版 0.2.7 的 Failed 保留为历史记录。本次无需重复提交或请求审核，下方保留目录同步排查、修复记录与以后更新时的操作方法。
+**截至 2026-12-01：**官方 [Community 条目](https://community.obsidian.md/plugins/vault-quote)当前显示 Vault Quote **0.2.10**，并提供 Add to Obsidian 按钮；因此已有条目已公开收录。公开页的介绍文字仍引用 Harness 0.5.1，仓库 README 更新后可等待目录同步。本次 Harness 面板 0.6.0 不改 Obsidian 插件二进制或版本，无需重复提交或请求 Obsidian 复审。0.2.8 的审核结果和 2026-11-06 的桌面镜像差异属于历史记录；当前桌面端镜像是否同步，本轮未实测。以下保留目录同步排查、旧版修复记录及未来发布 Obsidian 版本时的操作方法。
 
-**最新发行：Vault Quote 0.2.10，发布时间 2026-11-10。** Codex 0.1.6 可从知识库面板直接添加本机路径并多选检索。0.2.8 的 Completed 状态是历史结果，不代表 0.2.10 已被官方扫描；发布后需在管理页面执行 **Check for new releases**，再查看新版本的审核结果。
+**当前官方条目版本：Vault Quote 0.2.10（Release 日期 2026-11-10）。** 截至 2026-12-01，公开 Community 页面已显示该版本并提供 Add to Obsidian 按钮。0.2.8 的 Completed 状态属于历史审核记录；Harness 面板 0.6.0 是独立组件更新，不改变 Obsidian 插件二进制或版本，也无需请求新一轮 Obsidian 复审。
 
 ## 官网正常但 Obsidian 里搜索不到怎么办
 
@@ -57,13 +57,13 @@ Obsidian 用标签 **`0.2.10`**，不带 `v`，与清单版本逐字一致；该
 
 ### 以后发布新版本怎样检查
 
-以下针对最新发行 0.2.10。0.2.8 的审核完成状态是历史结果；每次新发行都应检查对应版本的分数卡。
+以下步骤用于今后发布新的 Obsidian 插件版本。当前官方条目已显示 0.2.10；Harness 面板的独立版本更新不触发新的 Obsidian 插件审核。每次更新 Obsidian 插件二进制后，仍应检查该插件版本对应的分数卡。
 
 1. 登录创建此条目的 Obsidian 账号，在侧栏进入 **Plugins → Your entries → Vault Quote**，打开已有条目的管理页面。公开 Scorecard 页主要展示结果，GitHub 登录不等于已登录该开发者账号。
-2. 在管理页打开 **`…` → Check for new releases**。GitHub 仓库仍是 `https://github.com/kleinklein0824/dsh-obsidian-quote`，目标发行是 **`0.2.10`（无 `v`、正式发行）**，不要改成 `v0.2.7` 的配套素材发行。
-3. 确认网站的发行/更新列表识别了 **0.2.10**。新发行的清单必须为 `vault-quote` / `Vault Quote` / `0.2.10`，并具有 `main.js`、`manifest.json`、`styles.css` 三个安装附件。
+2. 在管理页打开 **`…` → Check for new releases**。GitHub 仓库仍是 `https://github.com/kleinklein0824/dsh-obsidian-quote`；选择与新 `manifest.json` 版本完全相同的正式 Release 标签（不带 `v`），不要使用 `v0.2.7` 等配套素材发行。
+3. 确认网站的发行/更新列表识别了目标版本。清单 ID、名称和版本须与当前社区条目及该 Release 一致，并具有 `main.js`、`manifest.json`、`styles.css` 三个安装附件。
 4. 需要立即重新扫描时，在管理页打开 **`…` → Request review**；已有队列时继续跟进现有项。官方说明新 Release 会触发新审核，这个菜单可主动请求立即检查。如果需要维护承诺确认，由作者阅读并确认；本仓库无法代替作者完成账号内操作。
-5. 重新打开 Scorecard，先确认它对应 **0.2.10** 再检查新版本意见。仍显示 0.2.8、0.2.9 或 0.2.7 时是在看旧版结果；刷新公开页面本身不能保证后台已检查新发行。保留新版本号与具体意见后再定位剩余问题。
+5. 重新打开 Scorecard，先确认它对应刚发布的 Obsidian 插件版本，再检查新版本意见。若仍显示旧版本结果，刷新公开页面本身不能保证后台已检查新发行；保留目标版本号与具体意见后再定位剩余问题。
 
 上述路径来自[官方条目管理说明](https://docs.obsidian.md/community-directory/manage-entry)。官方说明 **Warnings 不阻止提交**，应先核对新版本仍有哪些错误或风险；不能把剩余能力提示等同于全部功能故障。公开简介仍显示旧文字时，可在 **Edit listing** 修改短介绍为 `Register local vaults as read-only reference sources for AI coding assistants.`，再点击 **Save**。
 

@@ -473,7 +473,7 @@ record('title component renders a label', Title !== undefined && texts(Title({})
   record('offline: body renders without throwing', all.includes('不可用'), all.slice(0, 60))
   record('offline: the reason is shown verbatim', all.includes('Obsidian 似乎没有运行'), 'reason shown')
   record('offline: status grid is hidden', byClass(offline, 'dsh-oq-cell').length === 0, `cells=${byClass(offline, 'dsh-oq-cell').length}`)
-  record('offline: the mode row is still usable', byClass(offline, 'dsh-oq-mode').length === 4, `modes=${byClass(offline, 'dsh-oq-mode').length}`)
+  record('offline: the mode row is still usable', byClass(offline, 'dsh-oq-mode').length === 5, `modes=${byClass(offline, 'dsh-oq-mode').length}`)
   unmount()
 }
 
@@ -935,6 +935,129 @@ await clearScope()
   )
   unmount()
   await clearScope()
+}
+
+/* ------------------------------------------ innovation: the quote desk */
+
+{
+  // Copy is the one browser capability the panel cannot fake; give the probe a
+  // clipboard that records what the user would have received.
+  const clipboard = { text: '' }
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { clipboard: { writeText: async (value) => { clipboard.text = String(value) } } },
+  })
+
+  const withHits = await mountBody({
+    ...ONLINE,
+    search: {
+      ok: true,
+      result: {
+        query: '命名',
+        total: 2,
+        tookMs: 3,
+        hits: [
+          { vault: 'Obsidian test1', path: 'Vue3/a.md', title: '命名规范', heading: '命名规范', score: 0.91, excerpt: '组件名用 PascalCase。', tags: [], updated: '2026-10-01' },
+          { vault: 'Obsidian test1', path: 'Vue3/b.md', title: '目录结构', heading: '目录结构', score: 0.72, excerpt: '目录用 kebab-case。', tags: [], updated: '2026-10-02' },
+        ],
+      },
+    },
+  })
+  await typeInto('dsh-oq-query', '命名')
+  let submitted = await press(() => buttonByText(tree, '查询').props.onClick())
+  record('innovation: matching words are highlighted', byClass(submitted, 'dsh-oq-mark').length > 0, String(byClass(submitted, 'dsh-oq-mark').length))
+  const selects = byClass(submitted, 'dsh-oq-select')
+  record('innovation: every hit has a tray toggle', selects.length === 2, `toggles=${selects.length}`)
+  submitted = await press(() => selects[0].props.onClick())
+  record(
+    'innovation: the tray keeps a picked hit across the result',
+    byClass(submitted, 'dsh-oq-tray-item').length === 1 && texts(submitted).join(' ').includes('引用篮'),
+    `items=${byClass(submitted, 'dsh-oq-tray-item').length}`,
+  )
+  const templateButton = buttonByText(submitted, '提示词')
+  record('innovation: the tray offers the prompt template', templateButton !== undefined, templateButton ? 'present' : 'missing')
+  submitted = await press(() => templateButton.props.onClick())
+  submitted = await press(() => buttonByText(submitted, '复制全部').props.onClick())
+  record(
+    'innovation: copying uses the selected template',
+    clipboard.text.includes('请参考以下本地知识库片段') && clipboard.text.includes('命名规范'),
+    clipboard.text.slice(0, 60),
+  )
+  unmount()
+}
+
+{
+  const vaultStatus = {
+    ...ONLINE.status,
+    vaults: { vaults: [{ id: 'v1', name: 'Obsidian test1', enabled: true, docs: 110, chunks: 961, rules: 127 }] },
+  }
+  const scoped = await mountBody({ ...ONLINE, status: vaultStatus })
+  const chip = byClass(scoped, 'dsh-oq-scope-pick')[0]
+  const picked = await press(() => chip.props.onClick())
+  let saved = await press(() => buttonByText(picked, '存为预设').props.onClick())
+  record('innovation: saving a scope asks for a name', inputById(saved, 'dsh-oq-preset-name') !== undefined, 'field present')
+  await typeInto('dsh-oq-preset-name', '前端规范')
+  saved = await press(() => buttonByText(tree, '存为预设').props.onClick())
+  record(
+    'innovation: the scope preset becomes a chip',
+    byClass(saved, 'dsh-oq-preset').length === 1 && texts(saved).join(' ').includes('前端规范'),
+    `presets=${byClass(saved, 'dsh-oq-preset').length}`,
+  )
+  unmount()
+
+  const remounted = await mountBody({ ...ONLINE, status: vaultStatus })
+  record(
+    'innovation: presets survive a remount',
+    byClass(remounted, 'dsh-oq-preset').length >= 1 && texts(remounted).join(' ').includes('前端规范'),
+    `presets=${byClass(remounted, 'dsh-oq-preset').length}`,
+  )
+  unmount()
+}
+
+{
+  const ledgerHost = await mountBody({
+    ...ONLINE,
+    status: {
+      ...ONLINE.status,
+      vaults: { vaults: [{ id: 'v1', name: 'Obsidian test1', enabled: true, docs: 110, chunks: 961, rules: 127 }] },
+      stats: {
+        totalQueries: 46,
+        totalCitations: 202,
+        topNotes: [{ title: '命名规范', path: '规范.md', count: 26 }],
+        recent: [{ at: '2026-10-01T10:00:00Z', kind: 'search', query: '命名', hits: 2, top: [{ vault: 'Obsidian test1', path: '规范.md', title: '命名规范' }] }],
+      },
+    },
+  })
+  const ledgerMode = buttonByText(ledgerHost, '台账')
+  record('innovation: the mode row offers a ledger', ledgerMode !== undefined, ledgerMode ? 'present' : 'missing')
+  const opened = await press(() => ledgerMode.props.onClick())
+  const text = texts(opened).join(' ')
+  record('innovation: the ledger reports totals', text.includes('46') && text.includes('202'), text.slice(0, 80))
+  record('innovation: the ledger lists top notes', text.includes('命名规范') && text.includes('26 次'), 'top note shown')
+  record('innovation: the ledger lists recent citations', text.includes('规范.md'), 'recent shown')
+  unmount()
+}
+
+{
+  const diagHost = await mountBody({ ...ONLINE })
+  const diagButton = buttonByText(diagHost, '连接诊断')
+  record('innovation: diagnostics are one click away', diagButton !== undefined, diagButton ? 'present' : 'missing')
+  const opened = await press(() => diagButton.props.onClick())
+  const text = texts(opened).join(' ')
+  record(
+    'innovation: diagnostics show endpoint and token state',
+    text.includes('http://127.0.0.1:43117') && text.includes('已配置'),
+    text.slice(0, 90),
+  )
+  const closed = await press(() => buttonByText(opened, '关闭').props.onClick())
+  record('innovation: diagnostics close', byClass(closed, 'dsh-oq-modal').length === 0, 'modal gone')
+  unmount()
+}
+
+{
+  const recentHost = await mountBody({ ...ONLINE })
+  record('innovation: recent queries are remembered', texts(recentHost).join(' ').includes('命名'), 'recent chip shown')
+  unmount()
 }
 
 /* ------------------------------------------------ interaction: failures */
