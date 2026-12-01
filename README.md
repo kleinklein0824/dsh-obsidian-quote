@@ -83,7 +83,7 @@ Obsidian 新插件提交规则禁止 ID 包含 `obsidian`，显示名称也不�
 
 ### 9. awesome-dsh 的申请等于 Obsidian 上架了吗，现在能搜索到吗？
 
-这是两个独立目录。DeepSeek 沿用已有的 [awesome-dsh PR #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409)，本次将为已收录条目申请更新到 Harness 0.6.0。Obsidian 的 [官方 Community 条目](https://community.obsidian.md/plugins/vault-quote)目前显示版本 **0.2.10** 且提供 Add to Obsidian 按钮；0.2.8 自动审核与 0.2.7 Failed 都是历史状态。此次面板更新没有新的 Obsidian 插件版本，不需要重复建立条目或请求插件复审。
+这是两个独立目录。DeepSeek 原有 [awesome-dsh PR #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录该面板；本次 0.6.0 下载与说明更新已提交为 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324)（2026-12-01 提交，等待维护者审核）。Obsidian 的 [官方 Community 条目](https://community.obsidian.md/plugins/vault-quote)目前显示版本 **0.2.10** 且提供 Add to Obsidian 按钮。此次面板更新没有新的 Obsidian 插件版本，不需要重复建立条目或请求插件复审。
 
 **历史核验（2026-11-06 22:37 台北时间）：**官网导出的 10,029 项插件中已有 `vault-quote`，桌面端 GitHub 镜像当时仍为 10,028 项。此镜像差异不代表条目未获收录；截至 2026-12-01，官方 Community 页面已显示 0.2.10。原始核验记录仍见 [目录状态记录](docs/community-catalog-status-2026-11-06.json)与[排查步骤](docs/OBSIDIAN-SUBMISSION.md#官网正常但-obsidian-里搜索不到怎么办)；当前桌面客户端镜像是否同步，本次未实测。
 
@@ -371,7 +371,7 @@ Host 从本机配置读取令牌，通过 `/dsh-obsidian-quote-panel/rpc` 代查
 
 Obsidian 插件继续使用与清单版本完全一致的 **`0.2.10` Release**，ID 保持 `vault-quote`；自动安装附件为 `main.js`、`manifest.json`、`styles.css`，另提供手动安装 ZIP 与 SHA-256。Codex 仍为 0.1.6。DeepSeek Harness 面板独立升级至 **0.6.0**，作为额外的 `.tgz` 资产附加到现有 `0.2.10` Release；这不会伪造新的 Obsidian 插件版本，也不会触发不匹配的 Obsidian 自动更新。
 
-DeepSeek 社区目录已有申请 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409)，本次只更新其中 `harness-plugin/` 的下载与说明。Obsidian 社区条目仍是既有 `vault-quote` 项；本次没有新的 Obsidian 服务版本，因此不重复申请或误改插件身份。审核及新版本操作见[说明](docs/OBSIDIAN-SUBMISSION.md)。
+DeepSeek 社区目录原有申请 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录；Harness 0.6.0 的下载地址与说明更新已在 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324) 提交。Obsidian 社区条目仍是既有 `vault-quote` 项；本次没有新的 Obsidian 服务版本，因此不重复申请或误改插件身份。审核及新版本操作见[说明](docs/OBSIDIAN-SUBMISSION.md)。
 
 背景见 `idea.md`，本版修订见 [CHANGELOG.md](CHANGELOG.md)。许可证：MIT，见 [LICENSE](LICENSE)。
 

@@ -45,7 +45,7 @@ Obsidian 自动安装使用 **`0.2.10`（无 `v`）** Release，附件是 `main.
 
 ## DeepSeek 社区目录
 
-原有 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录 `harness-plugin/`。0.6.0 更新需将条目指向对应的 0.6.0 安装包；该目录与 Obsidian 社区的 `vault-quote` 条目是独立流程。此次仅更新 Harness 面板，不增加 Obsidian 插件版本。
+原有 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录 `harness-plugin/`。Harness 0.6.0 的安装包地址和中英文说明已通过[更新 PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324)提交，当前等待维护者审核。Obsidian 社区的 `vault-quote` 条目与该目录独立；本次没有新增 Obsidian 插件版本。
 
 ## 连接故障
 
