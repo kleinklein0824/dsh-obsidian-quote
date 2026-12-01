@@ -379,7 +379,7 @@ Host 从本机配置读取令牌，通过 `/dsh-obsidian-quote-panel/rpc` 代查
 
 Obsidian 插件继续使用与清单版本完全一致的 **`0.2.10` Release**，ID 保持 `vault-quote`；自动安装附件为 `main.js`、`manifest.json`、`styles.css`，另提供手动安装 ZIP 与 SHA-256。Codex 仍为 0.1.6。DeepSeek Harness 面板独立升级至 **0.7.0**，其 `.tgz` 与 `SHA256SUMS-HARNESS-0.7.0.txt` 作为额外资产附加到现有 `0.2.10` Release；这不会伪造新的 Obsidian 插件版本，也不会触发不匹配的 Obsidian 自动更新。
 
-DeepSeek 社区目录原有申请 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录；本次 Harness 0.7.0 下载地址与说明将沿用现有 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324) 更新，不另开重复申请。Obsidian 社区条目仍是既有 `vault-quote` 项；本次没有新的 Obsidian 服务版本，因此不重复申请或误改插件身份。审核及新版本操作见[说明](docs/OBSIDIAN-SUBMISSION.md)。
+DeepSeek 社区目录原有申请 [awesome-dsh-plugin #12409](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/12409) 已收录；本次 Harness 0.7.0 下载地址与说明已更新至现有 [PR #20324](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20324)，等待维护者审核；不另开重复申请。Obsidian 社区条目仍是既有 `vault-quote` 项；本次没有新的 Obsidian 服务版本，因此不重复申请或误改插件身份。审核及新版本操作见[说明](docs/OBSIDIAN-SUBMISSION.md)。
 
 背景见 `idea.md`，本版修订见 [CHANGELOG.md](CHANGELOG.md)。许可证：MIT，见 [LICENSE](LICENSE)。
 
