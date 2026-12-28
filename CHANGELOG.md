@@ -1,5 +1,13 @@
 # Changelog
 
+## DeepSeek Harness panel 0.8.0 — 2026-12-28 (Quiet Desk)
+
+- Redesign all five panel pages around one Quiet Desk design system: map surfaces, text, borders and controls to the DSH host's public light/dark semantic tokens, and use the same spacing, radii, typography and interaction feedback throughout. The graph receives matching light and dark palettes.
+- Replace numeric tab labels with icon-and-text navigation, selected underline and `aria-selected`; support arrow keys, Home, End and header shortcuts. Group the overview metrics, show the real trailing seven days of activity, localize suggestion chips and keep the citation tray collapsed but visible with its feedback.
+- Make the graph keyboard-operable with a search match list, Enter selection and a clear-selection control. Keep node labels off by default so they do not overlap, and expose pressed state on the label toggle. Focus-trap unlisted-vault, token and diagnostics dialogs, mark the background inert, restore focus on close and give every close button a localized name.
+- Keep the Harness package independently versioned. Obsidian remains Vault Quote 0.2.10 (`vault-quote`), Codex remains 0.1.6, and the shared service API, vault data, settings, scope presets, citation sets and connection credentials are unchanged.
+- Update README screenshots and release documentation for 0.8.0. Verification: `node --check` clean, client probe **125/125**, isolated graph fixture passed, `npm pack --dry-run` reports 0.8.0, and the installed panel was exercised in real DSH in light/dark themes and wide/narrow layouts. See [Harness 0.8.0 release notes](RELEASE-NOTES-HARNESS-0.8.0.md).
+
 ## DeepSeek Harness panel 0.7.0 — 2026-12-01 (Citation Desk)
 
 - Add the Overview, Graph and Connect pages to the existing retrieval, citation and diagnostics workflows; allow named citation sets in the local browser.
@@ -108,4 +116,3 @@
 - Add security regressions, an isolated Host probe runner and real-browser checks; correct unsupported documentation claims.
 
 The optional Harness panel is independently versioned as 0.5.1, including its visible build badge, so installed users can identify the corrected adapter. Update the Obsidian plugin, Harness adapter and any copied CLI/MCP scripts together. See UPDATING.md. These checks do not certify a real Obsidian/Harness compatibility matrix.
-

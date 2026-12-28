@@ -1,6 +1,6 @@
 # 各 Harness 安装与使用指南
 
-适用组件：Obsidian **Vault Quote 0.2.10 / `vault-quote`**（发布于 2026-11-10）、Codex **0.1.6**、DeepSeek Harness 面板 **0.6.0**（发布于 2026-12-01）。历史本地安装仍可能显示 **Obsidian Quote**；已有设置与本机 API 可继续使用。各客户端复用同一本机引用服务，面板入口取决于客户端支持。
+适用组件：Obsidian **Vault Quote 0.2.10 / `vault-quote`**（发布于 2026-11-10）、Codex **0.1.6**、DeepSeek Harness 面板 **0.8.0（Quiet Desk）**（发布于 2026-12-28）。历史本地安装仍可能显示 **Obsidian Quote**；已有设置与本机 API 可继续使用。各客户端复用同一本机引用服务，面板入口取决于客户端支持。
 
 ## 先找到自己的客户端
 
@@ -8,12 +8,12 @@
 | --- | --- | --- | --- |
 | Codex 桌面版，接入 0.1.6 | 插件设置中的知识库面板；保留对话面板。设置入口要求支持 MCP Apps 与设置扩展 | 添加本机文件夹，选择全部或多个目录，结果直接在面板中显示；也可对话检索 | 添加本仓库插件市场，安装并启用 Obsidian Quote |
 | Codex CLI | 通过终端使用六工具；桌面设置面板不在终端显示 | 对话中要求检索知识库，并标注来源 | 同一 Codex 市场包；支持插件命令的版本可安装 |
-| DeepSeek Harness，面板 0.6.0 | Host/Client 知识库面板与引用工作台 | 搜索、上下文、条款、摘要、引用篮、台账、范围预设与连接诊断 | 独立 `harness-plugin/` 组合包；更新面板不改变 Obsidian 服务 ID、配置或令牌 |
+| DeepSeek Harness，面板 0.8.0 | Host/Client 知识库面板与 Quiet Desk 五页工作台 | 概览、检索（上下文/条款/摘要/引用篮/台账/范围预设）、图谱、接入与连接诊断 | 独立 `harness-plugin/` 组合包；更新面板不改变 Obsidian 服务 ID、配置或令牌 |
 | Claude Code，清单 0.1.2 | 本仓库的 Claude 接入提供六工具与 Skill；不注册新增 Codex 设置面板 | 直接要求 Claude 查询知识库；需要图形界面时使用浏览器 `/ui` | Claude 插件市场，或手动注册原六工具 MCP |
 | 其他支持本地 stdio MCP 的客户端 | 手动登记默认提供六工具；是否渲染扩展 UI 取决于客户端与额外接入，未逐一验证 | 对话检索；浏览器 `/ui` 可独立使用 | 按客户端文档登记下文的 stdio 配置 |
 | 只能连接远程 HTTP MCP 的客户端 | 此仓库的本地 stdio 适配器不能直接安装到这类远程连接 | 需另有经过验证的本地运行/桥接方案，本仓库未提供 | 不要把 Obsidian HTTP 地址直接填作远程 MCP 地址 |
 
-Codex 面板与 DeepSeek Harness 侧栏使用各自的宿主入口。Codex 设置服务只写入 Codex 的 `mcp.json`；Claude 启动配置与原有六工具脚本保持原样。本仓库提供 Codex 0.1.6 多路径选择和 DeepSeek Harness 0.6.0 引用工作台；这些客户端适配器独立版本，不改变共享服务 API 或连接格式。
+Codex 面板与 DeepSeek Harness 侧栏使用各自的宿主入口。Codex 设置服务只写入 Codex 的 `mcp.json`；Claude 启动配置与原有六工具脚本保持原样。本仓库提供 Codex 0.1.6 多路径选择和 DeepSeek Harness 0.8.0 Quiet Desk 界面与引用工作台；这些客户端适配器独立版本，不改变共享服务 API 或连接格式。
 
 ## 所有本机接入的共同前提
 
@@ -60,19 +60,19 @@ codex plugin add obsidian-quote@dsh-obsidian-quote --json
 
 ## DeepSeek Harness：保留原有侧栏
 
-已安装的 0.5.1 面板仍可使用原有来源选择、检索/上下文/规则/摘要/统计功能；如需引用篮、台账、范围预设与连接诊断，请更新到 0.6.0 并刷新 Harness 页面。只需更新面板包，无需更换 Obsidian 插件、迁移知识库、修改 profile、重写连接配置或重置令牌。
+旧版面板仍可连接 Vault Quote 0.2.10 并使用其既有检索功能；如需 Quiet Desk 统一明暗主题、图标导航与键盘可访问的五页工作流，请更新到 0.8.0 并刷新 Harness 页面。只需更新面板包，无需更换 Obsidian 插件、迁移知识库、修改 profile、重写连接配置或重置令牌。
 
-首次安装或更新 DeepSeek Harness 面板，请使用现有 [0.2.10 GitHub Release](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/0.2.10)中的 `dsh-obsidian-quote-panel-0.6.0.tgz`。它是独立的 Harness 组件版本，不会更改 Vault Quote 0.2.10、服务设置、已登记知识库或连接凭据。也可从源码仓库使用 `harness-plugin/` 目录安装。支持该插件格式的 CLI 可用下列命令安装（`web` 仅为 profile 示例）：
+首次安装或更新 DeepSeek Harness 面板，请使用现有 [0.2.10 GitHub Release](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/0.2.10)中的 `dsh-obsidian-quote-panel-0.8.0.tgz`。它是独立的 Harness 组件版本，不会更改 Vault Quote 0.2.10、服务设置、已登记知识库或连接凭据。也可从源码仓库使用 `harness-plugin/` 目录安装。支持该插件格式的 CLI 可用下列命令安装（`web` 仅为 profile 示例）：
 
 
 ```text
-dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.6.0.tgz
+dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.8.0.tgz
 ```
 ```text
 plugin_manager action=install_bundle target=<harness-plugin 的绝对目录>
 ```
 
-下列宿主工具请求示例用于从本机源码目录安装，不是终端命令；具体入口遵循宿主的插件管理界面。六工具/Skill 接入仍可按原有方式使用。0.6.0 已通过隔离 Client 探针；本次没有重新验收用户完整的 Harness 界面操作流程。
+下列宿主工具请求示例用于从本机源码目录安装，不是终端命令；具体入口遵循宿主的插件管理界面。六工具/Skill 接入仍可按原有方式使用。0.8.0 已通过隔离 Client 探针 **125/125** 与图谱探针，并在真实 DSH 中核对明暗主题切换、宽窄布局换行、方向键导航、图谱搜索选择与弹窗 Escape/焦点恢复。
 
 ## Claude Code：插件市场与对话检索
 

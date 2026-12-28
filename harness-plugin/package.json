@@ -1,8 +1,8 @@
 {
   "name": "dsh-obsidian-quote-panel",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
-  "description": "Obsidian knowledge base for the harness: a wide citation desk with an overview dashboard, five read-only retrieval modes, named citation sets, an interactive wikilink graph, a setup guide for the Obsidian plugin, and connection diagnostics — all local and read-only.",
+  "description": "Obsidian knowledge base for the harness, redesigned in the Quiet Desk 0.8.0 interface: a wide citation desk with an overview dashboard, five read-only retrieval modes, named citation sets, an interactive wikilink graph, a setup guide for the Obsidian plugin, and connection diagnostics — all local and read-only, with native light/dark theme awareness and responsive layout.",
   "type": "module",
   "main": "index.js",
   "exports": {

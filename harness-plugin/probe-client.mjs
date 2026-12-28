@@ -730,7 +730,7 @@ await clearScope()
   // Pick the first vault, then run: the chip must actually reach the Host.
   const picked = await press(() => chips()[0].props.onClick())
   record('scope: a picked vault is marked pressed', picked !== undefined, 'rerendered')
-  const pressed = findAll(picked, (node) => node.props?.['aria-pressed'] === 'true')
+  const pressed = findAll(picked, (node) => node.props?.['aria-pressed'] === 'true' && typeof node.props?.className === 'string' && node.props.className.includes('dsh-oq-scope-pick'))
   record('scope: the pick reports its state to assistive tech', pressed.length === 1, `aria-pressed=${pressed.length}`)
 
   await typeInto('dsh-oq-query', '命名')
@@ -836,10 +836,11 @@ await clearScope()
 
   // Clicking the imported chip puts it in scope without re-opening the chooser.
   const scoped = await press(() => findAll(afterPick, (node) => typeof node.props?.className === 'string' && node.props.className.includes('dsh-oq-scope-pick') && node.props.className.includes('off'))[0].props.onClick())
+  const scopedPicks = findAll(scoped, (node) => node.props?.['aria-pressed'] === 'true' && typeof node.props?.className === 'string' && node.props.className.includes('dsh-oq-scope-pick'))
   record(
     'picker: clicking an imported chip puts it in scope',
-    pickerCalls === 1 && findAll(scoped, (node) => node.props?.['aria-pressed'] === 'true').length === 1,
-    `calls=${pickerCalls} pressed=${findAll(scoped, (node) => node.props?.['aria-pressed'] === 'true').length}`,
+    pickerCalls === 1 && scopedPicks.length === 1,
+    `calls=${pickerCalls} pressed=${scopedPicks.length}`,
   )
   await typeInto('dsh-oq-query', '命名')
   await press(() => buttonByText(tree, '查询').props.onClick())
@@ -927,7 +928,7 @@ await clearScope()
   unmount()
 
   const second = await mountBody({ ...ONLINE })
-  const picked = findAll(second, (node) => node.props?.['aria-pressed'] === 'true')
+  const picked = findAll(second, (node) => node.props?.['aria-pressed'] === 'true' && typeof node.props?.className === 'string' && node.props.className.includes('dsh-oq-scope-pick'))
   record(
     'scope: a pick survives a remount, so the other surface agrees',
     picked.length === 1 && texts(picked[0]).join('').includes(firstName.trim()),
@@ -1071,7 +1072,7 @@ await clearScope()
 
 {
   const connectHost = await mountBody({ ...ONLINE })
-  const connectTab = buttonByText(connectHost, '04接入')
+  const connectTab = buttonByText(connectHost, '接入')
   record('innovation: the connect tab is reachable', connectTab !== undefined, connectTab ? 'present' : 'missing')
   const connectView = await press(() => connectTab.props.onClick())
   const connectText = texts(connectView).join(' ')
@@ -1130,6 +1131,82 @@ await clearScope()
   record('client code never uses dangerouslySetInnerHTML', !/dangerouslySetInnerHTML/.test(code), 'none')
   const external = code.match(/https?:\/\/(?!127\.0\.0\.1)[a-z0-9.-]+/gi) || []
   record('client hard-codes no external endpoint', external.length === 0, external.join(' ') || 'none')
+}
+
+/* --------------------------------------------- Quiet Desk 0.8.0 contract */
+
+{
+  const css = String(styleElements[0]?.textContent || '')
+  const source = readFileSync(new URL('./client.js', import.meta.url), 'utf8')
+  record('design: the panel is an inline-size container with narrow breakpoints', css.includes('container-type: inline-size') && /@container \(max-width: 760px\)/.test(css) && /@container \(max-width: 560px\)/.test(css) && /@container \(max-width: 400px\)/.test(css), 'container queries present')
+  record('design: tab buttons no longer render numeric indices', !source.includes('dsh-oq-tab-index') && !css.includes('dsh-oq-tab-index') && source.includes('dsh-oq-tab-icon'), 'icon tabs only')
+  record('design: tabs expose ARIA tab semantics and arrow-key navigation', source.includes("role: 'tablist'") && source.includes("role: 'tab'") && source.includes("'aria-selected'") && source.includes("'aria-controls'") && source.includes("key === 'ArrowRight'") && source.includes("key === 'ArrowLeft'"), 'tab roles + arrows')
+  record('design: tab panels are labelled and hidden instead of remounted', (source.match(/'aria-labelledby': 'dsh-oq-tab-/g) || []).length >= 5 && (source.match(/\bhidden: tab !== '/g) || []).length >= 5, '5 labelled panels')
+  record('design: diagnostics is a focused modal dialog', source.includes("role: 'dialog'") && source.includes("'aria-modal': 'true'") && source.includes('trapDialogKeys') && source.includes("key === 'Escape'"), 'dialog semantics')
+  record('design: scope and tray controls expose disclosure state', source.includes("'aria-controls': 'dsh-oq-scope-body'") && source.includes("'aria-controls': 'dsh-oq-tray-body'") && source.includes('scopeOpen') && source.includes('trayOpen'), 'disclosure state')
+  record('design: light and dark graph palettes are selected from the Host theme', source.includes('light:') && source.includes('dark:') && source.includes('readThemeLight') && source.includes('themeLight'), 'palette switch')
+  record('design: primary actions carry inline icons', source.includes('dsh-oq-icon') && source.includes('ICON_SHAPES') && /search:\s*\[/.test(source) && /refresh:\s*\[/.test(source), 'inline icons')
+  const requiredRules = [
+    '.dsh-oq-metric-group',
+    '.dsh-oq-metric-label',
+    '.dsh-oq-metric-row',
+    '.dsh-oq-cell',
+    '.dsh-oq-cell b',
+    '.dsh-oq-ledger',
+    '.dsh-oq-kpis',
+    '.dsh-oq-kpi b',
+    '.dsh-oq-dist',
+    '.dsh-oq-dist-row',
+    '.dsh-oq-dist-bar > i',
+    '.dsh-oq-graph-matches',
+    '.dsh-oq-graph-match',
+  ]
+  const missingRules = requiredRules.filter((rule) => !css.includes(rule))
+  record('design: overview metrics and ledger bars have real base CSS', missingRules.length === 0, missingRules.join(' ') || `${requiredRules.length} rules present`)
+  const buttonRule = (css.match(/\.dsh-oq-btn \{[^}]*\}/) || [''])[0]
+  const tabRule = (css.match(/\.dsh-oq-tab \{[^}]*\}/) || [''])[0]
+  const excerptRule = (css.match(/\.dsh-oq-excerpt \{[^}]*\}/) || [''])[0]
+  const kvValueRule = (css.match(/\.dsh-oq-kv dd \{[^}]*\}/) || [''])[0]
+  record(
+    'design: controls, excerpts and diagnostic values meet the readability floor',
+    /font-size: 13px/.test(buttonRule) && /font-size: 13px/.test(tabRule) && /font-size: 13px/.test(excerptRule) && /font-size: 12px/.test(kvValueRule),
+    `btn=${(buttonRule.match(/font-size: ([^;]+)/) || [])[1]} excerpt=${(excerptRule.match(/font-size: ([^;]+)/) || [])[1]} kv=${(kvValueRule.match(/font-size: ([^;]+)/) || [])[1]}`,
+  )
+  record(
+    'design: primary hit areas grow to 36-42px',
+    /min-height: 38px/.test(buttonRule) && /min-height: 42px/.test(tabRule) && css.includes('.dsh-oq-mini') && /\.dsh-oq-mini \{[^}]*min-height: 32px/.test(css) && /\.dsh-oq-sheet-close \{[^}]*width: 38px; height: 38px/.test(css),
+    'buttons 38px, tabs 42px, minis 32px, modal close 38px',
+  )
+  record(
+    'design: graph labels start off and the toggle reports pressed state',
+    /const \[graphLabels, setGraphLabels\] = React\.useState\(false\)/.test(source) &&
+      source.includes('pressed: graphLabels') &&
+      source.includes("'aria-pressed': props.pressed === undefined") &&
+      source.includes('const forced = selectedRef.current === node.id || hoverRef.current === node.id\n') &&
+      source.includes('if (!forced && !showLabelsRef.current) continue'),
+    'default off + aria-pressed; a graph search does not force labels over each other',
+  )
+  record(
+    'design: graph search feeds a keyboard-operable match list',
+    source.includes("'aria-controls': 'dsh-oq-graph-matches'") &&
+      source.includes("event.key === 'Enter' && graphMatches.length > 0") &&
+      source.includes('setGraphSelectedId(graphMatches[0].id)') &&
+      source.includes("className: 'dsh-oq-graph-matches'") &&
+      source.includes("'aria-pressed': node.id === graphSelectedId") &&
+      source.includes("dsh-oq-mini dsh-oq-graph-clear") &&
+      source.includes("onClick: () => setGraphSelectedId('')") &&
+      source.includes("'graph.clear': '清除选择'"),
+    'Enter selects the first match, buttons select any match, and the detail has a clear control',
+  )
+  record(
+    'design: More is a disclosure and modal backgrounds are inert',
+    source.includes('ref: moreRef') &&
+      !source.includes("role: 'menu'") &&
+      !source.includes("role: 'menuitem'") &&
+      source.includes("details.querySelector('summary')") &&
+      (source.match(/inert: diagOpen \? true : undefined/g) || []).length >= 8,
+    'disclosure semantics + 8 inert background roots',
+  )
 }
 
 /* -------------------------------------------------- dictionary coverage */
