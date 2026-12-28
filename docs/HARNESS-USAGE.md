@@ -1,6 +1,6 @@
 # 各 Harness 安装与使用指南
 
-适用组件：Obsidian **Vault Quote 0.2.10 / `vault-quote`**（发布于 2026-11-10）、Codex **0.1.6**、DeepSeek Harness 面板 **0.8.0（Quiet Desk）**（发布于 2026-12-28）。历史本地安装仍可能显示 **Obsidian Quote**；已有设置与本机 API 可继续使用。各客户端复用同一本机引用服务，面板入口取决于客户端支持。
+适用组件：Obsidian **Vault Quote 0.3.0 / `vault-quote`**（发布于 2026-12-28）、Codex **0.1.6**、DeepSeek Harness 面板 **0.8.0（Quiet Desk）**（发布于 2026-12-28）。历史本地安装仍可能显示 **Obsidian Quote** 或旧版 0.2.10；已有设置与本机 API 可继续使用。各客户端复用同一本机引用服务，面板入口取决于客户端支持。
 
 ## 先找到自己的客户端
 
@@ -29,7 +29,7 @@ Codex 面板与 DeepSeek Harness 侧栏使用各自的宿主入口。Codex 设�
 在“添加插件市场”中填写：
 
 - 来源：`https://github.com/kleinklein0824/dsh-obsidian-quote`
-- Git 引用：`main` 或 `0.2.10`
+- Git 引用：`main` 或 `0.3.0`
 - 稀疏路径：留空
 
 在 **Klein · Obsidian Quote** 市场中安装并启用 **Obsidian Quote**，核对版本 **0.1.6**，按提示刷新插件或重启 Codex。已安装的 0.1.5 不会自动替换，必须更新或重新安装插件本身。
@@ -60,13 +60,13 @@ codex plugin add obsidian-quote@dsh-obsidian-quote --json
 
 ## DeepSeek Harness：保留原有侧栏
 
-旧版面板仍可连接 Vault Quote 0.2.10 并使用其既有检索功能；如需 Quiet Desk 统一明暗主题、图标导航与键盘可访问的五页工作流，请更新到 0.8.0 并刷新 Harness 页面。只需更新面板包，无需更换 Obsidian 插件、迁移知识库、修改 profile、重写连接配置或重置令牌。
+旧版面板仍可连接 Vault Quote 0.2.10 或 0.3.0 并使用其既有检索功能；如需 Quiet Desk 统一明暗主题、图标导航与键盘可访问的五页工作流，请更新到 0.8.0 并刷新 Harness 页面。只需更新面板包，无需更换 Obsidian 插件、迁移知识库、修改 profile、重写连接配置或重置令牌。
 
-首次安装或更新 DeepSeek Harness 面板，请使用现有 [0.2.10 GitHub Release](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/0.2.10)中的 `dsh-obsidian-quote-panel-0.8.0.tgz`。它是独立的 Harness 组件版本，不会更改 Vault Quote 0.2.10、服务设置、已登记知识库或连接凭据。也可从源码仓库使用 `harness-plugin/` 目录安装。支持该插件格式的 CLI 可用下列命令安装（`web` 仅为 profile 示例）：
+首次安装或更新 DeepSeek Harness 面板，请使用新的 [0.3.0 GitHub Release](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/tag/0.3.0) 中的 `dsh-obsidian-quote-panel-0.8.0.tgz`（与 0.2.10 Release 上已发布的 0.8.0 面板包字节一致）。它是独立的 Harness 组件版本，不会更改 Vault Quote 0.3.0、服务设置、已登记知识库或连接凭据。也可从源码仓库使用 `harness-plugin/` 目录安装。支持该插件格式的 CLI 可用下列命令安装（`web` 仅为 profile 示例）：
 
 
 ```text
-dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.8.0.tgz
+dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.3.0/dsh-obsidian-quote-panel-0.8.0.tgz
 ```
 ```text
 plugin_manager action=install_bundle target=<harness-plugin 的绝对目录>

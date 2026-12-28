@@ -1,6 +1,6 @@
 # 实际界面截图
 
-本目录中的三张 DeepSeek Harness 截图对应 **Harness 面板 0.8.0（Quiet Desk）**，接入的 Obsidian 服务为 **Vault Quote 0.2.10**。两者独立发布与编号。
+本目录中的三张 DeepSeek Harness 截图对应 **Harness 面板 0.8.0（Quiet Desk）**，拍摄时接入的 Obsidian 服务为 **Vault Quote 0.2.10**；新发布的 Vault Quote **0.3.0** 沿用相同的服务运行代码，两者独立发布与编号。
 
 | 文件 | 内容 | 发布说明 |
 | --- | --- | --- |

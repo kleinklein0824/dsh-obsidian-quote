@@ -1,10 +1,10 @@
 # Obsidian 社区上架与配置迁移
 
-更新日期：2026-12-01。
+更新日期：2026-12-28。
 
-**截至 2026-12-01：**官方 [Community 条目](https://community.obsidian.md/plugins/vault-quote)当前显示 Vault Quote **0.2.10**，并提供 Add to Obsidian 按钮；因此已有条目已公开收录。公开页的介绍文字仍引用 Harness 0.5.1，仓库 README 更新后可等待目录同步。本次 Harness 面板 0.6.0 不改 Obsidian 插件二进制或版本，无需重复提交或请求 Obsidian 复审。0.2.8 的审核结果和 2026-11-06 的桌面镜像差异属于历史记录；当前桌面端镜像是否同步，本轮未实测。以下保留目录同步排查、旧版修复记录及未来发布 Obsidian 版本时的操作方法。
+**截至 2026-12-01（最近一次核验）：**官方 [Community 条目](https://community.obsidian.md/plugins/vault-quote)显示 Vault Quote **0.2.10**，并提供 Add to Obsidian 按钮；因此已有条目已公开收录。2026-12-28 已在 GitHub 发布新的 **Vault Quote 0.3.0** Release；本轮没有在 Obsidian 开发者后台执行 **Check for new releases / Request review**，也未重新核验官网或桌面镜像是否已显示 0.3.0。以下保留目录同步排查、旧版修复记录及发布新版本时的操作方法。
 
-**当前官方条目版本：Vault Quote 0.2.10（Release 日期 2026-11-10）。** 截至 2026-12-01，公开 Community 页面已显示该版本并提供 Add to Obsidian 按钮。0.2.8 的 Completed 状态属于历史审核记录；Harness 面板 0.6.0 是独立组件更新，不改变 Obsidian 插件二进制或版本，也无需请求新一轮 Obsidian 复审。
+**最近一次核验的官方条目版本：Vault Quote 0.2.10（Release 日期 2026-11-10）。** 2026-12-01 公开 Community 页面已显示该版本并提供 Add to Obsidian 按钮。2026-12-28 GitHub Release 已更新到 **0.3.0**；官方目录是否同步需按下方步骤确认。0.2.8 的 Completed 状态属于历史审核记录。
 
 ## 官网正常但 Obsidian 里搜索不到怎么办
 
@@ -28,15 +28,15 @@
 4. 镜像已收录但客户端仍缺失时，再针对客户端获取目录的网络或缓存问题排查；保留具体错误，不要直接删除整个 Obsidian 缓存或用户配置。
 5. 若后续镜像任务成功却持续未导出该条目，可向官方 `#community-directory` 频道反馈，附上公开条目、插件 ID、版本和该核验记录。不要为同一插件新建重复条目。
 
-需要立即在新知识库使用时，可从 **0.2.10 Release** 手动安装三文件或 ZIP。已有旧 ID 的用户先按下方步骤备份并迁移 `data.json`，不要同时启用两套服务。Codex 插件也需要单独更新到 0.1.6；发布 Obsidian 服务不会自动替换 Codex 的已安装缓存。
+需要立即在新知识库使用时，可从 **0.3.0 Release** 手动安装三文件或 ZIP；若官方目录暂仍显示 0.2.10，可在开发者后台按下方步骤触发新版本检查。已有旧 ID 的用户先按下方步骤备份并迁移 `data.json`，不要同时启用两套服务。Codex 插件也需要单独更新到 0.1.6；发布 Obsidian 服务不会自动替换 Codex 的已安装缓存。
 
 ## 报错原因和本版修复
 
 Obsidian 的清单规范禁止插件 ID 含 `obsidian`，显示名称也不能含 `Obsidian` 或 `Plugin`。因此原 `obsidian-quote` / `Obsidian Quote` 可以本地加载，却不能通过新插件提交校验。
 
-Obsidian 安装组件现在使用 **`vault-quote` / Vault Quote / 0.2.10**，根目录与 `plugin/manifest.json` 一致。可登记当前库以外的本地目录；Codex 0.1.6 还可在面板直接登记新文件夹，并限制查询到用户勾选的多个来源。共享 HTTP API、视图类型、`~/.obsidian-quote/config.json`、环境变量和各客户端的服务地址不变。
+Obsidian 安装组件现在使用 **`vault-quote` / Vault Quote / 0.3.0**，根目录与 `plugin/manifest.json` 一致。0.3.0 沿用 0.2.10 的运行代码、共享 HTTP API、视图类型、`~/.obsidian-quote/config.json`、环境变量和各客户端的服务地址；仍可登记当前库以外的本地目录，Codex 0.1.6 可在面板直接登记新文件夹，并限制查询到用户勾选的多个来源。
 
-Obsidian 用标签 **`0.2.10`**，不带 `v`，与清单版本逐字一致；该 Release 提供 `main.js`、`manifest.json`、`styles.css`、手动安装 ZIP 和校验和。配套 **`v0.2.7`** 保存旧的完整源码包、Harness tgz、ZIP、视频与校验和，不作为 Obsidian 自动安装标签。
+Obsidian 用标签 **`0.3.0`**，不带 `v`，与清单版本逐字一致；该 Release 提供 `main.js`、`manifest.json`、`styles.css`、`vault-quote-v0.3.0.zip` 和 `SHA256SUMS-0.3.0.txt`，并附带 Harness 0.8.0 的 `.tgz` 与校验和。上一版 `0.2.10` 和配套 **`v0.2.7`** 发行继续保留，后者不作为 Obsidian 自动安装标签。
 
 规范来源：[清单参考](https://docs.obsidian.md/Reference/Manifest)、[提交要求](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins)、[提交插件](https://docs.obsidian.md/plugins/releasing/submit-plugin)。GitHub 发布和通过本地验证都不等于社区审核通过。
 
@@ -57,7 +57,7 @@ Obsidian 用标签 **`0.2.10`**，不带 `v`，与清单版本逐字一致；该
 
 ### 以后发布新版本怎样检查
 
-以下步骤用于今后发布新的 Obsidian 插件版本。当前官方条目已显示 0.2.10；Harness 面板的独立版本更新不触发新的 Obsidian 插件审核。每次更新 Obsidian 插件二进制后，仍应检查该插件版本对应的分数卡。
+以下步骤用于发布新的 Obsidian 插件版本。截至 2026-12-01 官方条目显示 0.2.10；2026-12-28 已在 GitHub 发布 0.3.0，但本轮未在开发者后台执行新版本检查。每次更新 Obsidian 插件版本或清单后，仍应检查该版本是否被识别，并核对对应的分数卡。
 
 1. 登录创建此条目的 Obsidian 账号，在侧栏进入 **Plugins → Your entries → Vault Quote**，打开已有条目的管理页面。公开 Scorecard 页主要展示结果，GitHub 登录不等于已登录该开发者账号。
 2. 在管理页打开 **`…` → Check for new releases**。GitHub 仓库仍是 `https://github.com/kleinklein0824/dsh-obsidian-quote`；选择与新 `manifest.json` 版本完全相同的正式 Release 标签（不带 `v`），不要使用 `v0.2.7` 等配套素材发行。

@@ -12,14 +12,14 @@ Adds a knowledge-base sidebar to DeepSeek Harness. It connects to the separately
 
 Install and enable **Vault Quote** in Obsidian, register the vaults you want to search, enable its local service, and write the local connection configuration. Keep that Obsidian instance running. This panel reuses the existing service, vault registrations and connection credentials.
 
-The Obsidian community plugin remains **Vault Quote 0.2.10** (`vault-quote`). This is an independently versioned Harness panel release; it does not rename or replace the Obsidian plugin, change the shared service API, or require a second Obsidian listing.
+The Obsidian plugin is now **Vault Quote 0.3.0** (`vault-quote`) and shares the same service runtime as 0.2.10. This panel is independently versioned as **0.8.0**; installing it does not rename or replace the Obsidian plugin or change the shared service API.
 
 ## Install / 安装
 
 Use the prebuilt package in your Harness plugin manager, or run the host CLI for the profile you actually use:
 
 ```text
-dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.2.10/dsh-obsidian-quote-panel-0.8.0.tgz
+dsh plugin --profile web add https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/0.3.0/dsh-obsidian-quote-panel-0.8.0.tgz
 ```
 
 `web` is an example profile. The tarball includes the package manifest, Host and Client modules, graph module, patch, locales and icon. It requires the Harness services declared in `dsh.client.inject`.
@@ -43,7 +43,7 @@ node probe-graph.mjs
 
 ![DeepSeek Harness 0.8.0 Quiet Desk connect guide: read-only notice, live checks and setup steps](../docs/images/deepseek-harness-connect.png)
 
-The screenshots show the actual panel **0.8.0 · quiet-desk** connected to the existing service **0.2.10**. Private note names, citation counts and query terms have been replaced with placeholders; graph node labels are off and the private vault name in the legend is replaced with a sample vault. The screenshots do not show token text, note bodies or absolute paths; PNG metadata was removed. Codex has a separate adapter and interface.
+The screenshots show the actual panel **0.8.0 · quiet-desk** connected to the service **0.2.10** at capture time. Vault Quote **0.3.0** keeps the same service runtime code; private note names, citation counts and query terms have been replaced with placeholders. Graph node labels are off and the private vault name in the legend is replaced with a sample vault. The screenshots do not show token text, note bodies or absolute paths; PNG metadata was removed. Codex has a separate adapter and interface.
 
 完整[安装与使用指南](../docs/HARNESS-USAGE.md)、[Codex 与 DeepSeek 的实际面板](../README.md#不同-harness-安装后的实际面板)与 [1080p 演示视频](https://github.com/kleinklein0824/dsh-obsidian-quote/releases/download/v0.2.7/Obsidian-Quote-promo-1080p.mp4)。视频为项目介绍，部分画面属于演示设计；实际功能与入口以文档和本页真实截图为准。
 

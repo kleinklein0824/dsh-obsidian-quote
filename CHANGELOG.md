@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-28 (version alignment and new GitHub Release)
+
+- Advance the Vault Quote Obsidian plugin to **0.3.0** across the root and installable manifests, development package metadata and `versions.json`. This release keeps the 0.2.10 runtime code and API unchanged; existing vaults, settings, note indexes, saved scope presets, citation sets and connection credentials remain compatible.
+- Publish a new GitHub Release tagged **`0.3.0`** with `main.js`, `manifest.json`, `styles.css`, `vault-quote-v0.3.0.zip` and `SHA256SUMS-0.3.0.txt`. The immutable Harness panel **0.8.0** tarball and its checksum file are also attached to this release; the Harness package keeps its own version and is unchanged from the already published copy.
+- Update installation and upgrade documentation to point to the 0.3.0 release and clarify that the official Obsidian Community listing last verified on 2026-12-01 still showed 0.2.10 until the author requests a new review. Previous 0.2.10 and v0.2.7 releases remain available.
+- Verification: production build passed; core regression suite **136/136**; release checks **9/9**; Harness client probe **125/125**. See [Vault Quote 0.3.0 release notes](RELEASE-NOTES-0.3.0.md).
+
 ## DeepSeek Harness panel 0.8.0 — 2026-12-28 (Quiet Desk)
 
 - Redesign all five panel pages around one Quiet Desk design system: map surfaces, text, borders and controls to the DSH host's public light/dark semantic tokens, and use the same spacing, radii, typography and interaction feedback throughout. The graph receives matching light and dark palettes.
